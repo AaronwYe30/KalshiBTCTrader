@@ -1,0 +1,20 @@
+# CLAUDE.md — KalshiBTCTrader
+
+`docs/SPEC.md` is the source of truth for this project. Read it fully before doing any work, and follow §0 ("How to use this document").
+
+## Hard rules
+- Work one stage at a time (SPEC §12). Do not start a stage until the owner has accepted the previous one. **Current stage: Stage 0 (verification spike). No application code yet.**
+- Never place real-money orders. Never set `MODE=live`. Never use production credentials for anything other than read-only market/reference data until the owner explicitly authorizes it in chat.
+- Never read, print, log, copy or commit private key files (`~/.kalshi/*`) or values from `.env`. Load secrets only through config at runtime. Never put secrets in fixtures, notebooks, logs or screenshots.
+- Never invent Kalshi endpoints, field names, fee rules or settlement rules. Use only https://docs.kalshi.com (index: https://docs.kalshi.com/llms.txt) and record the URL and retrieval date in `docs/VERIFIED_FACTS.md`. Assume your training data contains obsolete Kalshi API patterns.
+- Prices and quantities are `Decimal`, never `float`.
+- Do not add infrastructure (Redis, Kafka, Kubernetes, cloud services) without owner approval.
+- Record assumptions in `docs/DECISIONS.md`. If something in `docs/SPEC.md` is wrong, say so and propose an edit rather than silently deviating.
+
+## Environment
+- macOS, Python 3.12 virtualenv at `.venv/`.
+- Secrets: `.env` (gitignored) holds key IDs and paths; private keys live in `~/.kalshi/` outside the repo.
+- Kalshi environment defaults to `demo`.
+
+## End of each stage, report
+Files changed, commands to run, tests run and results, known limitations, acceptance status against the stage criteria.
