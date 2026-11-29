@@ -3,8 +3,9 @@
 `docs/SPEC.md` is the source of truth for this project. Read it fully before doing any work, and follow §0 ("How to use this document").
 
 ## Hard rules
-- Work one stage at a time (SPEC §12). Do not start a stage until the owner has accepted the previous one. **Current stage: Stage 0 (verification spike). No application code yet.**
-- Never place real-money orders. Never set `MODE=live`. Never use production credentials for anything other than read-only market/reference data until the owner explicitly authorizes it in chat.
+- Work one stage at a time (SPEC §12). Do not start a stage until the owner has accepted the previous one. **Current stage: Stage 1 (foundation + recorder).** Stage 0 accepted 2026-11-28; facts in `docs/VERIFIED_FACTS.md`, settlement rule in `docs/SETTLEMENT_SPEC.md`. No order code, no strategy code.
+- Never place real-money orders. Never set `MODE=live`. The production key is read-only by design (D-005); never ask the owner to add write scope before Stage 7.
+- Order-construction code is blocked until the NO-order price scale is verified in demo (D-008).
 - Never read, print, log, copy or commit private key files (`~/.kalshi/*`) or values from `.env`. Load secrets only through config at runtime. Never put secrets in fixtures, notebooks, logs or screenshots.
 - Never invent Kalshi endpoints, field names, fee rules or settlement rules. Use only https://docs.kalshi.com (index: https://docs.kalshi.com/llms.txt) and record the URL and retrieval date in `docs/VERIFIED_FACTS.md`. Assume your training data contains obsolete Kalshi API patterns.
 - Prices and quantities are `Decimal`, never `float`.

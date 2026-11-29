@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: kbot-postgres
+    environment:
+      POSTGRES_USER: kbot
+      POSTGRES_PASSWORD: kbot        # local development only; port bound to localhost
+      POSTGRES_DB: kbot
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - kbot-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kbot -d kbot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  kbot-pgdata:

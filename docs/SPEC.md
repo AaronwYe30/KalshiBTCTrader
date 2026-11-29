@@ -2,7 +2,7 @@
 
 > **Audience:** Claude Code (implementer) and the project owner.
 > **Status:** Supersedes the v1 handoff. Research-first. No live trading without explicit owner authorization.
-> **Date of last external verification of facts in this file:** 2026-11-28 (see §3). Re-verify anything marked **[VERIFY]** before relying on it.
+> **Version:** v2.1 — Stage 0 corrections applied 2026-11-28. Detailed evidence for every fact in §3 is in `docs/VERIFIED_FACTS.md` (source URLs, dates, script output). Re-verify anything marked **[VERIFY]** before relying on it.
 
 ---
 
@@ -39,50 +39,47 @@ Optimize long-run net P&L subject to drawdown and risk-of-ruin limits. Win rate 
 
 ---
 
-## 3. Verified facts and items to verify (Stage 0 must confirm/refresh all)
+## 3. Verified facts (Stage 0, 2026-11-28)
 
-The following were observed in official Kalshi sources on 2026-11-28. Claude Code must re-confirm each, record URL + date, and treat any discrepancy as blocking.
+Summary only; `docs/VERIFIED_FACTS.md` is authoritative and holds sources. Kalshi docs change often — re-check before relying on a fact in code.
 
-### 3.1 Contract (series `KXBTC15M`, "BTC Up or Down – 15 minutes")
-- One market per 15-minute window, 96 per day; each market has its own ticker (e.g. `KXBTC15M-26NOV120300-00` style). **Never parse times from tickers**; use API `open_time`/`close_time` (UTC).
-- Rules summary (per market page): resolves **YES if the simple average of the sixty seconds of CF Benchmarks' BRTI before the close is at least the simple average of the sixty seconds of BRTI before the open**. The displayed "Target Price" is that opening average.
-- Consequences: comparison is `>=` (ties → YES); both sides are **60-second averages of BRTI**, not spot prices from any exchange.
-- **[VERIFY]** from the full contract terms (CRYPTO terms / CFTC filing) and the market's `rules_primary`/`rules_secondary`: exact window boundary convention (open/closed interval), which BRTI ticks count (1 per second?), behavior with missing ticks, precision/rounding of the averages and the target, CF Benchmarks outage/fallback, correction policy, manual review/settlement delay, last trading time relative to close.
-- **[VERIFY]** whether `KXBTC15M` charges maker fees (check the per-series list on the fee schedule page).
+### 3.1 Contract (series `KXBTC15M`) — see `docs/SETTLEMENT_SPEC.md`
+- One market per 15-minute window, on exchange shard `exchange_index=2`. Never parse times from tickers; use API `open_time`/`close_time` (UTC).
+- **YES iff `A ≥ K`** (ties → YES). `A` = mean of the **60 whole-second BRTI values stamped T−60 s … T−1 s** (window `[T−60 s, T)`), rounded half-up to 2 decimals. Verified 9/9 against official values. Kalshi's docs describe `(close−60000, close]`; that is wrong for settlement.
+- **Target `K` = the previous market's expiration value** (598/598 consecutive pairs). Published as `floor_strike`, arriving via `market_lifecycle_v2` `metadata_updated`.
+- `can_close_early=true`; settlement typically ~4 s after close (max observed 2.1 h).
+- **[VERIFY]** The contract template says missing/incomplete data ⇒ "resolve to No". Applicability to 15-min markets is unconfirmed (ask Kalshi support). Until then: no new orders if our capture of the closing window has gaps.
 
 ### 3.2 Reference data
-- Kalshi WebSocket channel `cfbenchmarks_value` (auth required) streams BRTI ticks ~1/s with `received_at`, `sending_ts_ms`, `seq`, the raw CF frame, `avg_60s_data` (trailing 60s average), and — during the final minute before a quarter-hour close only — `last_60s_windowed_average_15min` over `(close − 60000, close]`.
-- `cfbenchmarks_value_5hz` streams up to 5 updates/s for BTC.
-- CF Benchmarks REST passthrough (Kalshi credentials) provides historical values.
-- **[VERIFY]** which ticks are used for official settlement (1 Hz values?), whether the passthrough history is complete and at what granularity, its rate limits, and any licensing/usage restrictions on storing it.
+- WS `cfbenchmarks_value` (1 Hz, whole-second stamps) and `cfbenchmarks_value_5hz` (200 ms). They agree at whole seconds. **Settlement uses the 1 Hz whole-second values.**
+- **Do not use** Kalshi's convenience averages (`avg_60s_data`, `last_60s_windowed_average_15min`): one disagreed with the official value, the other depends on subscription history. Compute averages from captured ticks.
+- CF history via `GET /cfbenchmarks/history/values?id=BRTI&timespan=HOUR&timestamp=<ISO_INSTANT>`: our account has access; timestamp must be ISO_INSTANT and hour-aligned; returns the hour starting at `timestamp`, 18,000 ticks at 5 Hz; 50 read tokens per call. History depth: at least 1,024 days (measured 2026-11-28).
 
-### 3.3 API mechanics
-- Prices are **fixed-point dollar strings** (e.g. `"0.5600"`, 2–4 decimals); contract counts are strings with up to 2 decimals (**fractional contracts, min 0.01**). The deprecated `tick_size` field must not be used; valid price increments come from the market's price level structure. **[VERIFY]** the increments for KXBTC15M.
-- The order book provides **YES bids and NO bids only**. YES ask = 1 − best NO bid; NO ask = 1 − best YES bid.
-- Order entry: V2 endpoint `POST /portfolio/events/orders`. `side` is `bid` (buy YES) or `ask` (sell YES), **YES leg only**. Required: `ticker`, `side`, `count`, `price`, `time_in_force` (`fill_or_kill` | `good_till_canceled` | `immediate_or_cancel`), `self_trade_prevention_type`. Optional: `client_order_id`, `expiration_time`, `post_only`, `reduce_only` (IOC only), `cancel_order_on_pause`, `order_group_id`, `subaccount`. Legacy `/portfolio/orders` mutation endpoints are deprecated.
-- **Duplicate `client_order_id` behavior is NOT documented.** **[VERIFY]** empirically in the demo environment before relying on it for idempotency.
-- Other relevant endpoints: cancel order, batch cancel, cancel all orders, amend, decrease, get orders/order, **get order queue position**, order groups (exchange-side limits), positions, fills, balance (own rate bucket, ~1 call/s on Basic/Advanced — do not poll), exchange status/schedule, **`GET /exchange/user_data_timestamp`** (REST user data lags exchange events by an unspecified delay).
-- Historical data is split into live and historical tiers; `GET /historical/cutoff` gives the boundary; older markets, candlesticks, trades, orders and fills must be fetched from `/historical/*`.
-- Auth: API key + request signing (RSA default; Ed25519 supported), headers `KALSHI-ACCESS-KEY`, `KALSHI-ACCESS-SIGNATURE`, `KALSHI-ACCESS-TIMESTAMP`. Same scheme for WebSocket handshake.
-- Hosts: dedicated external Trade API hosts exist for production and demo; shared hosts still supported. **[VERIFY]** and pin per environment in config.
-- Demo environment exists (separate host and credentials) — used in Stage 6.
+### 3.3 Prices, order book and orders
+- Prices: `*_dollars` fixed-point strings; counts: `*_fp` strings, min 0.01. Use `Decimal` everywhere. Valid prices come from the market's `price_ranges` (KXBTC15M today: 0.001 steps below 0.10 and above 0.90, 0.01 steps between); it can change via `price_level_structure_updated`.
+- Order book: YES-side and NO-side **bid** levels. NO levels default to **no-leg pricing**; `use_yes_price` changes that and Kalshi will flip its default — **always set it explicitly and record it** with raw data.
+- Orders: V2 `POST /portfolio/events/orders`; `side` = `bid` (buy YES) / `ask` (sell YES ≡ buy NO); `outcome_side`/`book_side` vocabulary. **[VERIFY — blocks order code]** whether `price` on a NO/`ask` order is in YES or NO terms; resolve with demo orders before writing order construction (D-008).
+- Duplicate `client_order_id` ⇒ 409 `order_already_exists` only while the original order is open. `GET /portfolio/orders` has **no `client_order_id` filter**. Error codes include `trading_is_paused`, `exchange_is_paused`, `market_inactive`, `insufficient_shard_balance`, `invalid_price`.
+- Order groups limit filled contracts over a rolling 15-second window and cancel the group on trigger.
 
-### 3.4 WebSocket behavior
-- Server sends Ping every 10 s (body `heartbeat`); client must Pong.
-- `orderbook_delta` sends `orderbook_snapshot` then `orderbook_delta`, each with `sid` and monotonic `seq`. Gap ⇒ discard book and re-snapshot. Duplicates (seq ≤ last) ignored. Messages carry `sending_ts_ms`; orderbook deltas recently gained a `clock` field **[VERIFY meaning]**.
-- `fill`, `user_orders`, `market_positions`, `market_lifecycle`, `ticker`, `trade` channels exist. **[VERIFY]** which carry `seq`; assume user-data channels can drop messages across reconnects and must be reconciled via REST.
-- Expect disconnects during maintenance.
+### 3.4 WebSocket
+- Hosts: market data `wss://external-api-ws.kalshi.com/trade-api/ws/v2` (demo `external-api-ws.demo.kalshi.co`); **fills/orders use a separate host** `wss://user-ws.kalshi.com/trade-api/ws/v2` (demo `user-ws.demo.kalshi.co`). REST `https://external-api.kalshi.com/trade-api/v2` (demo `external-api.demo.kalshi.co`).
+- Server pings every 10 s. `seq` present on orderbook_delta, trade, cfbenchmarks and market_lifecycle_v2; **not** on fill or ticker.
+- Observed load for one KXBTC15M market: ~560 orderbook msg/s mid-window, bursting to **~2,000 msg/s before a close**; a slow reader was reset by the server. Read without blocking and keep BRTI on its own connection.
+- `market_lifecycle_v2` has no ticker filter (all series, ~6 msg/s).
 
 ### 3.5 Rate limits
-- Token buckets: default 10 tokens/request; Basic tier = 200 read / 100 write tokens per second (≈10 orders/s); batch cancels 2 tokens/order. 429 responses have no `Retry-After`. Implement a client-side token bucket and exponential backoff with jitter.
+- Basic tier: 200 read / 100 write tokens/s; 10 tokens per request by default; CF passthrough 50 tokens; balance endpoint own bucket (1/s). **Per-shard write buckets** for shards ≥1 (KXBTC15M is shard 2). 429 has no `Retry-After`: client-side token bucket + exponential backoff with jitter.
 
 ### 3.6 Fees
-- General taker fee: `round_up(0.07 × C × P × (1 − P))`; maker fee (only on series that charge it): `0.0175` multiplier. Some series have multipliers/non-standard schedules. Cancelling is free.
-- Rounding: per fill, trade fee rounded up to $0.000001, balance change rounded to account precision ($0.01 for non-direct members); rounding excess accumulates per order and is partly rebated. **Fees must be modeled with this per-fill logic and validated against actual fills**, not a single formula. Small orders (1–2 contracts) pay a much higher effective fee rate due to rounding.
-- Store fee schedules as versioned data with effective dates; never hardcode.
+- Series `fee_type=quadratic`, `fee_multiplier=1`: taker fee `round_up(0.07 × C × P × (1−P))`; **likely no maker fee** (confirm with first demo/live fills). Per-fill rounding with per-order accumulator. **Per-event fee overrides** arrive via `event_fee_update`. Store fee schedules as versioned data; never hardcode.
 
-### 3.7 Exchange schedule
-- Scheduled maintenance: every Thursday 03:00–05:00 ET, trading pause (cancels allowed, no new orders/amends). Exchange pauses (no cancels either) are rare and can be unscheduled. Resting orders persist through pauses unless `cancel_order_on_pause=true`.
+### 3.7 Exchange schedule and data tiers
+- Maintenance: Thursdays 03:00–05:00 ET trading pause; rare exchange pauses; resting orders persist unless `cancel_order_on_pause=true`.
+- Historical tier boundary from `GET /historical/cutoff` (currently markets 2026-09-29, orders 2026-11-14). No historical order-book depth is offered.
+
+### 3.8 Credentials (done)
+- RSA keys; production key is **read-only** (`read` scope) for Stages 0–6; demo key is read+write. A separate trading key restricted to a dedicated subaccount is created only for Stage 7 (subaccounts require the Advanced API tier).
 
 ---
 
@@ -107,13 +104,13 @@ EventSource (live WS/REST | recorded files) ──► Normalizer/Validator ─�
 - **A model prediction never places an order. A strategy never calls the venue.** Only the ExecutionGate, after RiskManager approval, can.
 
 ### 4.2 Processes (keep it to these)
-1. **`recorder`** — connects to Kalshi WS (orderbook_delta, trade, ticker, market_lifecycle, cfbenchmarks_value and _5hz) and optionally one exchange spot feed; writes raw frames to append-only files. Runs independently of the trading engine and should rarely be restarted.
+1. **`recorder`** — two WebSocket connections: a light **reference** connection (`cfbenchmarks_value`, `cfbenchmarks_value_5hz`) and a heavy **market** connection (`orderbook_delta`, `trade`, `ticker`, `market_lifecycle_v2`). Readers never block; frames are written to append-only compressed files by a separate task. Also snapshots market metadata via REST at open and after settlement. Runs independently of the trading engine and should rarely be restarted.
 2. **`engine`** — the event-driven core in a single asyncio process; the **single writer** for orders, positions and decisions.
 3. **`api`** — FastAPI, read-only views of DB state plus kill-switch endpoints. Not in the trading critical path.
 4. **`research`** — scripts/notebooks that read raw files/Parquet/DuckDB. Never writes to trading tables.
 
 ### 4.3 Market rollover
-A scheduler discovers upcoming KXBTC15M markets (REST + `market_lifecycle`), subscribes before open, captures the opening BRTI window independently, validates the published target against the locally computed opening average, and unsubscribes after settlement is reconciled.
+A scheduler discovers upcoming KXBTC15M markets (REST + `market_lifecycle_v2`), subscribes before open, and unsubscribes after settlement. Target validation: `floor_strike` must equal the previous market's `expiration_value`, and our own computed closing average of the previous market where we captured it (SETTLEMENT_SPEC §6).
 
 ### 4.4 Kill switch (must work without the dashboard)
 - Sources: CLI command (`bot kill`), a file flag (`data/KILL`), DB flag via API, OS signal. Any source ⇒ engine stops new orders immediately and sends **Cancel All Orders**; positions are held to settlement unless the owner explicitly chooses to flatten.
@@ -128,11 +125,11 @@ Start minimal: FastAPI serving one static HTML page with polling (mode banner, h
 ## 5. Probability model
 
 ### 5.1 Baseline Model 0 (implement first; it is the bar everything else must beat)
-Let `K` = opening 60-s BRTI average (target), `T` = close time, `t` = now, `τ = T − t` seconds, `σ` = BRTI volatility per √second (estimated from recent BRTI ticks), zero drift. Settlement value `A` = average of the 60 BRTI ticks in the closing window.
+Let `K` = target (previous market's expiration value), `T` = close time, `t` = now, `τ = T − t` seconds, `σ` = BRTI volatility per √second (estimated from recent BRTI ticks), zero drift. Settlement value `A` = mean of the 60 whole-second BRTI values at T−60 s … T−1 s, rounded to 2 decimals.
 
 - If `τ > 60 s`: `E[A] ≈ S_t`, `Var[A] ≈ σ²·(τ − 60) + σ²·60/3 = σ²·(τ − 40)` (continuous approximation).
-- If `τ ≤ 60 s`: part of the window is known. `E[A] = (Σ observed ticks in window + S_t · n_remaining) / 60`, variance from the remaining ticks only (≈ `σ²·τ³/(3·60²)` continuous; implement the **discrete 60-tick** version).
-- `P(YES) = P(A ≥ K)`, initially Gaussian; then test Student-t / empirical residuals for fat tails and jumps.
+- If `τ ≤ 60 s`: part of the window is known — the whole-second values already published. `E[A] = (Σ published window values + S_t · n_remaining) / 60`, variance from the remaining values only (≈ `σ²·τ³/(3·60²)` continuous; implement the **discrete 60-value** version).
+- `P(YES) = P(round2(A) ≥ K)`, initially Gaussian; then test Student-t / empirical residuals for fat tails and jumps.
 
 This is a **hypothesis to validate**, not a proven model. It must be calibrated on recorded data by time-to-close bucket.
 
@@ -166,8 +163,8 @@ Buying NO at executable NO ask `a_no = 1 − best_yes_bid`:
 ## 7. Backtesting and research methodology
 
 ### 7.1 Data reality
-- Kalshi does not provide historical order-book depth **[VERIFY]**. Historical candlesticks and trades cannot reconstruct queue position or fills. **Execution-realistic history begins the day the recorder starts.** Start recording in Stage 1.
-- Historical BRTI is required for labels and features. If the CF passthrough history is incomplete, label only markets whose closing and opening windows were captured live. Never substitute exchange spot for BRTI in labels.
+- Kalshi offers no historical order-book depth. Historical candlesticks and trades cannot reconstruct queue position or fills. **Execution-realistic history begins the day the recorder starts.** Start recording in Stage 1.
+- Official tick-level BRTI history is available through the CF passthrough (§3.2), so labels and BRTI features can be built for periods before the recorder started. Every label must reproduce Kalshi's published expiration value exactly. Never substitute exchange spot for BRTI in labels.
 - Collection gaps (sleep, outages) are recorded and excluded explicitly. Report coverage by hour-of-day/day-of-week, because sleep gaps bias samples toward daytime regimes.
 
 ### 7.2 Validation
@@ -198,7 +195,8 @@ Independent `RiskManager` module; strategy cannot import or bypass it. Every dec
 - **Daily loss limit:** realized P&L + worst-case loss of open positions and orders; "day" defined in America/New_York; limit breach ⇒ halt until next day and manual reset.
 - **Order sanity:** min/max price band (initially e.g. 0.05–0.95, config), max qty per order, max orders per minute, max cancels per minute, one working order per market per outcome, no new orders within N seconds of close (config; default conservative), no orders during pause/maintenance, no orders if target not validated.
 - **Circuit breakers:** consecutive rejects/errors, reconciliation mismatch, stale data, clock offset beyond threshold, WS gap storm, model EV realization ratio drifting below threshold over rolling window, consecutive-loss count.
-- **Capital isolation (live):** use a dedicated Kalshi **subaccount** funded only with pilot capital **[VERIFY subaccount support and key restrictions]**; separate API keys for demo and live; live keys never present on disk outside Stage 7.
+- **Capital isolation (live):** use a dedicated Kalshi **subaccount** (requires the Advanced API tier) funded only with pilot capital, traded with a key restricted to that subaccount and without transfer scope; separate API keys for demo and live; the production key stays read-only until Stage 7.
+- **Shard funding:** KXBTC15M is on shard 2; risk checks use the shard's balance, and `insufficient_shard_balance` is a hard reject.
 - **Live enablement** requires all of: `MODE=live` in config, a typed CLI confirmation at startup showing account, subaccount, limits and host, and a time-limited live session (expires daily). Credentials being present never enables live.
 
 ---
@@ -208,9 +206,9 @@ Independent `RiskManager` module; strategy cannot import or bypass it. Every dec
 ### 9.1 Order state machine (append-only `order_events`)
 `INTENT_CREATED → RISK_APPROVED → SUBMITTING → {ACKED_RESTING | ACKED_FILLED | ACKED_PARTIAL | REJECTED | SUBMIT_UNKNOWN} → … → {FILLED | CANCELED | EXPIRED}`; plus `CANCEL_REQUESTED`, `CANCEL_UNKNOWN`.
 - **Write-ahead:** persist intent with `client_order_id` before sending.
-- **Ambiguous outcome (timeout/5xx/disconnect):** mark `SUBMIT_UNKNOWN`; block new orders on that market; query by `client_order_id` (and open orders list) only after `user_data_timestamp` is later than the submit time; never resubmit until resolved.
+- **Ambiguous outcome (timeout/5xx/disconnect):** mark `SUBMIT_UNKNOWN`; block new orders on that market; resolve from the `user_orders` stream and `GET /portfolio/orders?ticker=…&min_ts=…` (there is no `client_order_id` filter — match locally), only after `user_data_timestamp` is later than the submit time; never resubmit until resolved. A duplicate `client_order_id` is rejected only while the original is open, so never reuse IDs.
 - Handle post-only rejections, partial fills with fractional counts, IOC remainders, expirations, pause cancellations.
-- Prefer cancel/replace only when needed; record that amends may affect queue priority **[VERIFY]**.
+- Prefer cancel/replace only when needed; whether amends lose queue priority is **[VERIFY]** in demo (Stage 6).
 
 ### 9.2 Reconciliation
 - Fill truth: WS `fill` + REST fills, deduplicated by trade/fill id. Positions computed from fills and compared with `/portfolio/positions`; cash reconciled: start + fills − fees + settlements = balance.
@@ -230,6 +228,7 @@ Load and validate config → verify environment/host/key pairing → check clock
 - Append-only, compressed newline-delimited JSON files partitioned by date and channel (`data/raw/YYYY-MM-DD/<channel>.jsonl.zst`), each line: raw frame + `recv_wall_ns`, `recv_mono_ns`, `session_id`. Files rotated hourly, checksummed.
 - Periodic conversion to Parquet for research (DuckDB queries).
 - Raw capture must never block the WS read loop (bounded queue + writer task; on overflow, record a gap event rather than silently dropping).
+- Volume: ~15 MB/min uncompressed with the full order book (~21 GB/day); zstd compression is required. Measure the compressed rate in Stage 1 and decide (owner) whether to keep full depth.
 
 ### 10.2 PostgreSQL (state, decisions, orders, audit)
 All money/price/quantity columns `NUMERIC` (Python `Decimal`); all timestamps `timestamptz` UTC; every row tagged `mode` and `run_id`; CHECK constraints prevent mixing modes in P&L views.

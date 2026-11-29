@@ -90,7 +90,7 @@ Kalshi docs change frequently. Re-check anything here before relying on it in co
 | # | Fact | Status | Source |
 |---|---|---|---|
 | 6.1 | CF Benchmarks REST passthrough: `/trade-api/v2/cfbenchmarks/values` and `/trade-api/v2/cfbenchmarks/history/values` (`id=BRTI`, `timespan`, `timestamp`, `maxResolution`). Tick-level history. **Requires a specific entitlement** (contact Kalshi on authorization error). **50 read tokens per call** (≈4 calls/s on Basic). History depth undocumented. No licensing terms stated. | Verified (docs) | `cfbenchmarks/rest-passthrough` |
-| 6.2 | **Our account has CF history access.** `GET /cfbenchmarks/history/values?id=BRTI&timespan=HOUR&timestamp=<ISO_INSTANT>`: timestamp must be ISO_INSTANT (`2024-01-01T00:00:00.000Z`) and **hour-aligned** for `HOUR` (non-aligned → 400); returns the hour starting at `timestamp`, 18,000 ticks at 200 ms (5 Hz). Response wrapped as `{"data": {"serverTime", "payload": [{"time": ms, "value": "…"}]}}`. Maximum history depth not yet measured. | Verified (s04) | s04 report |
+| 6.2 | **Our account has CF history access.** `GET /cfbenchmarks/history/values?id=BRTI&timespan=HOUR&timestamp=<ISO_INSTANT>`: timestamp must be ISO_INSTANT (`2024-01-01T00:00:00.000Z`) and **hour-aligned** for `HOUR` (non-aligned → 400); returns the hour starting at `timestamp`, 18,000 ticks at 200 ms (5 Hz). Response wrapped as `{"data": {"serverTime", "payload": [{"time": ms, "value": "…"}]}}`. History depth: **at least 1,024 days** (`kbot cf-depth`, 2026-11-28; deepest point tested). | Verified (s04, cf-depth) | s04 report; cf-depth |
 
 ## 7. Fees
 
