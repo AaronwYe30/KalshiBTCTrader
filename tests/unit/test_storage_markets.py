@@ -93,3 +93,25 @@ def test_desired_window():
     assert set(desired(mk, t2, lead_s=180, after_s=120)) == {"A", "B"}
     t3 = parse_ts("2026-11-29T03:17:30Z")
     assert set(desired(mk, t3, lead_s=180, after_s=120)) == {"B"}
+
+
+def test_streaming_reader_matches_full_reader(tmp_path):
+    """iter_zst_lines must equal read_zst for multi-frame files and truncated tails, at any chunk size."""
+    from kbot.recorder.storage import iter_zst_lines
+    w = RawWriter(tmp_path, "S9")
+    t0 = 1_795_920_000_000_000_000 - (1_795_920_000_000_000_000 % HOUR_NS)
+    for i in range(2000):
+        w.write("orderbook_delta", t0 + i, json.dumps({"i": i, "pad": "x" * (i % 50)}).encode() + b"\n")
+        if i % 97 == 0:
+            w.flush()
+    w.close_all()
+    path = next((tmp_path / "raw").rglob("orderbook_delta__S9.jsonl.zst"))
+    full = [ln for ln in read_zst(path).splitlines() if ln.strip()]
+    for chunk in (7, 64, 1000, 1 << 20):
+        assert list(iter_zst_lines(path, chunk=chunk)) == full
+    data = path.read_bytes()
+    cut = tmp_path / "cut.jsonl.zst"
+    cut.write_bytes(data[: len(data) * 2 // 3])          # simulate a crash mid-file
+    streamed = list(iter_zst_lines(cut, chunk=100))
+    assert streamed and streamed == [ln for ln in read_zst(cut).splitlines() if ln.strip()][: len(streamed)]
+    assert json.loads(streamed[0])["i"] == 0

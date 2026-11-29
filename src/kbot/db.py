@@ -50,3 +50,36 @@ def import_meta_events(database_url: str, events: Iterable[dict]) -> int:
 def _json(obj) -> str:
     import json
     return json.dumps(obj, default=str)
+
+
+def save_settlement_report(database_url: str, reg, checks, rule_version: str = "KXBTC15M-v1") -> int:
+    """Upsert markets and insert one settlement_checks row per check (Stage 2)."""
+    import json
+
+    from kbot.market.registry import Market
+
+    def ts(ms):
+        return ms / 1000
+
+    eng = create_engine(database_url)
+    with eng.begin() as conn:
+        for m in reg.markets.values():
+            assert isinstance(m, Market)
+            conn.execute(text(
+                "INSERT INTO markets (ticker, series, open_time, close_time, floor_strike, expiration_value, result, "
+                "strike_type, rules_hash, status, updated_at) VALUES (:t, :s, to_timestamp(:o), to_timestamp(:c), :k, "
+                ":a, :r, :st, :rh, :stat, now()) ON CONFLICT (ticker) DO UPDATE SET floor_strike = EXCLUDED.floor_strike, "
+                "expiration_value = EXCLUDED.expiration_value, result = EXCLUDED.result, rules_hash = EXCLUDED.rules_hash, "
+                "status = EXCLUDED.status, updated_at = now()"),
+                {"t": m.ticker, "s": m.ticker.split("-")[0], "o": ts(m.open_ms), "c": ts(m.close_ms),
+                 "k": m.floor_strike, "a": m.expiration_value, "r": m.result, "st": m.strike_type,
+                 "rh": m.rules_hash, "stat": m.status})
+        for c in checks:
+            conn.execute(text(
+                "INSERT INTO settlement_checks (ticker, rule_version, status, computed, official, n_ticks, "
+                "missing_seconds, sources, target_status, target_local, notes) VALUES (:t, :rv, :st, :cp, :of, :n, :ms, "
+                "CAST(:src AS jsonb), :ts, :tl, CAST(:notes AS jsonb))"),
+                {"t": c.ticker, "rv": rule_version, "st": c.status, "cp": c.computed, "of": c.official, "n": c.n_ticks,
+                 "ms": c.missing_seconds, "src": json.dumps(c.sources), "ts": c.target_status, "tl": c.target_local,
+                 "notes": json.dumps(c.notes)})
+    return len(checks)

@@ -287,7 +287,7 @@ Repo, `pyproject.toml`, config (Pydantic settings, per-environment hosts), loggi
 
 **Stage 2 — Normalization, state and settlement validator.**
 Book builder with seq handling, BRTI window accumulator, market lifecycle and rollover, target validation, data-quality flags, settlement recomputation vs Kalshi results, Postgres tables for markets/specs/windows.
-*Accept:* golden settlement tests pass on all fully captured markets; injected faults are flagged and would block trading.
+*Accept:* golden settlement tests pass on all fully captured markets; injected faults are flagged and would block trading. Concretely (D-023): `kbot validate-settlements --cf` PASS over the 48-hour run, and `kbot validate-books` with 0 unexplained gaps and ≥ 99% within-1-s agreement with Kalshi's ticker.
 
 **Stage 3 — Replay, Model 0, execution simulator, research. GO/NO-GO.**
 Deterministic replay engine, Model 0, calibration, market-mid benchmark, fill simulator with latency and maker bounds, fee model, research reports, locked holdout.

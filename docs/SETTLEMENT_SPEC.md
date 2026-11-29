@@ -15,6 +15,7 @@ For a market `M` with open time `O` and close time `T` (UTC, from the API — ne
 
 - The window is the **60 BRTI values stamped on whole seconds T−60 s, T−59 s, …, T−1 s**, i.e. `[T − 60 s, T)`. The value stamped exactly at T is **excluded**; the 5 Hz sub-second values are **excluded**.
 - Evidence: 8/8 expiration values and 8/8 targets reproduced from CF Benchmarks history (s04); live market KXBTC15M-26NOV282215-15 reproduced exactly (59368.32) from our live 1 Hz capture (s03). The alternatives `(T−60,T]`, `[T−60,T]` and "all 5 Hz ticks" fail.
+- Large-scale check (2026-11-29): **6,410 / 6,410** settled markets from 2026-09-23 to 2026-11-29 reproduced exactly from CF history; 40 / 40 from live capture during the Stage 1 run.
 - Kalshi's docs describe `(close − 60000, close]`, and Kalshi's `last_60s_windowed_average_15min` field did not equal the official value. Neither is used.
 - Ongoing check: every settled market's expiration value is recomputed (§7). A single mismatch halts trading pending review.
 

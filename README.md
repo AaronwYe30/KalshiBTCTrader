@@ -68,6 +68,28 @@ Read a file in Python with `kbot.recorder.storage.iter_raw_lines(path)`, which h
 
 Gaps are expected when the Mac sleeps or the network drops; they are recorded, never hidden. Starting with `caffeinate -i` prevents idle sleep while the recorder runs (closing the lid still sleeps the Mac).
 
+## Stage 2: validate the recorded data
+
+```bash
+.venv/bin/alembic upgrade head                      # adds markets / settlement tables (once)
+.venv/bin/kbot validate-settlements                 # recompute every settled market from captured BRTI
+.venv/bin/kbot validate-settlements --cf --db       # also fill gaps from CF history; save to Postgres
+.venv/bin/kbot validate-books                       # rebuild order books; compare with Kalshi's ticker
+.venv/bin/kbot validate-books --hours 3             # only the last 3 hours (faster)
+```
+
+`validate-settlements` prints `RESULT: PASS` or `FAIL` with a line per problem; details go to
+`data/derived/validation/`. See `docs/SETTLEMENT_SPEC.md` for the rule being checked.
+
+## Stage 3 groundwork (research data, read-only)
+
+```bash
+.venv/bin/kbot markets-download                     # settled KXBTC15M markets -> data/kalshi/markets/
+.venv/bin/kbot build-labels                         # CF history + re-verification of every market (~30 min first run)
+.venv/bin/kbot cf-download --days 7                 # cache BRTI history by hour -> data/cf/
+.venv/bin/kbot db-backup                            # pg_dump -> data/backups/
+```
+
 ## Tests and checks
 
 ```bash

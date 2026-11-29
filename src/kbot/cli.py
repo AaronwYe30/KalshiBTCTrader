@@ -5,6 +5,12 @@
     kbot status            summarize recorded data, sessions and gaps
     kbot cf-depth          measure how far back CF Benchmarks BRTI history goes
     kbot db-import-meta    load recorder meta events into Postgres (idempotent)
+    kbot validate-settlements [--cf] [--db]   Stage 2: recompute settlements from captured BRTI
+    kbot validate-books [--hours N]           Stage 2: rebuild books, compare with Kalshi ticker
+    kbot markets-download                     Stage 3 prep: settled KXBTC15M markets (live tier)
+    kbot cf-download --days N                 Stage 3 prep: cache CF BRTI history by hour
+    kbot build-labels                         Stage 3 prep: label set, every market re-verified
+    kbot db-backup                            pg_dump to data/backups/
 """
 from __future__ import annotations
 
@@ -143,6 +149,170 @@ def cmd_db_import_meta(s: Settings, _a) -> int:
     return 0
 
 
+def _write_jsonl(path: Path, rows) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as f:
+        for r in rows:
+            f.write(json.dumps(r, default=str) + "\n")
+    return path
+
+
+def _stamp() -> str:
+    return time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+
+
+def cmd_validate_settlements(s: Settings, a) -> int:
+    from kbot.ingest.replay import load_meta
+    from kbot.validate import brti_from_recordings, check_to_dict, registry_from_meta, validate_settlements
+
+    reg = registry_from_meta(load_meta(s.data_dir))
+    brti = brti_from_recordings(s.data_dir)
+    if a.cf:
+        from kbot.cfcache import fetch_hours, hours_for_markets
+        from kbot.kalshi.rest import ReadOnlyClient
+
+        async def fill():
+            c = ReadOnlyClient("prod", _signer(s, "prod"), tokens_per_s=40)
+            try:
+                settled = [m for m in reg.markets.values() if m.expiration_value is not None]
+                rows = await fetch_hours(c, hours_for_markets(settled), s.data_dir / "cf")
+            finally:
+                await c.aclose()
+            for r in rows.values():
+                brti.add_cf_history(r)
+        asyncio.run(fill())
+    rep = validate_settlements(s.data_dir, brti=brti, reg=reg)
+    out = _write_jsonl(s.data_dir / "derived" / "validation" / f"settlements_{_stamp()}.jsonl",
+                       [check_to_dict(c) for c in rep.checks])
+    summ = rep.summary()
+    print(json.dumps(summ, indent=2))
+    for c in rep.checks:
+        if c.status == "mismatch" or c.target_status == "chain_mismatch" or c.target_local == "local_mismatch":
+            print(f"  PROBLEM {c.ticker}: status={c.status} computed={c.computed} official={c.official} "
+                  f"target={c.target_status}/{c.target_local} {c.notes}")
+    if rep.brti_conflicts:
+        print(f"  BRTI source conflicts (first 5): {rep.brti_conflicts[:5]}")
+    print(f"details: {out}")
+    print("RESULT:", "PASS" if rep.ok else "FAIL")
+    if a.db:
+        from kbot.db import save_settlement_report
+        n = save_settlement_report(s.database_url, reg, rep.checks)
+        print(f"saved {n} checks to Postgres")
+    return 0 if rep.ok else 1
+
+
+def cmd_validate_books(s: Settings, a) -> int:
+    from kbot.validate import to_jsonable, validate_books
+    start = int((time.time() - a.hours * 3600) * 1000) if a.hours else None
+    res = validate_books(s.data_dir, start_ms=start)
+    out = _write_jsonl(s.data_dir / "derived" / "validation" / f"books_{_stamp()}.jsonl",
+                       [{"ticker": k} | to_jsonable(v) for k, v in res["markets"].items()])
+    def r4(x):
+        return None if x is None else round(x, 4)
+    print(f"markets: {len(res['markets'])}  ticker checks: {res['ticker_checks']}  seq gaps: {res['seq_gaps']}  "
+          f"exact match (exchange time): {r4(res['overall_match_rate'])}  within 1 s: {r4(res['overall_near_rate'])}")
+    for tk, v in res["markets"].items():
+        nr = v["near_rate"]
+        flag = "" if (nr is None or nr >= 0.99) and not v["off_grid"] else "  <-- check"
+        print(f"  {tk}: checks={v['ticker_checks']} exact={r4(v['match_rate'])} within_1s={r4(nr)} "
+              f"invalid={v['checks_while_invalid']} crossed={v['crossed_events']} off_grid={v['off_grid']}{flag}")
+    print(f"details: {out}")
+    return 0
+
+
+def cmd_markets_download(s: Settings, a) -> int:
+    from kbot.kalshi.rest import ReadOnlyClient
+    from kbot.research.labels import save_markets_file
+
+    async def run():
+        c = ReadOnlyClient("prod", None, tokens_per_s=40)
+        try:
+            out, cursor = [], None
+            while True:
+                params = {"series_ticker": a.series, "status": "settled", "limit": 1000}
+                if cursor:
+                    params["cursor"] = cursor
+                body = await c.get("/markets", params=params)
+                out.extend(body.get("markets", []))
+                cursor = body.get("cursor")
+                if not cursor or (a.max and len(out) >= a.max):
+                    return out
+        finally:
+            await c.aclose()
+    ms = asyncio.run(run())
+    p = save_markets_file(s.data_dir, a.series, ms)
+    closes = sorted(m["close_time"] for m in ms)
+    print(f"{len(ms)} settled markets ({closes[0] if closes else '-'} .. {closes[-1] if closes else '-'}) -> {p}")
+    print("note: live tier only (markets settled after the historical cutoff); see VERIFIED_FACTS 8.3")
+    return 0
+
+
+def cmd_cf_download(s: Settings, a) -> int:
+    from kbot.cfcache import HOUR_MS, fetch_hours, hour_floor
+    from kbot.kalshi.rest import ReadOnlyClient
+    end = hour_floor(int(time.time() * 1000)) - HOUR_MS
+    hours = [end - i * HOUR_MS for i in range(int(a.days * 24))]
+
+    async def run():
+        c = ReadOnlyClient("prod", _signer(s, "prod"), tokens_per_s=40)
+        try:
+            return await fetch_hours(c, hours, s.data_dir / "cf")
+        finally:
+            await c.aclose()
+    rows = asyncio.run(run())
+    empty = [h for h, r in rows.items() if not r]
+    print(f"{len(rows)} hours cached in {s.data_dir / 'cf'}; empty hours: {len(empty)}")
+    return 0
+
+
+def cmd_build_labels(s: Settings, a) -> int:
+    from kbot.cfcache import fetch_hours, hours_for_markets
+    from kbot.kalshi.rest import ReadOnlyClient
+    from kbot.market.registry import Market
+    from kbot.research.labels import build_labels, load_markets_file, save_labels
+    from kbot.state.brti import BrtiSeries
+
+    ms = load_markets_file(s.data_dir, a.series)
+    if not ms:
+        print("no markets file; run `kbot markets-download` first")
+        return 2
+    objs = [Market.from_api(m) for m in ms]
+    brti = BrtiSeries()
+
+    async def run():
+        c = ReadOnlyClient("prod", _signer(s, "prod"), tokens_per_s=40)
+        try:
+            return await fetch_hours(c, hours_for_markets(objs), s.data_dir / "cf")
+        finally:
+            await c.aclose()
+    for r in asyncio.run(run()).values():
+        brti.add_cf_history(r)
+    rows = build_labels(ms, brti)
+    p = save_labels(s.data_dir, a.series, rows)
+    st = Counter(r["status"] for r in rows)
+    usable = sum(r["usable"] for r in rows)
+    print(f"{len(rows)} labelled markets: {dict(st)}; usable: {usable} -> {p}")
+    bad = [r for r in rows if r["status"] == "mismatch"]
+    for r in bad[:10]:
+        print(f"  MISMATCH {r['ticker']}: computed {r['computed_value']} official {r['official_value']}")
+    return 0 if not bad else 1
+
+
+def cmd_db_backup(s: Settings, a) -> int:
+    import shutil
+    import subprocess
+    pg_dump = shutil.which("pg_dump") or "/Applications/Postgres.app/Contents/Versions/latest/bin/pg_dump"
+    url = s.database_url.replace("postgresql+psycopg://", "postgresql://")
+    out = s.data_dir / "backups" / f"kbot_{_stamp()}.dump"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run([pg_dump, "--format=custom", f"--file={out}", url], capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"pg_dump failed: {r.stderr.strip()[:300]}")
+        return 1
+    print(f"backup written: {out} ({out.stat().st_size/1e6:.2f} MB)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kbot")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -156,6 +326,19 @@ def main(argv: list[str] | None = None) -> int:
     cf = sub.add_parser("cf-depth")
     cf.add_argument("--max-days", type=int, default=2000)
     sub.add_parser("db-import-meta")
+    vs = sub.add_parser("validate-settlements")
+    vs.add_argument("--cf", action="store_true", help="fill uncaptured windows from CF history (read-only)")
+    vs.add_argument("--db", action="store_true", help="save markets and checks to Postgres")
+    vb = sub.add_parser("validate-books")
+    vb.add_argument("--hours", type=float, default=None, help="only the last N hours")
+    md = sub.add_parser("markets-download")
+    md.add_argument("--series", default="KXBTC15M")
+    md.add_argument("--max", type=int, default=None)
+    cd = sub.add_parser("cf-download")
+    cd.add_argument("--days", type=float, default=7)
+    bl = sub.add_parser("build-labels")
+    bl.add_argument("--series", default="KXBTC15M")
+    sub.add_parser("db-backup")
     a = ap.parse_args(argv)
 
     try:
@@ -165,7 +348,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     setup_logging(s.log_dir, s.log_level, name=a.cmd)
     handlers = {"config": cmd_config, "record": cmd_record, "status": cmd_status,
-                "cf-depth": cmd_cf_depth, "db-import-meta": cmd_db_import_meta}
+                "cf-depth": cmd_cf_depth, "db-import-meta": cmd_db_import_meta,
+                "validate-settlements": cmd_validate_settlements, "validate-books": cmd_validate_books,
+                "markets-download": cmd_markets_download, "cf-download": cmd_cf_download,
+                "build-labels": cmd_build_labels, "db-backup": cmd_db_backup}
     return handlers[a.cmd](s, a)
 
 

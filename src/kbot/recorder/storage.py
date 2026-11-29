@@ -45,6 +45,43 @@ def read_zst(path: Path) -> bytes:
     return b"".join(out)
 
 
+def iter_zst_lines(path: Path, chunk: int = 1 << 20):
+    """Stream lines from a raw file with bounded memory, frame by frame and chunk by chunk.
+    Same tolerance as read_zst: several frames per file and a truncated last frame."""
+    dctx = zstd.ZstdDecompressor()
+    dobj = dctx.decompressobj()
+    fresh = True            # dobj has not finished a frame yet
+    buf = b""
+    with open(path, "rb") as f:
+        while True:
+            data = f.read(chunk)
+            if not data:
+                break
+            while data:
+                try:
+                    out = dobj.decompress(data)
+                except zstd.ZstdError:
+                    if fresh:
+                        data = b""          # corrupt data: stop this file, keep what we have
+                        break
+                    dobj, fresh = dctx.decompressobj(), True   # previous frame ended exactly here
+                    continue
+                fresh = False
+                if out:
+                    buf += out
+                    *lines, buf = buf.split(b"\n")
+                    yield from (ln for ln in lines if ln.strip())
+                rest = dobj.unused_data
+                if rest:                    # a frame ended inside this chunk; start the next one
+                    dobj, fresh = dctx.decompressobj(), True
+                data = rest
+            else:
+                continue
+            break
+    if buf.strip():
+        yield buf
+
+
 def iter_raw_lines(path: Path):
     """Yield parsed JSON records from a raw recorder file."""
     for line in read_zst(path).splitlines():
