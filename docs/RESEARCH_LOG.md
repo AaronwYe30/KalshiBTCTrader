@@ -44,3 +44,53 @@ Model 0 did not beat the last trade price at any checkpoint on research data, an
 **Variants tried so far:** 3 (volatility windows, research data only). Holdout P evaluations: 0.
 
 **Holdout result:** —
+
+---
+
+## H-002 — Model 0 with a realistic (fat-tailed) move distribution beats the market price
+
+**Registered:** 2026-11-29, by the owner. **Status:** registered, not yet evaluated.
+**Holdout:** P (markets closing 2026-11-01 → 2026-11-28). This is the **second** hypothesis on Holdout P.
+**Motivation (research data only):** H-001 research run showed Model 0 unbiased overall but overconfident in
+strong calls (e.g. at 600 s, predictions ≥ 90% averaged 95.2% but won 92.5%), consistent with Gaussian tails
+being too thin.
+
+**Model:** Model 0's conditional mean m and standard deviation s of the settlement average A (same inputs, no
+look-ahead, volatility window fixed at **15 min** from H-001's selection). Only the distribution of the
+standardized error z = (A − m)/s changes. P(YES) = P(A ≥ K − 0.005) under the candidate distribution.
+
+**Candidates (all fitted on research data only):**
+- **A — Student-t:** z ~ t(ν) scaled to unit variance; ν fitted by maximum likelihood, one ν per checkpoint.
+- **B — Empirical:** empirical CDF of realized z per checkpoint (linear interpolation; tails beyond the data
+  extended with the most extreme observed values).
+- **C — Recalibration:** logistic (Platt) recalibration of Model 0's P(YES), logit(p') = a + b·logit(p), one (a, b)
+  per checkpoint.
+
+**Selection (research data only):** fit each candidate on markets closing 2026-09-23 → 2026-10-20; compute mean
+log loss pooled over the five checkpoints on markets closing 2026-10-21 → 2026-10-31; the lowest wins (ties →
+B, then A). Refit the winner on all research data (2026-09-23 → 2026-10-31) and freeze its parameters before
+the holdout evaluation.
+
+**Benchmark, checkpoints, metric, bootstrap:** identical to H-001 (last trade YES price in the 60 s before t;
+600/300/120/60/30 s; mean log loss market − model; probabilities clipped to [0.001, 0.999]; day-block
+bootstrap, 10,000 resamples).
+
+**Pass rule:** for at least one checkpoint, the **99.5%** confidence interval of (market LL − model LL) is
+entirely above 0. (Stricter than H-001's 99% because this is a second test on the same holdout.)
+
+**What a pass means:** better prediction than the last trade price at that horizon. Not profit; profitability
+needs a separate hypothesis on Holdout E.
+
+**Selection (research data, 2026-11-29):** fit 2026-09-23→10-20 (13,280 rows), validate 2026-10-21→10-31 (5,200 rows).
+Validation mean log loss: A 0.27862, B 0.27712, **C 0.27705 → selected C (Platt recalibration)**. For reference, plain
+Model 0 scored **0.27664** — lower than every candidate: the tail/overconfidence correction learned in early October did
+not carry over to late October. Fitted on the fit period: A ν = 2.75–5 by checkpoint (fat tails confirmed); C b = 0.75–0.94
+(shrinks extreme probabilities).
+Selected C (fit-period parameters) vs market on the validation period, 99.5% day-block CI (11 days, 1,040 markets):
+600 s −0.00105 [−0.01379, 0.00754]; 300 s −0.01143 [−0.02414, 0.00138]; 120 s −0.02092 [−0.03967, −0.00085];
+60 s −0.01622 [−0.02841, −0.00112]; 30 s −0.00152 [−0.00758, 0.00511]. Not the H-002 result.
+**Pending:** refit C on all research data and freeze (`kbot h002-research`) before the Holdout P evaluation.
+
+**Variants tried so far:** 3 candidates (selection on research validation data). Holdout P evaluations: 0.
+
+**Holdout result:** —

@@ -42,10 +42,17 @@ class Row:
     note: str | None = None
 
 
-def features_at(ticks: Callable[[int], Decimal | None], close_ms: int, offset_s: int, target: Decimal,
-                windows_min=WINDOWS_MIN) -> tuple[dict[int, float], str | None]:
-    """Model 0 probabilities at checkpoint t for each volatility window. `ticks(ms)` returns the
-    whole-second BRTI value at ms or None."""
+@dataclass
+class Inputs:
+    spot: Decimal
+    published_sum: Decimal
+    published: int
+    sigma: dict[int, float]     # window minutes -> realized volatility
+
+
+def model_inputs(ticks: Callable[[int], Decimal | None], close_ms: int, offset_s: int,
+                 windows_min=WINDOWS_MIN) -> tuple[Inputs | None, str | None]:
+    """Everything Model 0 may know at checkpoint t = close - offset. Shared by H-001 and H-002."""
     t = close_ms - offset_s * 1000
     # Only values stamped strictly before t are known at t (a value stamped at t arrives ~0.1 s later).
     t_k = (t - 1000) if t % 1000 == 0 else (t - t % 1000)
@@ -55,22 +62,29 @@ def features_at(ticks: Callable[[int], Decimal | None], close_ms: int, offset_s:
         if spot is not None:
             break
     if spot is None:
-        return {}, "no_spot"
+        return None, "no_spot"
     start = close_ms - 60_000
     known_window = range(start, min(t_k + 1000, close_ms), 1000)
     published_vals = [v for ms in known_window if (v := ticks(ms)) is not None]
     if len(published_vals) != len(known_window):
-        return {}, "window_gap"
-    tau = offset_s
-    out = {}
+        return None, "window_gap"
+    sig = {}
     for w in windows_min:
         series = [v for ms in range(t_k - w * 60_000 + 1000, t_k + 1000, 1000) if (v := ticks(ms)) is not None]
         if len(series) < 0.95 * w * 60:
-            return {}, f"sigma_gap_{w}"
-        sigma = realized_sigma(series)
-        out[w] = p_yes(spot, target, tau, sigma, published_sum=sum(published_vals, Decimal(0)),
-                       published=len(published_vals)).p_yes
-    return out, None
+            return None, f"sigma_gap_{w}"
+        sig[w] = realized_sigma(series)
+    return Inputs(spot, sum(published_vals, Decimal(0)), len(published_vals), sig), None
+
+
+def features_at(ticks: Callable[[int], Decimal | None], close_ms: int, offset_s: int, target: Decimal,
+                windows_min=WINDOWS_MIN) -> tuple[dict[int, float], str | None]:
+    """Model 0 probabilities at checkpoint t for each volatility window."""
+    inp, note = model_inputs(ticks, close_ms, offset_s, windows_min)
+    if inp is None:
+        return {}, note
+    return {w: p_yes(inp.spot, target, offset_s, inp.sigma[w], published_sum=inp.published_sum,
+                     published=inp.published).p_yes for w in windows_min}, None
 
 
 @dataclass

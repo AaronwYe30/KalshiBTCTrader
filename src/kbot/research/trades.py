@@ -40,7 +40,7 @@ def endpoint_for(checkpoint_s: int, trades_cutoff_s: int) -> str:
 
 
 async def download(client, data_dir: Path, series: str, markets: list, trades_cutoff_s: int,
-                   offsets=OFFSETS_S) -> int:
+                   offsets=OFFSETS_S, _allow_holdout: bool = False) -> int:
     """markets: objects with .ticker and .close_ms. Never call with holdout markets (guarded)."""
     cache = load_cache(data_dir, series)
     p = cache_path(data_dir, series)
@@ -49,7 +49,8 @@ async def download(client, data_dir: Path, series: str, markets: list, trades_cu
     todo = [(m, o) for m in markets for o in offsets if (m.ticker, o) not in cache]
     with open(p, "a") as f:
         for i, (m, off) in enumerate(todo):
-            assert_not_holdout(m.close_ms, "checkpoint trade")
+            if not _allow_holdout:
+                assert_not_holdout(m.close_ms, "checkpoint trade")
             t = m.close_ms // 1000 - off
             body = await client.get(endpoint_for(t, trades_cutoff_s), auth=client.signer is not None,
                                     params={"ticker": m.ticker, "limit": 1, "min_ts": t - LOOKBACK_S, "max_ts": t})

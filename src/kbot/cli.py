@@ -13,6 +13,8 @@
     kbot db-backup                            pg_dump to data/backups/
     kbot trades-download                      Stage 3: last trade before each H-001 checkpoint (research period)
     kbot h001-research                        Stage 3: H-001 volatility selection + research-period comparison
+    kbot h002-research                        Stage 3: H-002 candidate selection (fit Sep 23-Oct 20, validate Oct 21-31)
+    kbot holdout-evaluate --i-understand-this-runs-once   ONE-TIME H-001 + H-002 test on Holdout P
 """
 from __future__ import annotations
 
@@ -367,6 +369,78 @@ def cmd_h001_research(s: Settings, a) -> int:
     return 0
 
 
+def cmd_h002_research(s: Settings, a) -> int:
+    from dataclasses import asdict
+
+    from kbot.research.h002 import CANDIDATES, fit, mean_log_loss, select
+    from kbot.research.h002_run import build_zrows, compare_with_market, split
+
+    rows, notes = build_zrows(s.data_dir, a.series)
+    train, valid = split(rows)
+    winner, scores = select(train, valid)
+    print("H-002 RESEARCH DATA ONLY. Holdout P not touched.")
+    print(f"rows: {len(rows)} (fit {len(train)}, validate {len(valid)})  notes: {dict(notes)}")
+    from kbot.research.h001 import log_loss
+    baseline = sum(log_loss(r.p0, r.y) for r in valid) / len(valid)
+    print(f"validation mean log loss: Model 0 (normal) {baseline:.5f}  " +
+          "  ".join(f"{c} {scores[c]:.5f}" for c in CANDIDATES) + f"  -> selected {winner}")
+    fw = fit(winner, train)
+    print(f"selected candidate {winner} (fitted on Sep 23-Oct 20) vs market on Oct 21-31, 99.5% day-block CI:")
+    print(f"{'checkpoint':>10} {'n':>6} {'days':>5} {'LL market':>10} {'LL model':>10} {'diff':>9} {'99.5% CI':>22}")
+    comps = compare_with_market(fw, valid, resamples=a.resamples)
+    for c in comps:
+        if c:
+            print(f"{c.offset_s:>9}s {c.n:>6} {c.n_days:>5} {c.ll_market:>10.5f} {c.ll_model:>10.5f} "
+                  f"{c.diff:>9.5f}  [{c.ci_low:.5f}, {c.ci_high:.5f}]")
+    frozen = fit(winner, rows)          # registered: refit the winner on all research data, then freeze
+    out = s.data_dir / "derived" / "h002" / f"frozen_{_stamp()}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"selected": winner, "validation_scores": scores, "validation_model0": baseline,
+                               "fit_period": "2026-09-23..2026-10-20", "validation_period": "2026-10-21..2026-10-31",
+                               "frozen_params_all_research": frozen.params(),
+                               "frozen_model": frozen.to_json(),
+                               "validation_comparison": [asdict(c) for c in comps if c],
+                               "in_sample_all_research_ll": mean_log_loss(frozen, rows)}, indent=2, default=str))
+    print(f"frozen parameters for the Holdout P evaluation: {out}")
+    print("Research data only: not the H-002 result.")
+    return 0
+
+
+def cmd_holdout_evaluate(s: Settings, a) -> int:
+    from kbot.config import REPO_ROOT
+    from kbot.kalshi.rest import ReadOnlyClient
+    from kbot.market.registry import iso_ms
+    from kbot.research.holdout_eval import HoldoutLocked, evaluate
+    from kbot.research.trades import download
+
+    def fetch(markets):
+        async def run():
+            c = ReadOnlyClient("prod", _signer(s, "prod"), tokens_per_s=a.rate)
+            try:
+                cut = (await c.get("/historical/cutoff", auth=True))["trades_created_ts"]
+                return await download(c, s.data_dir, a.series, markets, iso_ms(cut) // 1000, _allow_holdout=True)
+            finally:
+                await c.aclose()
+        n = asyncio.run(run())
+        print(f"holdout checkpoint trades downloaded: {n} new")
+
+    try:
+        res = evaluate(REPO_ROOT, s.data_dir, confirm=a.i_understand_this_runs_once, download_trades=fetch,
+                       series=a.series)
+    except HoldoutLocked as e:
+        print(str(e))
+        return 2
+    print(f"HOLDOUT P — {res['markets']} markets ({res['period']})")
+    for name in ("H-001", "H-002"):
+        v = res[name]
+        print(f"\n{name}: {'PASS' if v['pass'] else 'FAIL'} (needs CI above 0 at {v['level']:.1%} at >= 1 checkpoint)")
+        for c in v["comparisons"]:
+            print(f"  {c['offset_s']:>4}s n={c['n']} days={c['n_days']} diff={c['diff']:.5f} "
+                  f"CI=[{c['ci_low']:.5f}, {c['ci_high']:.5f}]")
+    print("\nRecorded in docs/RESEARCH_LOG.md and data/derived/holdout/P_result.json. This cannot be re-run.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kbot")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -400,6 +474,13 @@ def main(argv: list[str] | None = None) -> int:
     hr = sub.add_parser("h001-research")
     hr.add_argument("--series", default="KXBTC15M")
     hr.add_argument("--resamples", type=int, default=10_000)
+    h2 = sub.add_parser("h002-research")
+    h2.add_argument("--series", default="KXBTC15M")
+    h2.add_argument("--resamples", type=int, default=10_000)
+    he = sub.add_parser("holdout-evaluate")
+    he.add_argument("--series", default="KXBTC15M")
+    he.add_argument("--rate", type=float, default=50)
+    he.add_argument("--i-understand-this-runs-once", action="store_true")
     a = ap.parse_args(argv)
 
     try:
@@ -413,7 +494,8 @@ def main(argv: list[str] | None = None) -> int:
                 "validate-settlements": cmd_validate_settlements, "validate-books": cmd_validate_books,
                 "markets-download": cmd_markets_download, "cf-download": cmd_cf_download,
                 "build-labels": cmd_build_labels, "db-backup": cmd_db_backup,
-                "trades-download": cmd_trades_download, "h001-research": cmd_h001_research}
+                "trades-download": cmd_trades_download, "h001-research": cmd_h001_research,
+                "h002-research": cmd_h002_research, "holdout-evaluate": cmd_holdout_evaluate}
     return handlers[a.cmd](s, a)
 
 
