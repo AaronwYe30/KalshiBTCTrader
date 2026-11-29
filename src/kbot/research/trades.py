@@ -51,7 +51,7 @@ async def download(client, data_dir: Path, series: str, markets: list, trades_cu
         for i, (m, off) in enumerate(todo):
             assert_not_holdout(m.close_ms, "checkpoint trade")
             t = m.close_ms // 1000 - off
-            body = await client.get(endpoint_for(t, trades_cutoff_s),
+            body = await client.get(endpoint_for(t, trades_cutoff_s), auth=client.signer is not None,
                                     params={"ticker": m.ticker, "limit": 1, "min_ts": t - LOOKBACK_S, "max_ts": t})
             tr = (body.get("trades") or [None])[0]
             rec = {"ticker": m.ticker, "offset_s": off, "checkpoint_s": t,

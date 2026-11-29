@@ -46,7 +46,7 @@ class ReadOnlyClient:
         await self._client.aclose()
 
     async def get(self, path: str, params: dict | None = None, auth: bool = False,
-                  cost: int = DEFAULT_COST, retries: int = 4) -> dict:
+                  cost: int = DEFAULT_COST, retries: int = 6) -> dict:
         url = self.base + path
         full_path = urlparse(url).path
         for attempt in range(retries + 1):
@@ -62,7 +62,8 @@ class ReadOnlyClient:
             if r.status_code == 200:
                 return r.json()
             if r.status_code in (429, 500, 502, 503, 504) and attempt < retries:
-                await self._backoff(attempt, f"HTTP {r.status_code}")
+                # 429 has no Retry-After: back off harder than for server errors.
+                await self._backoff(attempt + (2 if r.status_code == 429 else 0), f"HTTP {r.status_code}")
                 continue
             raise KalshiHTTPError(r.status_code, path, r.text)
         raise RuntimeError("unreachable")

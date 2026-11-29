@@ -34,6 +34,13 @@ entirely above 0. Confidence intervals by **day-block bootstrap** (resample whol
 **What a pass means:** the model predicts better than the market price at that horizon. It does **not** imply
 profit; that requires a separate hypothesis on Holdout E with spread, fees, latency and fill modelling.
 
+**Volatility selection (research data, 2026-11-29):** mean pooled log loss 5 min 0.28329, **15 min 0.27913**, 60 min 0.27986 → **W = 15 min** fixed for the Holdout P evaluation. Output: `data/derived/h001/research_20261129T164329Z.json`.
+
+**Research-period comparison (not the H-001 result), W = 15 min, 3,695–3,696 markets / 39 days per checkpoint:**
+diff (market LL − model LL) and 99% day-block CI: 600 s −0.00177 [−0.00719, 0.00307]; 300 s −0.01423 [−0.02103, −0.00767];
+120 s −0.02678 [−0.03748, −0.01667]; 60 s −0.02290 [−0.04265, −0.00771]; 30 s −0.00101 [−0.00644, 0.00400].
+Model 0 did not beat the last trade price at any checkpoint on research data, and was significantly worse at 300, 120 and 60 s.
+
 **Variants tried so far:** 3 (volatility windows, research data only). Holdout P evaluations: 0.
 
 **Holdout result:** —

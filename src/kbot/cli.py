@@ -326,9 +326,10 @@ def cmd_trades_download(s: Settings, a) -> int:
         markets = markets[: a.max_markets]
 
     async def run():
-        c = ReadOnlyClient("prod", None, tokens_per_s=100)
+        # Authenticated (read-only key): account rate limits instead of stricter anonymous ones.
+        c = ReadOnlyClient("prod", _signer(s, "prod"), tokens_per_s=a.rate)
         try:
-            cut = (await c.get("/historical/cutoff"))["trades_created_ts"]
+            cut = (await c.get("/historical/cutoff", auth=True))["trades_created_ts"]
             return await download(c, s.data_dir, a.series, markets, iso_ms(cut) // 1000)
         finally:
             await c.aclose()
@@ -395,6 +396,7 @@ def main(argv: list[str] | None = None) -> int:
     td = sub.add_parser("trades-download")
     td.add_argument("--series", default="KXBTC15M")
     td.add_argument("--max-markets", type=int, default=None)
+    td.add_argument("--rate", type=float, default=50, help="read tokens/s (10 per request); lower on HTTP 429")
     hr = sub.add_parser("h001-research")
     hr.add_argument("--series", default="KXBTC15M")
     hr.add_argument("--resamples", type=int, default=10_000)
