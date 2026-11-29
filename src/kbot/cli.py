@@ -11,6 +11,8 @@
     kbot cf-download --days N                 Stage 3 prep: cache CF BRTI history by hour
     kbot build-labels                         Stage 3 prep: label set, every market re-verified
     kbot db-backup                            pg_dump to data/backups/
+    kbot trades-download                      Stage 3: last trade before each H-001 checkpoint (research period)
+    kbot h001-research                        Stage 3: H-001 volatility selection + research-period comparison
 """
 from __future__ import annotations
 
@@ -313,6 +315,57 @@ def cmd_db_backup(s: Settings, a) -> int:
     return 0
 
 
+def cmd_trades_download(s: Settings, a) -> int:
+    from kbot.kalshi.rest import ReadOnlyClient
+    from kbot.market.registry import iso_ms
+    from kbot.research.h001_run import research_markets
+    from kbot.research.trades import download
+
+    markets = research_markets(s.data_dir, a.series)
+    if a.max_markets:
+        markets = markets[: a.max_markets]
+
+    async def run():
+        c = ReadOnlyClient("prod", None, tokens_per_s=100)
+        try:
+            cut = (await c.get("/historical/cutoff"))["trades_created_ts"]
+            return await download(c, s.data_dir, a.series, markets, iso_ms(cut) // 1000)
+        finally:
+            await c.aclose()
+    n = asyncio.run(run())
+    print(f"research markets: {len(markets)}; new checkpoint records: {n}")
+    return 0
+
+
+def cmd_h001_research(s: Settings, a) -> int:
+    from dataclasses import asdict
+
+    from kbot.research.h001 import WINDOWS_MIN, day_block_bootstrap, select_window
+    from kbot.research.h001_run import build_rows
+    from kbot.research.trades import OFFSETS_S
+
+    rows, notes = build_rows(s.data_dir, a.series)
+    w, means = select_window(rows)
+    comps = [day_block_bootstrap(rows, w, off, resamples=a.resamples) for off in OFFSETS_S]
+    print("H-001 RESEARCH PERIOD ONLY (markets closing 2026-09-23 .. 2026-10-31). Holdout P not touched.")
+    print(f"rows: {len(rows)}  notes: {dict(notes)}")
+    print("volatility window selection (mean log loss, lower is better):",
+          {f"{k} min": round(v, 5) for k, v in means.items()}, f"-> selected {w} min")
+    print(f"{'checkpoint':>10} {'n':>6} {'days':>5} {'LL market':>10} {'LL model':>10} {'diff':>9} {'99% CI':>22}")
+    for c in comps:
+        if c:
+            print(f"{c.offset_s:>9}s {c.n:>6} {c.n_days:>5} {c.ll_market:>10.5f} {c.ll_model:>10.5f} "
+                  f"{c.diff:>9.5f}  [{c.ci_low:.5f}, {c.ci_high:.5f}]")
+    out = s.data_dir / "derived" / "h001" / f"research_{_stamp()}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"selected_window_min": w, "window_means": means, "notes": dict(notes),
+                               "windows_tried": list(WINDOWS_MIN),
+                               "comparisons": [asdict(c) for c in comps if c]}, indent=2))
+    print(f"saved: {out}")
+    print("diff > 0 means Model 0 had lower log loss than the last trade price. Research data only: not a result.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kbot")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -339,6 +392,12 @@ def main(argv: list[str] | None = None) -> int:
     bl = sub.add_parser("build-labels")
     bl.add_argument("--series", default="KXBTC15M")
     sub.add_parser("db-backup")
+    td = sub.add_parser("trades-download")
+    td.add_argument("--series", default="KXBTC15M")
+    td.add_argument("--max-markets", type=int, default=None)
+    hr = sub.add_parser("h001-research")
+    hr.add_argument("--series", default="KXBTC15M")
+    hr.add_argument("--resamples", type=int, default=10_000)
     a = ap.parse_args(argv)
 
     try:
@@ -351,7 +410,8 @@ def main(argv: list[str] | None = None) -> int:
                 "cf-depth": cmd_cf_depth, "db-import-meta": cmd_db_import_meta,
                 "validate-settlements": cmd_validate_settlements, "validate-books": cmd_validate_books,
                 "markets-download": cmd_markets_download, "cf-download": cmd_cf_download,
-                "build-labels": cmd_build_labels, "db-backup": cmd_db_backup}
+                "build-labels": cmd_build_labels, "db-backup": cmd_db_backup,
+                "trades-download": cmd_trades_download, "h001-research": cmd_h001_research}
     return handlers[a.cmd](s, a)
 
 
