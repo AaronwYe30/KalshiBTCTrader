@@ -2,7 +2,7 @@
 
 > **Audience:** Claude Code (implementer) and the project owner.
 > **Status:** Supersedes the v1 handoff. Research-first. No live trading without explicit owner authorization.
-> **Version:** v2.1 — Stage 0 corrections applied 2026-11-28. Detailed evidence for every fact in §3 is in `docs/VERIFIED_FACTS.md` (source URLs, dates, script output). Re-verify anything marked **[VERIFY]** before relying on it.
+> **Version:** v2.3 — 2026-11-30 (spot feed and two descriptive studies added, D-031…D-034). v2.2 — 2026-11-30. Adds the stage status table (§0.1), per-stage rules and outcomes (§12), the locked holdout and research results to date (§7), and the CLI and decision index (Appendices A–B). v2.1 (2026-11-28) applied the Stage 0 corrections. Detailed evidence for every fact in §3 is in `docs/VERIFIED_FACTS.md` (source URLs, dates, script output). Re-verify anything marked **[VERIFY]** before relying on it.
 
 ---
 
@@ -16,6 +16,17 @@
 6. Ask the owner only questions that genuinely block progress. Record every assumption you make in `docs/DECISIONS.md`.
 7. Never place real-money orders, never read live-trading credentials, and never change mode to `live` unless the owner explicitly authorizes that specific step in chat.
 8. Do not add infrastructure (Redis, Kafka, Kubernetes, message brokers, cloud services, extra databases) without a demonstrated need and owner approval.
+9. **Keep this spec current, continuously.** Update this file in the same piece of work whenever any of these happens — do not batch updates to the end of a stage: a decision is added to `DECISIONS.md`; a rule, threshold or design choice changes; a stage's status changes (started, built, accepted, blocked); a research or holdout result comes in; a command is added. Update the stage status table (§0.1), the affected section, that stage's notes in §12, Appendix A/B as needed, and add a changelog line. Then sync the Project copy (`claude/kalshi_btc15m_bot_spec_v2.md`). `docs/DECISIONS.md` stays the detailed log (reasoning, evidence, dates); this spec carries the rules that are in force. If the two disagree, stop and ask the owner.
+
+### 0.1 Stage status (update whenever a stage's status changes)
+
+| Stage | Status | Date | Key decisions |
+|---|---|---|---|
+| 0 — Verification spike | **Accepted by the owner** | 2026-11-28 | D-001…D-016 |
+| 1 — Foundation + recorder | Built; 48-hour acceptance run in progress (ends ≈ 2026-12-01 00:04 local) | — | D-017…D-019 |
+| 2 — Normalization, state, settlement validator | All checks pass on data so far; thresholds confirmed (D-023); formal acceptance after the 48-hour run | — | D-020…D-023 |
+| 3 — Research / go-no-go | Built in parallel (D-027). H-001 and H-002 run on research data; one-time holdout evaluation locked until Stages 1 and 2 are accepted. Adopted 2026-11-30: spot price recorder (**built**, 5/5 tests pass on the owner's Mac 2026-11-30; starts after the 48-hour run), Kalshi-vs-BRTI lag study and market calibration study (not yet built) | — | D-024…D-034 |
+| 4–8 | Not started | — | — |
 
 ---
 
@@ -31,9 +42,9 @@ Optimize long-run net P&L subject to drawdown and risk-of-ruin limits. Win rate 
 
 ## 2. Local-first delivery
 
-- Everything runs on one ordinary computer: Python backend, local PostgreSQL (Docker Compose), local files for raw data/Parquet/logs/backups, `.env` for secrets (gitignored).
+- Everything runs on one ordinary computer: Python backend, local PostgreSQL (**Postgres.app on macOS, localhost:5432, user/db `kbot`** — D-017; Docker is not used), local files for raw data/Parquet/logs/backups, `.env` for secrets (gitignored).
 - No AWS, cloud database, hosted broker, Kubernetes or paid service is required for any stage before Stage 8.
-- The Python app must be runnable and debuggable directly from a terminal/IDE; Docker Compose is only for Postgres (and optional tooling).
+- The Python app must be runnable and debuggable directly from a terminal/IDE.
 - **Laptops sleep.** The system must detect sleep/wake (wall-clock vs monotonic jump), treat wake as a crash-recovery event, and record collection gaps explicitly (§9 `collection_sessions`). Never imply 24/7 operation.
 - **Optional (owner decision):** if data gaps from sleep become a problem, run the recorder on a second always-on local machine (spare PC/Raspberry Pi). This is still local, not cloud.
 
@@ -105,6 +116,15 @@ EventSource (live WS/REST | recorded files) ──► Normalizer/Validator ─�
 
 ### 4.2 Processes (keep it to these)
 1. **`recorder`** — two WebSocket connections: a light **reference** connection (`cfbenchmarks_value`, `cfbenchmarks_value_5hz`) and a heavy **market** connection (`orderbook_delta`, `trade`, `ticker`, `market_lifecycle_v2`). Readers never block; frames are written to append-only compressed files by a separate task. Also snapshots market metadata via REST at open and after settlement. Runs independently of the trading engine and should rarely be restarted.
+   **Recorder rules in force (Stage 1–2 findings):**
+   - The BRTI reference feed runs on its own connection, separate from the market connection.
+   - **One subscription id (sid) per channel per connection** (D-018). A repeat `subscribe` for a channel just replies `ok`. Add markets with `update_subscription` and remove them with `update_subscription` + `delete_markets`; **never** `unsubscribe` a shared sid per market (that silenced an active market for 13 minutes in trial 1). Use `get_snapshot` to resync a book.
+   - `ok` / `unsubscribed` control replies consume sid sequence numbers; the gap checker must count them.
+   - Set `use_yes_price=false` explicitly so NO levels arrive in NO-leg pricing (D-007).
+   - Silence watchdog: a subscribed, open market with no frames for 60 s raises `market_silent` and triggers recovery.
+   - **One zstd compressor per raw file** (D-019); a shared compressor corrupted files. Read raw files with the streaming reader only, never whole-file decompression.
+   - Book validity (D-021): a book is invalid (blocks trading) on a seq gap, a crossed book, or before its first snapshot after (re)subscribe; it becomes valid again only after a fresh snapshot.
+   **Spot price recorder (D-031):** `kbot record-spot` is a **separate process** that records Coinbase Exchange BTC-USD `ticker` and `heartbeat` (public feed, no key; VERIFIED_FACTS §10) with local receive timestamps, in the same raw format, under `data/spot/` (own manifest and meta log; no Kalshi tool reads it). It is separate so a spot-feed problem can never affect Kalshi capture. A connection with no message for 10 s (heartbeats arrive every second) is treated as dead and reconnected; disconnects are logged; out-of-order tickers are counted; any internal failure stops the process loudly. Runs from the end of the Stage 1 run through January 2027. Spot is a feature only, never a label.
 2. **`engine`** — the event-driven core in a single asyncio process; the **single writer** for orders, positions and decisions.
 3. **`api`** — FastAPI, read-only views of DB state plus kill-switch endpoints. Not in the trading critical path.
 4. **`research`** — scripts/notebooks that read raw files/Parquet/DuckDB. Never writes to trading tables.
@@ -184,6 +204,28 @@ Net P&L after all costs; EV per trade predicted vs realized (EV realization rati
 
 ### 7.5 Go/no-go gate (end of Stage 3)
 Proceed to building execution only if, on the locked holdout: model beats market mid on log loss with a CI excluding zero in at least one pre-registered bucket; net EV > 0 under the pessimistic fill bound **or** under the taker model at measured latency; required sample size reached. Otherwise stop and report.
+Until Stage 5 recording provides enough live order-book history, the market benchmark is the **last trade price before each checkpoint** (from `/markets/trades` / `/historical/trades`), because recorded mid is not available for the research period.
+
+### 7.6 Holdout rules in force (D-025, D-028, D-030)
+- **Two-part locked holdout** (`docs/HOLDOUT.md`, locked — never edit):
+  - **Holdout P (past):** markets closing 2026-11-01 → 2026-11-28 UTC.
+  - **Holdout E (forward):** markets closing in January 2027.
+  - **Research period:** 2026-09-23 → 2026-10-31, plus 2026-11-29 onward (before Holdout E).
+- Research code goes through the holdout guard (`src/kbot/research/holdout.py`), which refuses holdout dates. Only the holdout evaluation is allowed past it.
+- Every hypothesis is pre-registered in `docs/RESEARCH_LOG.md` (features, parameters, selection rule, pass level) and its model is **frozen to a file** before any holdout data is loaded.
+- The holdout is evaluated **once** with `kbot holdout-evaluate --i-understand-this-runs-once`, which refuses to run unless: the flag is given; `DECISIONS.md` records "Stage 1 accepted by the owner" and "Stage 2 accepted by the owner"; and no lock file `data/derived/holdout/P.lock` exists. The lock is written after the data download and before scoring, so a second run is impossible. Results are written automatically to `RESEARCH_LOG.md` and `data/derived/holdout/P_result.json`.
+- Every variant tried is counted and reported.
+
+### 7.7 Research results to date (research data only; holdout not yet evaluated)
+- **Labels:** 6,410 / 6,410 settled markets (2026-09-22 → 11-29) reproduced exactly from CF BRTI history, 0 ties; 80 missing 15-minute slots (likely maintenance).
+- **H-001 (Model 0 vs market):** 15-minute volatility window selected. Model 0 is **worse than the last trade price** at every checkpoint, significantly at 300, 120 and 60 s before close. It is unbiased but overconfident (e.g. ≥ 90% calls at 600 s stated 95.2%, won 92.5%). Holdout pass level: 99%.
+- **H-002 (calibrated Model 0):** candidates Student-t, empirical z, Platt scaling; fit 2026-09-23 → 10-20, selected on 10-21 → 10-31. Platt selected among the three on validation log loss (0.27705 vs 0.27712 empirical z, 0.27862 Student-t); uncalibrated Model 0 scored 0.27664 on the same days, so calibration did not improve on it. It still loses to the market at 120 and 60 s. Frozen model: `data/derived/h002/frozen_20261129T171313Z.json`. Holdout pass level: 99.5%.
+- **Working conclusion:** no BRTI-only edge so far. The default expectation (§1) stands until the holdout says otherwise.
+
+### 7.8 Next research (adopted 2026-11-30; descriptive, research data only)
+- **Kalshi-vs-BRTI lead–lag (D-032):** on recordings closing ≥ 2026-11-29 (before Holdout E), measure whether Kalshi's prices react late to BRTI 5 Hz moves, by how much, how often the gap exceeds fees + spread, and whether it survives measured latency. If it shows something, pre-register **H-003** for Holdout E before any January data is read; spot-price lead (D-031 data) is tested the same way.
+- **Market calibration (D-033):** last-trade price vs outcome by price bucket and checkpoint, research period 2026-09-23 → 10-31 only, with the fee at each price (fee ∝ P(1−P), smallest at extremes).
+- **Not pursued now (D-034):** YES + NO ask < $1 (needs a crossed book, which the exchange prevents); Polymarket feed (deferred); H-002 stays registered.
 
 ---
 
@@ -250,7 +292,9 @@ Tables:
 - `risk_events`, `system_events`, `mode_and_kill_events` (audit)
 - `model_registry`, `backtest_runs` (params, data range, variant count, results)
 
-Do not store per-tick features or every book delta in Postgres; recompute from raw files. Unique constraints for idempotent ingestion. Nightly `pg_dump` to `data/backups/`.
+**Built so far:** migration 0001 (`runs`, `collection_sessions`, `data_gaps`) and 0002 (`settlement_specs`, `markets`, `settlement_checks`). The other tables are added in the stage that first needs them.
+
+Do not store per-tick features or every book delta in Postgres; recompute from raw files. Unique constraints for idempotent ingestion. Nightly `pg_dump` to `data/backups/` (`kbot db-backup`).
 
 ---
 
@@ -280,18 +324,22 @@ Reconciliation mismatch; stuck/unknown order; exchange pause or outage; feed out
 **Stage 0 — Verification spike (no app code; small scripts allowed).**
 Confirm every item in §3 from official docs; get demo credentials; make one authenticated read call each to demo and production public data; subscribe to `cfbenchmarks_value` and `orderbook_delta` for a live KXBTC15M market; measure round-trip latency from this machine. Output `docs/VERIFIED_FACTS.md`, `docs/SETTLEMENT_SPEC.md`, `docs/DECISIONS.md`.
 *Accept:* owner reviews the docs; all [VERIFY] items resolved or explicitly marked as risks.
+*Outcome:* **accepted 2026-11-28** (D-016). Rules that came out of it: production key is **read-only** by design (D-005); `use_yes_price` set explicitly (D-007); order-construction code blocked until the NO-order price scale is verified in demo (D-008); settlement window, rounding and target rule verified (D-011…D-015, SETTLEMENT_SPEC v0.2); CF history passthrough gives ≥ 1,024 days of BRTI.
 
 **Stage 1 — Minimal foundation + recorder (start recording ASAP).**
-Repo, `pyproject.toml`, config (Pydantic settings, per-environment hosts), logging, `.env.example`, Docker Compose Postgres, Alembic baseline, the `recorder` process writing raw files, sleep/wake + gap detection, README.
+Repo, `pyproject.toml`, config (Pydantic settings, per-environment hosts), logging, `.env.example`, Postgres (Postgres.app), Alembic baseline, the `recorder` process writing raw files, sleep/wake + gap detection, README.
 *Accept:* recorder runs for 48 h (while awake) with gaps recorded; README reproduces setup on a clean machine.
+*Status:* built; two 20-minute trials (trial 2 clean minute by minute); 48-hour run started 2026-11-29 ≈ 00:04. Rules: Postgres.app instead of Docker (D-017); one sid per channel (D-018); one compressor per file (D-019); recorder rules in §4.2. Measured raw volume ≈ 1–2 GB/day compressed.
 
 **Stage 2 — Normalization, state and settlement validator.**
 Book builder with seq handling, BRTI window accumulator, market lifecycle and rollover, target validation, data-quality flags, settlement recomputation vs Kalshi results, Postgres tables for markets/specs/windows.
-*Accept:* golden settlement tests pass on all fully captured markets; injected faults are flagged and would block trading. Concretely (D-023): `kbot validate-settlements --cf` PASS over the 48-hour run, and `kbot validate-books` with 0 unexplained gaps and ≥ 99% within-1-s agreement with Kalshi's ticker.
+*Accept:* golden settlement tests pass on all fully captured markets; injected faults are flagged and would block trading. Concretely (D-023): `kbot validate-settlements --cf` PASS over the 48-hour run, and `kbot validate-books` with 0 unexplained gaps and ≥ 99% within-1-s agreement with Kalshi's ticker. **Thresholds confirmed by the owner 2026-11-29.**
+*Status:* built in parallel with the 48-hour run (D-020); all checks pass on data so far. Book comparison is done at exchange time (`ts_ms`), including control files; book validity rules D-021; test fixtures committed (D-022). Formal acceptance after the final `validate-settlements --cf --db` PASS at the end of the 48-hour run.
 
 **Stage 3 — Replay, Model 0, execution simulator, research. GO/NO-GO.**
 Deterministic replay engine, Model 0, calibration, market-mid benchmark, fill simulator with latency and maker bounds, fee model, research reports, locked holdout.
 *Accept:* reproducible report per §7; owner makes the go/no-go decision (§7.5). **No-go ends the build here.**
+*Status:* groundwork and research built before Stage 2 acceptance (D-024, D-027); holdout evaluation only after Stages 1 and 2 are accepted. Holdout rules §7.6; results to date §7.7 (H-001 D-026, H-002 D-029, locked command D-030). Not yet built: execution simulator with latency/maker bounds (§7.3), fee model, replay of recorded books into decisions. Model inputs use only data stamped strictly before each checkpoint (no look-ahead).
 
 **Stage 4 — Strategy, risk, order state machine (SimVenue), minimal dashboard.**
 *Accept:* strategy cannot bypass risk (tests); every rejection path tested; kill switch works from CLI with API stopped.
@@ -319,7 +367,7 @@ Compute, managed/backed-up Postgres, secrets manager + least-privilege IAM, stor
 - `zstandard`, `pyarrow`, DuckDB, NumPy, Pandas or Polars, SciPy, scikit-learn (calibration).
 - FastAPI + one static HTML page for the dashboard (React/Next.js optional after Stage 5).
 - `pytest`, `hypothesis`, Ruff, mypy or Pyright, `pre-commit`.
-- Docker Compose for Postgres only.
+- Postgres.app (macOS) for Postgres. `docker-compose.yml` is kept only as an unused alternative (D-017).
 - Not used initially: Redis, Kafka, Kubernetes, microservices, cloud SDKs, XGBoost, third-party Kalshi SDKs in the trading path.
 
 ## 14. Repository layout
@@ -336,6 +384,7 @@ kalshi-btc15m/
 │   ├── market/              # lifecycle, rollover, settlement_spec, target validation
 │   ├── features/
 │   ├── models/              # model0, calibration, registry
+│   ├── research/            # labels, holdout guard, trades, h001, h002, holdout_eval
 │   ├── strategy/
 │   ├── risk/
 │   ├── execution/           # gate, venues (sim/demo/live), order state machine, reconciler
@@ -348,7 +397,7 @@ kalshi-btc15m/
 ├── tests/{unit,property,integration,replay,fixtures}
 ├── docs/                    # VERIFIED_FACTS, SETTLEMENT_SPEC, DECISIONS, RESEARCH_LOG, HOLDOUT, RUNBOOKS
 ├── data/ logs/              # gitignored
-├── docker-compose.yml  pyproject.toml  .env.example  .gitignore  README.md
+├── pyproject.toml  .env.example  .gitignore  README.md  CLAUDE.md
 ```
 
 ## 15. Security
@@ -356,3 +405,43 @@ Secrets only in `.env`/key files outside the repo, file permissions restricted; 
 
 ## 16. First deliverable
 Stage 0 outputs plus a short implementation plan for Stages 1–2. Not a trading bot.
+
+---
+
+## Appendix A — `kbot` commands (as built)
+
+| Command | Stage | Purpose |
+|---|---|---|
+| `kbot config` / `kbot status` | 1 | Show config (no secrets) / recorder health and coverage |
+| `kbot record` | 1 | Run the recorder |
+| `kbot cf-depth` | 0 | Check how far back CF BRTI history goes |
+| `kbot db-import-meta` | 1 | Load recorder sessions and gaps into Postgres |
+| `kbot db-backup` | 1 | `pg_dump` to `data/backups/` |
+| `kbot validate-settlements [--cf] [--db]` | 2 | Recompute settlements vs Kalshi results |
+| `kbot validate-books [--hours N]` | 2 | Rebuild books, check gaps and agreement with ticker |
+| `kbot markets-download` / `kbot cf-download` | 3 | Download settled markets / CF BRTI history (cached) |
+| `kbot build-labels` | 3 | Build settlement labels from CF history |
+| `kbot trades-download [--rate]` | 3 | Last trade before each checkpoint (research period only) |
+| `kbot h001-research` / `kbot h002-research` | 3 | Run H-001 / H-002 on research data; H-002 writes the frozen model |
+| `kbot holdout-evaluate --i-understand-this-runs-once` | 3 | One-time holdout evaluation (locked, §7.6) |
+| `kbot record-spot [--minutes N]` | 3 | Separate Coinbase BTC-USD spot recorder → `data/spot/` (D-031) |
+
+## Appendix B — Decision index by stage
+
+Full text, reasoning and evidence are in `docs/DECISIONS.md`.
+
+| Stage | Decisions | Summary |
+|---|---|---|
+| 0 | D-001 … D-016 | Verified API, settlement and data facts; read-only prod key (D-005); `use_yes_price` explicit (D-007); order code blocked until demo verification (D-008); settlement and recorder design (D-011…D-015); Stage 0 accepted (D-016) |
+| 1 | D-017 … D-019 | Postgres.app; one sid per channel; one compressor per file |
+| 2 | D-020 … D-023 | Stage 2 overlaps the 48-hour run; book validity rules; fixtures committed; acceptance thresholds (confirmed 2026-11-29) |
+| 3 | D-024 … D-034 | Stage 3 groundwork; two-part holdout; H-001; build before acceptance, holdout after; holdout boundary; H-002; locked holdout command; spot recorder (D-031); lag study (D-032); market calibration (D-033); items not adopted (D-034) |
+
+## Changelog
+- **v2.3.2 (2026-11-30):** spot recorder tests pass (5/5) on the owner's Mac.
+- **v2.3.1 (2026-11-30):** `kbot record-spot` built (Coinbase Exchange public feed, VERIFIED_FACTS §10); §4.2, Appendix A.
+- **v2.3 (2026-11-30):** adopted spot price recorder, Kalshi-vs-BRTI lag study and market calibration study (D-031…D-033); recorded what was not adopted (D-034); §4.2, §7.8, Appendices.
+- **v2.2.1 (2026-11-30):** spec is now updated continuously, not only at stage end (rule 9).
+- **v2.2 (2026-11-30):** stage status table, rule to keep the spec current, recorder rules, Postgres.app, holdout rules and research results, per-stage outcomes, Appendices A–B.
+- **v2.1 (2026-11-28):** Stage 0 corrections to §3 and settlement facts.
+- **v2 :** revised spec superseding the v1 handoff.

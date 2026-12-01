@@ -124,6 +124,17 @@ Kalshi docs change frequently. Re-check anything here before relying on it in co
 
 ---
 
+## 10. Exchange spot feed: Coinbase Exchange (D-031)
+
+Retrieved 2026-11-30 from https://docs.cdp.coinbase.com/exchange/websocket-feed/overview and https://docs.cdp.coinbase.com/exchange/websocket-feed/channels.
+
+- **10.1** Public market-data endpoint `wss://ws-feed.exchange.coinbase.com`; no authentication needed for `ticker` and `heartbeat` (the docs mark only full, user, level2, level3 and balance as requiring auth).
+- **10.2** A `subscribe` message must be received within 5 s of connecting, or the server disconnects.
+- **10.3** `ticker`: a message per match (cascading matches batched) with `sequence`, `product_id`, `price`, `best_bid`, `best_bid_size`, `best_ask`, `best_ask_size`, `side`, `time`, `trade_id`, `last_size` (plus 24 h/30 d stats).
+- **10.4** `heartbeat`: once per second per product with `sequence`, `last_trade_id`, `product_id`, `time`.
+- **10.5** Sequence numbers are per product and increase by one per message across all channels, so a single channel's sequence jumps by design. The servers can drop messages and messages can arrive out of order. No connection or subscription rate limits are stated; no client ping is required.
+- **10.6** Not yet observed live: message rate and receive latency from the owner's machine. Measure in the first `kbot record-spot` run.
+
 ## Contradictions with `docs/SPEC.md` (proposed edits)
 
 1. **§9.1 "query by `client_order_id`"** — no such filter exists. Change to: resolve unknown orders from the `user_orders` WS stream and/or `GET /portfolio/orders?ticker=…&min_ts=…`, matching `client_order_id` locally, after `user_data_timestamp` passes the submit time.

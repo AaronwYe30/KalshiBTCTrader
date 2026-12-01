@@ -47,6 +47,7 @@ The recorder does **not** need Postgres; it writes files. `kbot db-import-meta` 
 caffeinate -i .venv/bin/kbot record          # run until Ctrl+C; caffeinate keeps the Mac from idle-sleeping
 .venv/bin/kbot record --minutes 20            # timed run
 .venv/bin/kbot record --no-orderbook          # BRTI + trades + ticker only (much smaller)
+caffeinate -i .venv/bin/kbot record-spot     # Coinbase BTC-USD spot price, separate process, own terminal (D-031); data in data/spot/
 .venv/bin/kbot status                         # data size, sessions, gaps and disconnects
 ```
 

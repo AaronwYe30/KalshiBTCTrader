@@ -10,6 +10,7 @@
 - Never invent Kalshi endpoints, field names, fee rules or settlement rules. Use only https://docs.kalshi.com (index: https://docs.kalshi.com/llms.txt) and record the URL and retrieval date in `docs/VERIFIED_FACTS.md`. Assume your training data contains obsolete Kalshi API patterns.
 - Prices and quantities are `Decimal`, never `float`.
 - Do not add infrastructure (Redis, Kafka, Kubernetes, cloud services) without owner approval.
+- **Update `docs/SPEC.md` continuously, in the same piece of work, never batched to stage end** (SPEC §0 rule 9): whenever a decision is added, a rule/threshold changes, a stage's status changes, a research or holdout result comes in, or a command is added. Update §0.1, the affected section, §12, Appendices, and the changelog. DECISIONS.md stays the detailed log.
 - Record assumptions in `docs/DECISIONS.md`. If something in `docs/SPEC.md` is wrong, say so and propose an edit rather than silently deviating.
 
 ## Environment

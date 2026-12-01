@@ -2,6 +2,7 @@
 
     kbot config            show effective configuration (secrets redacted)
     kbot record            run the recorder until Ctrl+C (or --minutes N)
+    kbot record-spot       record Coinbase BTC spot price (separate process, D-031)
     kbot status            summarize recorded data, sessions and gaps
     kbot cf-depth          measure how far back CF Benchmarks BRTI history goes
     kbot db-import-meta    load recorder meta events into Postgres (idempotent)
@@ -54,6 +55,14 @@ def cmd_record(s: Settings, a) -> int:
     summary = asyncio.run(rec.run(duration_s=a.minutes * 60 if a.minutes else None))
     print(json.dumps(summary, indent=2))
     return 0
+
+
+def cmd_record_spot(s: Settings, a) -> int:
+    from kbot.recorder.spot import SpotRecorder
+    rec = SpotRecorder(s.data_dir, products=tuple(a.product))
+    summary = asyncio.run(rec.run(duration_s=a.minutes * 60 if a.minutes else None))
+    print(json.dumps(summary, indent=2))
+    return 1 if summary.get("failed") else 0
 
 
 def _iter_meta(data_dir: Path):
@@ -448,6 +457,9 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("record")
     r.add_argument("--minutes", type=float, default=None, help="stop after N minutes (default: run until Ctrl+C)")
     r.add_argument("--no-orderbook", action="store_true", help="record BRTI, trades and ticker only")
+    rs = sub.add_parser("record-spot", help="record Coinbase BTC spot price (separate process, D-031)")
+    rs.add_argument("--minutes", type=float, default=None, help="stop after N minutes (default: run until Ctrl+C)")
+    rs.add_argument("--product", action="append", default=None, help="Coinbase product id (default BTC-USD)")
     st = sub.add_parser("status")
     st.add_argument("--sessions", type=int, default=10)
     st.add_argument("--events", type=int, default=15)
@@ -482,6 +494,8 @@ def main(argv: list[str] | None = None) -> int:
     he.add_argument("--rate", type=float, default=50)
     he.add_argument("--i-understand-this-runs-once", action="store_true")
     a = ap.parse_args(argv)
+    if getattr(a, "cmd", None) == "record-spot" and not a.product:
+        a.product = ["BTC-USD"]
 
     try:
         s = load_settings()
@@ -489,7 +503,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"configuration error: {e}", file=sys.stderr)
         return 2
     setup_logging(s.log_dir, s.log_level, name=a.cmd)
-    handlers = {"config": cmd_config, "record": cmd_record, "status": cmd_status,
+    handlers = {"config": cmd_config, "record": cmd_record, "record-spot": cmd_record_spot, "status": cmd_status,
                 "cf-depth": cmd_cf_depth, "db-import-meta": cmd_db_import_meta,
                 "validate-settlements": cmd_validate_settlements, "validate-books": cmd_validate_books,
                 "markets-download": cmd_markets_download, "cf-download": cmd_cf_download,
