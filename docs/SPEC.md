@@ -2,7 +2,7 @@
 
 > **Audience:** Claude Code (implementer) and the project owner.
 > **Status:** Supersedes the v1 handoff. Research-first. No live trading without explicit owner authorization.
-> **Version:** v2.3 — 2026-11-30 (spot feed and two descriptive studies added, D-031…D-034). v2.2 — 2026-11-30. Adds the stage status table (§0.1), per-stage rules and outcomes (§12), the locked holdout and research results to date (§7), and the CLI and decision index (Appendices A–B). v2.1 (2026-11-28) applied the Stage 0 corrections. Detailed evidence for every fact in §3 is in `docs/VERIFIED_FACTS.md` (source URLs, dates, script output). Re-verify anything marked **[VERIFY]** before relying on it.
+> **Version:** v2.4 — 2026-12-01 (Stages 1 and 2 accepted). v2.3 — 2026-11-30 (spot feed and two descriptive studies added, D-031…D-034). v2.2 — 2026-11-30. Adds the stage status table (§0.1), per-stage rules and outcomes (§12), the locked holdout and research results to date (§7), and the CLI and decision index (Appendices A–B). v2.1 (2026-11-28) applied the Stage 0 corrections. Detailed evidence for every fact in §3 is in `docs/VERIFIED_FACTS.md` (source URLs, dates, script output). Re-verify anything marked **[VERIFY]** before relying on it.
 
 ---
 
@@ -23,9 +23,9 @@
 | Stage | Status | Date | Key decisions |
 |---|---|---|---|
 | 0 — Verification spike | **Accepted by the owner** | 2026-11-28 | D-001…D-016 |
-| 1 — Foundation + recorder | Built; 48-hour acceptance run in progress (ends ≈ 2026-12-01 00:04 local) | — | D-017…D-019 |
-| 2 — Normalization, state, settlement validator | All checks pass on data so far; thresholds confirmed (D-023); formal acceptance after the 48-hour run | — | D-020…D-023 |
-| 3 — Research / go-no-go | Built in parallel (D-027). H-001 and H-002 run on research data; one-time holdout evaluation locked until Stages 1 and 2 are accepted. Adopted 2026-11-30: spot price recorder (**built**, 5/5 tests pass on the owner's Mac 2026-11-30; starts after the 48-hour run), Kalshi-vs-BRTI lag study and market calibration study (not yet built) | — | D-024…D-034 |
+| 1 — Foundation + recorder | **Accepted by the owner** (56 h clean run; README-on-clean-machine check still open) | 2026-12-01 | D-017…D-019, D-035 |
+| 2 — Normalization, state, settlement validator | **Accepted by the owner** (226/226 settlements; books 99.99%) | 2026-12-01 | D-020…D-023, D-036 |
+| 3 — Research / go-no-go | In progress. H-001 and H-002 run on research data; the one-time Holdout P evaluation is **unlocked** (Stages 1–2 accepted) and not yet run. Recorders (Kalshi + Coinbase) run until 2027-02-01 for Holdout E. Adopted 2026-11-30: spot price recorder (**built**, 5/5 tests pass on the owner's Mac 2026-11-30; starts after the 48-hour run), Kalshi-vs-BRTI lag study and market calibration study (not yet built) | — | D-024…D-034 |
 | 4–8 | Not started | — | — |
 
 ---
@@ -270,7 +270,7 @@ Load and validate config → verify environment/host/key pairing → check clock
 - Append-only, compressed newline-delimited JSON files partitioned by date and channel (`data/raw/YYYY-MM-DD/<channel>.jsonl.zst`), each line: raw frame + `recv_wall_ns`, `recv_mono_ns`, `session_id`. Files rotated hourly, checksummed.
 - Periodic conversion to Parquet for research (DuckDB queries).
 - Raw capture must never block the WS read loop (bounded queue + writer task; on overflow, record a gap event rather than silently dropping).
-- Volume: ~15 MB/min uncompressed with the full order book (~21 GB/day); zstd compression is required. Measure the compressed rate in Stage 1 and decide (owner) whether to keep full depth.
+- Volume: measured in Stage 1 at ≈ 2.4 GB/day compressed with full order-book depth (~40 GB/day uncompressed). Full depth is kept.
 
 ### 10.2 PostgreSQL (state, decisions, orders, audit)
 All money/price/quantity columns `NUMERIC` (Python `Decimal`); all timestamps `timestamptz` UTC; every row tagged `mode` and `run_id`; CHECK constraints prevent mixing modes in P&L views.
@@ -329,12 +329,12 @@ Confirm every item in §3 from official docs; get demo credentials; make one aut
 **Stage 1 — Minimal foundation + recorder (start recording ASAP).**
 Repo, `pyproject.toml`, config (Pydantic settings, per-environment hosts), logging, `.env.example`, Postgres (Postgres.app), Alembic baseline, the `recorder` process writing raw files, sleep/wake + gap detection, README.
 *Accept:* recorder runs for 48 h (while awake) with gaps recorded; README reproduces setup on a clean machine.
-*Status:* built; two 20-minute trials (trial 2 clean minute by minute); 48-hour run started 2026-11-29 ≈ 00:04. Rules: Postgres.app instead of Docker (D-017); one sid per channel (D-018); one compressor per file (D-019); recorder rules in §4.2. Measured raw volume ≈ 1–2 GB/day compressed.
+*Outcome:* **accepted 2026-12-01** (D-035). 56.1 h session with 0 sequence gaps, 0 dropped, 0 sleep events, 0 silent markets; one logged ~1 s reconnect per connection outside any closing window. Rules: Postgres.app instead of Docker (D-017); one sid per channel (D-018); one compressor per file (D-019); recorder rules in §4.2. Measured volume ≈ 2.4 GB/day compressed (≈ 150 GB through January 2027). Lesson: research downloads share the read rate limit with the recorder's market polling — run them at a gentler rate (e.g. `--rate 30`). **Open:** README-on-a-clean-machine check not yet done; revisit before Stage 8.
 
 **Stage 2 — Normalization, state and settlement validator.**
 Book builder with seq handling, BRTI window accumulator, market lifecycle and rollover, target validation, data-quality flags, settlement recomputation vs Kalshi results, Postgres tables for markets/specs/windows.
 *Accept:* golden settlement tests pass on all fully captured markets; injected faults are flagged and would block trading. Concretely (D-023): `kbot validate-settlements --cf` PASS over the 48-hour run, and `kbot validate-books` with 0 unexplained gaps and ≥ 99% within-1-s agreement with Kalshi's ticker. **Thresholds confirmed by the owner 2026-11-29.**
-*Status:* built in parallel with the 48-hour run (D-020); all checks pass on data so far. Book comparison is done at exchange time (`ts_ms`), including control files; book validity rules D-021; test fixtures committed (D-022). Formal acceptance after the final `validate-settlements --cf --db` PASS at the end of the 48-hour run.
+*Outcome:* **accepted 2026-12-01** (D-036). `validate-settlements --cf --db` PASS: 226/226 markets match Kalshi, 0 broken target chains, 1 rules variant, 0 BRTI conflicts. `validate-books`: 224 fully recorded markets, lowest within-1-s agreement 99.67%, pooled 99.99% over 206,150 checks; the 27 mismatches are all the empty-side display case; 0 crossed, 0 off-grid. Book comparison at exchange time (`ts_ms`); book validity rules D-021; test fixtures committed (D-022).
 
 **Stage 3 — Replay, Model 0, execution simulator, research. GO/NO-GO.**
 Deterministic replay engine, Model 0, calibration, market-mid benchmark, fill simulator with latency and maker bounds, fee model, research reports, locked holdout.
@@ -433,11 +433,12 @@ Full text, reasoning and evidence are in `docs/DECISIONS.md`.
 | Stage | Decisions | Summary |
 |---|---|---|
 | 0 | D-001 … D-016 | Verified API, settlement and data facts; read-only prod key (D-005); `use_yes_price` explicit (D-007); order code blocked until demo verification (D-008); settlement and recorder design (D-011…D-015); Stage 0 accepted (D-016) |
-| 1 | D-017 … D-019 | Postgres.app; one sid per channel; one compressor per file |
-| 2 | D-020 … D-023 | Stage 2 overlaps the 48-hour run; book validity rules; fixtures committed; acceptance thresholds (confirmed 2026-11-29) |
+| 1 | D-017 … D-019, D-035 | Postgres.app; one sid per channel; one compressor per file; Stage 1 accepted (D-035) |
+| 2 | D-020 … D-023, D-036 | Stage 2 overlaps the 48-hour run; book validity rules; fixtures committed; acceptance thresholds (confirmed 2026-11-29); Stage 2 accepted (D-036) |
 | 3 | D-024 … D-034 | Stage 3 groundwork; two-part holdout; H-001; build before acceptance, holdout after; holdout boundary; H-002; locked holdout command; spot recorder (D-031); lag study (D-032); market calibration (D-033); items not adopted (D-034) |
 
 ## Changelog
+- **v2.4 (2026-12-01):** Stages 1 and 2 accepted (D-035, D-036); Holdout P evaluation unlocked; measured data volume; §0.1, §10.1, §12, Appendix B.
 - **v2.3.2 (2026-11-30):** spot recorder tests pass (5/5) on the owner's Mac.
 - **v2.3.1 (2026-11-30):** `kbot record-spot` built (Coinbase Exchange public feed, VERIFIED_FACTS §10); §4.2, Appendix A.
 - **v2.3 (2026-11-30):** adopted spot price recorder, Kalshi-vs-BRTI lag study and market calibration study (D-031…D-033); recorded what was not adopted (D-034); §4.2, §7.8, Appendices.
