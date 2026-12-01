@@ -2,7 +2,7 @@
 
 > **Audience:** Claude Code (implementer) and the project owner.
 > **Status:** Supersedes the v1 handoff. Research-first. No live trading without explicit owner authorization.
-> **Version:** v2.4 — 2026-12-01 (Stages 1 and 2 accepted). v2.3 — 2026-11-30 (spot feed and two descriptive studies added, D-031…D-034). v2.2 — 2026-11-30. Adds the stage status table (§0.1), per-stage rules and outcomes (§12), the locked holdout and research results to date (§7), and the CLI and decision index (Appendices A–B). v2.1 (2026-11-28) applied the Stage 0 corrections. Detailed evidence for every fact in §3 is in `docs/VERIFIED_FACTS.md` (source URLs, dates, script output). Re-verify anything marked **[VERIFY]** before relying on it.
+> **Version:** v2.5 — 2026-12-01 (Holdout P evaluated: H-001 and H-002 fail). v2.4 — 2026-12-01 (Stages 1 and 2 accepted). v2.3 — 2026-11-30 (spot feed and two descriptive studies added, D-031…D-034). v2.2 — 2026-11-30. Adds the stage status table (§0.1), per-stage rules and outcomes (§12), the locked holdout and research results to date (§7), and the CLI and decision index (Appendices A–B). v2.1 (2026-11-28) applied the Stage 0 corrections. Detailed evidence for every fact in §3 is in `docs/VERIFIED_FACTS.md` (source URLs, dates, script output). Re-verify anything marked **[VERIFY]** before relying on it.
 
 ---
 
@@ -25,7 +25,7 @@
 | 0 — Verification spike | **Accepted by the owner** | 2026-11-28 | D-001…D-016 |
 | 1 — Foundation + recorder | **Accepted by the owner** (56 h clean run; README-on-clean-machine check still open) | 2026-12-01 | D-017…D-019, D-035 |
 | 2 — Normalization, state, settlement validator | **Accepted by the owner** (226/226 settlements; books 99.99%) | 2026-12-01 | D-020…D-023, D-036 |
-| 3 — Research / go-no-go | In progress. H-001 and H-002 run on research data; the one-time Holdout P evaluation is **unlocked** (Stages 1–2 accepted) and not yet run. Recorders (Kalshi + Coinbase) run until 2027-02-01 for Holdout E. Spot price recorder built and running. Not yet built: market calibration study (D-033), speed-gap study (D-032) and market-making study (D-037), the last two run together on December's recordings | — | D-024…D-034, D-037 |
+| 3 — Research / go-no-go | In progress. **Holdout P evaluated 2026-12-01: H-001 FAIL, H-002 FAIL** — Model 0 alone does not beat the market price (strategy family 1 has no edge). Recorders (Kalshi + Coinbase) run until 2027-02-01 for Holdout E. Spot price recorder built and running. Not yet built: market calibration study (D-033), speed-gap study (D-032) and market-making study (D-037), the last two run together on December's recordings | — | D-024…D-034, D-037 |
 | 4–8 | Not started | — | — |
 
 ---
@@ -216,11 +216,20 @@ Until Stage 5 recording provides enough live order-book history, the market benc
 - The holdout is evaluated **once** with `kbot holdout-evaluate --i-understand-this-runs-once`, which refuses to run unless: the flag is given; `DECISIONS.md` records "Stage 1 accepted by the owner" and "Stage 2 accepted by the owner"; and no lock file `data/derived/holdout/P.lock` exists. The lock is written after the data download and before scoring, so a second run is impossible. Results are written automatically to `RESEARCH_LOG.md` and `data/derived/holdout/P_result.json`.
 - Every variant tried is counted and reported.
 
-### 7.7 Research results to date (research data only; holdout not yet evaluated)
+### 7.7 Research results to date
 - **Labels:** 6,410 / 6,410 settled markets (2026-09-22 → 11-29) reproduced exactly from CF BRTI history, 0 ties; 80 missing 15-minute slots (likely maintenance).
 - **H-001 (Model 0 vs market):** 15-minute volatility window selected. Model 0 is **worse than the last trade price** at every checkpoint, significantly at 300, 120 and 60 s before close. It is unbiased but overconfident (e.g. ≥ 90% calls at 600 s stated 95.2%, won 92.5%). Holdout pass level: 99%.
 - **H-002 (calibrated Model 0):** candidates Student-t, empirical z, Platt scaling; fit 2026-09-23 → 10-20, selected on 10-21 → 10-31. Platt selected among the three on validation log loss (0.27705 vs 0.27712 empirical z, 0.27862 Student-t); uncalibrated Model 0 scored 0.27664 on the same days, so calibration did not improve on it. It still loses to the market at 120 and 60 s. Frozen model: `data/derived/h002/frozen_20261129T171313Z.json`. Holdout pass level: 99.5%.
-- **Working conclusion:** no BRTI-only edge so far. The default expectation (§1) stands until the holdout says otherwise.
+- **Holdout P result (evaluated once, 2026-12-01; 2,656 markets closing 2026-11-01 → 11-28, 28 days; `data/derived/holdout/P_result.json`, locked):** `diff` = market log loss − model log loss (positive = model better), day-block bootstrap CI.
+  | Checkpoint | H-001 diff [99% CI] | H-002 diff [99.5% CI] |
+  |---|---|---|
+  | 600 s | −0.00012 [−0.00476, 0.00459] | +0.00237 [−0.00201, 0.00692] |
+  | 300 s | −0.00746 [−0.01437, −0.00086] | −0.00558 [−0.01162, 0.00080] |
+  | 120 s | −0.01460 [−0.02671, −0.00450] | −0.01399 [−0.02580, −0.00403] |
+  | 60 s | −0.00016 [−0.00456, 0.00451] | −0.00226 [−0.00709, 0.00286] |
+  | 30 s | −0.00175 [−0.00530, 0.00183] | −0.00235 [−0.00654, 0.00243] |
+  **H-001 FAIL, H-002 FAIL.** No checkpoint has a CI above 0. The model is significantly *worse* than the last trade price at 120 s (both) and 300 s (H-001), and indistinguishable elsewhere. This confirms the research-period finding out of sample.
+- **Conclusion:** by the rule in §5.2 (a model that does not beat the market out of sample has no edge), **strategy family 1 — Model 0 vs taker prices — is ruled out.** H-001 and H-002 are closed and are not re-tested on Holdout E. Remaining questions are execution-level: speed gap (D-032 → H-003), market making (D-037 → H-004), and market calibration (D-033).
 
 ### 7.8 Next research (adopted 2026-11-30; descriptive, research data only)
 - **Kalshi-vs-BRTI lead–lag (D-032):** on recordings closing ≥ 2026-11-29 (before Holdout E), measure whether Kalshi's prices react late to BRTI 5 Hz moves, by how much, how often the gap exceeds fees + spread, and whether it survives measured latency. If it shows something, pre-register **H-003** for Holdout E before any January data is read; spot-price lead (D-031 data) is tested the same way.
@@ -341,7 +350,7 @@ Book builder with seq handling, BRTI window accumulator, market lifecycle and ro
 **Stage 3 — Replay, Model 0, execution simulator, research. GO/NO-GO.**
 Deterministic replay engine, Model 0, calibration, market-mid benchmark, fill simulator with latency and maker bounds, fee model, research reports, locked holdout.
 *Accept:* reproducible report per §7; owner makes the go/no-go decision (§7.5). **No-go ends the build here.**
-*Status:* groundwork and research built before Stage 2 acceptance (D-024, D-027); holdout evaluation only after Stages 1 and 2 are accepted. Holdout rules §7.6; results to date §7.7 (H-001 D-026, H-002 D-029, locked command D-030). Not yet built: execution simulator with latency/maker bounds (§7.3), fee model, replay of recorded books into decisions. Model inputs use only data stamped strictly before each checkpoint (no look-ahead).
+*Status:* groundwork and research built before Stage 2 acceptance (D-024, D-027). **Holdout P evaluated 2026-12-01: H-001 and H-002 both FAIL (§7.7); strategy family 1 ruled out.** Holdout rules §7.6 (H-001 D-026, H-002 D-029, locked command D-030). Next: market calibration (D-033), speed-gap (D-032) and market-making (D-037) studies on research data; Holdout E in February 2027. Not yet built: execution simulator with latency/maker bounds (§7.3), fee model, replay of recorded books into decisions. Model inputs use only data stamped strictly before each checkpoint (no look-ahead).
 
 **Stage 4 — Strategy, risk, order state machine (SimVenue), minimal dashboard.**
 *Accept:* strategy cannot bypass risk (tests); every rejection path tested; kill switch works from CLI with API stopped.
@@ -440,6 +449,7 @@ Full text, reasoning and evidence are in `docs/DECISIONS.md`.
 | 3 | D-024 … D-034, D-037 | Stage 3 groundwork; two-part holdout; H-001; build before acceptance, holdout after; holdout boundary; H-002; locked holdout command; spot recorder (D-031); lag study (D-032); market calibration (D-033); items not adopted (D-034); market-making study (D-037) |
 
 ## Changelog
+- **v2.5 (2026-12-01):** Holdout P result — H-001 FAIL, H-002 FAIL; strategy family 1 ruled out; §0.1, §7.7, §12.
 - **v2.4.1 (2026-12-01):** market-making study added (D-037), run alongside the D-032 speed-gap study; §0.1, §7.8, Appendix B.
 - **v2.4 (2026-12-01):** Stages 1 and 2 accepted (D-035, D-036); Holdout P evaluation unlocked; measured data volume; §0.1, §10.1, §12, Appendix B.
 - **v2.3.2 (2026-11-30):** spot recorder tests pass (5/5) on the owner's Mac.
