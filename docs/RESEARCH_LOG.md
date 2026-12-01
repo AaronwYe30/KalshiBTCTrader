@@ -43,7 +43,12 @@ Model 0 did not beat the last trade price at any checkpoint on research data, an
 
 **Variants tried so far:** 3 (volatility windows, research data only). Holdout P evaluations: 0.
 
-**Holdout result:** —
+**Holdout result (2026-12-01, Holdout P, 2656 markets):** **FAIL** at 99.0%.  
+600 s: n=2656, days=28, diff=-0.00012 [-0.00476, 0.00459]  
+300 s: n=2656, days=28, diff=-0.00746 [-0.01437, -0.00086]  
+120 s: n=2656, days=28, diff=-0.01460 [-0.02671, -0.00450]  
+60 s: n=2656, days=28, diff=-0.00016 [-0.00456, 0.00451]  
+30 s: n=2656, days=28, diff=-0.00175 [-0.00530, 0.00183]
 
 ---
 
@@ -93,4 +98,10 @@ Selected C (fit-period parameters) vs market on the validation period, 99.5% day
 
 **Variants tried so far:** 3 candidates (selection on research validation data). Holdout P evaluations: 0.
 
-**Holdout result:** —
+**Holdout result (2026-12-01, Holdout P, 2656 markets):** **FAIL** at 99.5%.  
+600 s: n=2656, days=28, diff=0.00237 [-0.00201, 0.00692]  
+300 s: n=2656, days=28, diff=-0.00558 [-0.01162, 0.00080]  
+120 s: n=2656, days=28, diff=-0.01399 [-0.02580, -0.00403]  
+60 s: n=2656, days=28, diff=-0.00226 [-0.00709, 0.00286]  
+30 s: n=2656, days=28, diff=-0.00235 [-0.00654, 0.00243]  
+Frozen model: candidate C (/Users/aaronye/Documents/Projects/KalshiBTCTrader/data/derived/h002/frozen_20261129T171313Z.json).

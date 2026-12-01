@@ -25,7 +25,7 @@
 | 0 — Verification spike | **Accepted by the owner** | 2026-11-28 | D-001…D-016 |
 | 1 — Foundation + recorder | **Accepted by the owner** (56 h clean run; README-on-clean-machine check still open) | 2026-12-01 | D-017…D-019, D-035 |
 | 2 — Normalization, state, settlement validator | **Accepted by the owner** (226/226 settlements; books 99.99%) | 2026-12-01 | D-020…D-023, D-036 |
-| 3 — Research / go-no-go | In progress. H-001 and H-002 run on research data; the one-time Holdout P evaluation is **unlocked** (Stages 1–2 accepted) and not yet run. Recorders (Kalshi + Coinbase) run until 2027-02-01 for Holdout E. Adopted 2026-11-30: spot price recorder (**built**, 5/5 tests pass on the owner's Mac 2026-11-30; starts after the 48-hour run), Kalshi-vs-BRTI lag study and market calibration study (not yet built) | — | D-024…D-034 |
+| 3 — Research / go-no-go | In progress. H-001 and H-002 run on research data; the one-time Holdout P evaluation is **unlocked** (Stages 1–2 accepted) and not yet run. Recorders (Kalshi + Coinbase) run until 2027-02-01 for Holdout E. Spot price recorder built and running. Not yet built: market calibration study (D-033), speed-gap study (D-032) and market-making study (D-037), the last two run together on December's recordings | — | D-024…D-034, D-037 |
 | 4–8 | Not started | — | — |
 
 ---
@@ -224,6 +224,8 @@ Until Stage 5 recording provides enough live order-book history, the market benc
 
 ### 7.8 Next research (adopted 2026-11-30; descriptive, research data only)
 - **Kalshi-vs-BRTI lead–lag (D-032):** on recordings closing ≥ 2026-11-29 (before Holdout E), measure whether Kalshi's prices react late to BRTI 5 Hz moves, by how much, how often the gap exceeds fees + spread, and whether it survives measured latency. If it shows something, pre-register **H-003** for Holdout E before any January data is read; spot-price lead (D-031 data) is tested the same way.
+- **Market making / passive quoting (D-037; strategy family 3):** run alongside D-032 on the same December recordings. Measures quoted spread and depth, how often trades print through each price, queue ahead, adverse selection (how far fair value and the Kalshi mid move after a passive fill), and net maker P&L per contract under the optimistic and pessimistic fill bounds of §7.3, by time-to-close and price level. Maker fee taken as 0 (likely, not yet confirmed by a real fill) with a sensitivity line at the taker rate. Simulated fills are an upper bound until confirmed with real demo orders (Stage 6). If promising, pre-registered as **H-004** for Holdout E.
+- **One hypothesis at a time still applies to testing:** D-032 and D-037 share data and run in parallel as descriptive studies, but H-003 and H-004 are pre-registered separately, each with its own variant count, and each is evaluated once on Holdout E.
 - **Market calibration (D-033):** last-trade price vs outcome by price bucket and checkpoint, research period 2026-09-23 → 10-31 only, with the fee at each price (fee ∝ P(1−P), smallest at extremes).
 - **Not pursued now (D-034):** YES + NO ask < $1 (needs a crossed book, which the exchange prevents); Polymarket feed (deferred); H-002 stays registered.
 
@@ -435,9 +437,10 @@ Full text, reasoning and evidence are in `docs/DECISIONS.md`.
 | 0 | D-001 … D-016 | Verified API, settlement and data facts; read-only prod key (D-005); `use_yes_price` explicit (D-007); order code blocked until demo verification (D-008); settlement and recorder design (D-011…D-015); Stage 0 accepted (D-016) |
 | 1 | D-017 … D-019, D-035 | Postgres.app; one sid per channel; one compressor per file; Stage 1 accepted (D-035) |
 | 2 | D-020 … D-023, D-036 | Stage 2 overlaps the 48-hour run; book validity rules; fixtures committed; acceptance thresholds (confirmed 2026-11-29); Stage 2 accepted (D-036) |
-| 3 | D-024 … D-034 | Stage 3 groundwork; two-part holdout; H-001; build before acceptance, holdout after; holdout boundary; H-002; locked holdout command; spot recorder (D-031); lag study (D-032); market calibration (D-033); items not adopted (D-034) |
+| 3 | D-024 … D-034, D-037 | Stage 3 groundwork; two-part holdout; H-001; build before acceptance, holdout after; holdout boundary; H-002; locked holdout command; spot recorder (D-031); lag study (D-032); market calibration (D-033); items not adopted (D-034); market-making study (D-037) |
 
 ## Changelog
+- **v2.4.1 (2026-12-01):** market-making study added (D-037), run alongside the D-032 speed-gap study; §0.1, §7.8, Appendix B.
 - **v2.4 (2026-12-01):** Stages 1 and 2 accepted (D-035, D-036); Holdout P evaluation unlocked; measured data volume; §0.1, §10.1, §12, Appendix B.
 - **v2.3.2 (2026-11-30):** spot recorder tests pass (5/5) on the owner's Mac.
 - **v2.3.1 (2026-11-30):** `kbot record-spot` built (Coinbase Exchange public feed, VERIFIED_FACTS §10); §4.2, Appendix A.
