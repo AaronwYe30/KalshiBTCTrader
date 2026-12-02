@@ -1,0 +1,15 @@
+recorded tau 30-90s ask 0.80-0.95 (fill at +50ms)          n   73 paid 0.855 won 0.863  gross +0.80c net -0.05c  z +0.20
+recorded tau 30-90s ask 0.80-0.90 (fill at +50ms)          n   63 paid 0.833 won 0.857  gross +2.44c net +1.48c  z +0.52
+recorded tau 30-90s ask 0.90-0.95 (fill at +50ms)          n   73 paid 0.910 won 0.890  gross -1.92c net -2.49c  z -0.57
+recorded tau 30-60s ask 0.80-0.95 (fill at +50ms)          n   35 paid 0.849 won 0.914  gross +6.52c net +5.64c  z +1.09
+recorded tau 30-60s ask 0.80-0.90 (fill at +50ms)          n   32 paid 0.834 won 0.906  gross +7.22c net +6.26c  z +1.10
+recorded tau 30-60s ask 0.90-0.95 (fill at +50ms)          n   41 paid 0.908 won 0.927  gross +1.91c net +1.33c  z +0.42
+recorded tau 60-90s ask 0.80-0.95 (fill at +50ms)          n   70 paid 0.856 won 0.871  gross +1.57c net +0.73c  z +0.38
+recorded tau 60-90s ask 0.80-0.90 (fill at +50ms)          n   60 paid 0.834 won 0.867  gross +3.28c net +2.32c  z +0.69
+recorded tau 60-90s ask 0.90-0.95 (fill at +50ms)          n   52 paid 0.911 won 0.885  gross -2.66c net -3.22c  z -0.68
+recorded tau 90-150s ask 0.80-0.95 (fill at +50ms)         n  114 paid 0.867 won 0.807  gross -5.98c net -6.77c  z -1.91
+recorded tau 90-150s ask 0.80-0.90 (fill at +50ms)         n   89 paid 0.834 won 0.753  gross -8.13c net -9.09c  z -2.07
+recorded tau 90-150s ask 0.90-0.95 (fill at +50ms)         n  101 paid 0.914 won 0.871  gross -4.26c net -4.81c  z -1.53
+
+research P checkpoint rows 31760 example keys ['ticker', 'offset_s', 'checkpoint_s', 'yes_price', 'created_time']
+label keys ['ticker', 'open_ms', 'close_ms', 'target', 'official_value', 'computed_value', 'result', 'status', 'target_chain', 'target_local', 'missing_seconds', 'usable']

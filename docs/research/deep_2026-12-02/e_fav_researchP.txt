@@ -1,0 +1,21 @@
+research P window: close in [2026-09-23, 2026-11-01) UTC
+research P checkpoint 600s fav price 0.80-0.95 (last trade) n  951 paid 0.865 won 0.872  gross +0.71c net -0.10c  z +0.64
+research P checkpoint 600s fav price 0.80-0.90 (last trade) n  690 paid 0.843 won 0.845  gross +0.17c net -0.75c  z +0.12
+research P checkpoint 600s fav price 0.90-0.95 (last trade) n  261 paid 0.921 won 0.943  gross +2.13c net +1.62c  z +1.28
+research P checkpoint 600s fav price 0.95-0.99 (last trade) n   55 paid 0.963 won 0.982  gross +1.91c net +1.66c  z +0.75
+research P checkpoint 300s fav price 0.80-0.95 (last trade) n 1250 paid 0.883 won 0.879  gross -0.35c net -1.06c  z -0.39
+research P checkpoint 300s fav price 0.80-0.90 (last trade) n  673 paid 0.845 won 0.841  gross -0.45c net -1.36c  z -0.32
+research P checkpoint 300s fav price 0.90-0.95 (last trade) n  577 paid 0.926 won 0.924  gross -0.24c net -0.72c  z -0.22
+research P checkpoint 300s fav price 0.95-0.99 (last trade) n  861 paid 0.972 won 0.976  gross +0.37c net +0.18c  z +0.66
+research P checkpoint 120s fav price 0.80-0.95 (last trade) n  775 paid 0.889 won 0.874  gross -1.55c net -2.23c  z -1.39
+research P checkpoint 120s fav price 0.80-0.90 (last trade) n  375 paid 0.849 won 0.840  gross -0.94c net -1.83c  z -0.51
+research P checkpoint 120s fav price 0.90-0.95 (last trade) n  400 paid 0.926 won 0.905  gross -2.13c net -2.60c  z -1.63
+research P checkpoint 120s fav price 0.95-0.99 (last trade) n  802 paid 0.975 won 0.979  gross +0.40c net +0.23c  z +0.72
+research P checkpoint  60s fav price 0.80-0.95 (last trade) n  409 paid 0.885 won 0.900  gross +1.48c net +0.78c  z +0.94
+research P checkpoint  60s fav price 0.80-0.90 (last trade) n  208 paid 0.848 won 0.861  gross +1.29c net +0.39c  z +0.52
+research P checkpoint  60s fav price 0.90-0.95 (last trade) n  201 paid 0.924 won 0.940  gross +1.67c net +1.18c  z +0.89
+research P checkpoint  60s fav price 0.95-0.99 (last trade) n  500 paid 0.975 won 0.970  gross -0.55c net -0.71c  z -0.79
+research P checkpoint  30s fav price 0.80-0.95 (last trade) n  136 paid 0.894 won 0.882  gross -1.17c net -1.82c  z -0.45
+research P checkpoint  30s fav price 0.80-0.90 (last trade) n   60 paid 0.856 won 0.817  gross -3.97c net -4.82c  z -0.88
+research P checkpoint  30s fav price 0.90-0.95 (last trade) n   76 paid 0.924 won 0.934  gross +1.05c net +0.55c  z +0.34
+research P checkpoint  30s fav price 0.95-0.99 (last trade) n  243 paid 0.977 won 0.979  gross +0.26c net +0.10c  z +0.27

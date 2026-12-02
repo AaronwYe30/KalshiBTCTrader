@@ -1,0 +1,11 @@
+signed taker flow, last 1 s (contracts)  n 666100  corr next1s 0.006  corr next5s 0.003
+   decile  1: signal -143433.63..-2867.28   next1s -0.006c  next5s -0.008c
+   decile  2: signal   -2867.28..-1368.33   next1s -0.034c  next5s -0.063c
+   decile  9: signal    1511.19..3014.31    next1s +0.005c  next5s +0.043c
+   decile 10: signal    3014.31..92332.98   next1s +0.013c  next5s +0.012c
+top-of-book size imbalance (bid-ask)/(bid+ask)  n 666100  corr next1s 0.018  corr next5s 0.007
+   decile  1: signal      -1.00..-0.97      next1s -0.053c  next5s -0.035c
+   decile  2: signal      -0.97..-0.74      next1s -0.031c  next5s -0.037c
+   decile  9: signal       0.74..0.97       next1s +0.022c  next5s +0.053c
+   decile 10: signal       0.97..1.00       next1s +0.061c  next5s +0.030c
+taker round-trip cost near 50c: ~1c spread + 2 x 1.75c fees = ~4.5c (or ~2.25c one-way if held to settlement)

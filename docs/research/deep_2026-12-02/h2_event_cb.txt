@@ -1,0 +1,14 @@
+events 499
+   -1.0s  +0.00c   share of the 5 s move    0%
+   -0.5s  +0.11c   share of the 5 s move    3%
+   -0.3s  +0.25c   share of the 5 s move    7%
+   -0.2s  +0.40c   share of the 5 s move   11%
+   -0.1s  +1.35c   share of the 5 s move   38%
+   +0.0s  +2.98c   share of the 5 s move   84%
+   +0.1s  +3.28c   share of the 5 s move   93%
+   +0.2s  +3.45c   share of the 5 s move   97%
+   +0.3s  +3.51c   share of the 5 s move   99%
+   +0.5s  +3.45c   share of the 5 s move   97%
+   +1.0s  +3.64c   share of the 5 s move  103%
+   +2.0s  +3.58c   share of the 5 s move  101%
+   +5.0s  +3.54c   share of the 5 s move  100%

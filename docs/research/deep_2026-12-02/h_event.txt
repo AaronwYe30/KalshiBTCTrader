@@ -1,0 +1,16 @@
+events 8519  median fair-value jump 3.82 c
+Kalshi mid move in the direction of the jump, measured from 2 s before we received the BRTI tick (cents, mean):
+   -2.0s  +0.00c   share of the 5 s move    0%
+   -1.0s  +0.29c   share of the 5 s move    6%
+   -0.5s  +0.67c   share of the 5 s move   14%
+   -0.3s  +1.54c   share of the 5 s move   32%
+   -0.2s  +3.41c   share of the 5 s move   72%
+   -0.1s  +4.83c   share of the 5 s move  102%
+   +0.0s  +4.93c   share of the 5 s move  104%
+   +0.1s  +4.90c   share of the 5 s move  103%
+   +0.2s  +4.87c   share of the 5 s move  103%
+   +0.3s  +4.86c   share of the 5 s move  103%
+   +0.5s  +4.90c   share of the 5 s move  103%
+   +1.0s  +4.90c   share of the 5 s move  103%
+   +2.0s  +4.88c   share of the 5 s move  103%
+   +5.0s  +4.74c   share of the 5 s move  100%

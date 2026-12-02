@@ -17,6 +17,8 @@
     kbot h002-research                        Stage 3: H-002 candidate selection (fit Sep 23-Oct 20, validate Oct 21-31)
     kbot market-calibration                   Stage 3: D-033 market price vs outcome (research period)
     kbot holdout-evaluate --i-understand-this-runs-once   ONE-TIME H-001 + H-002 test on Holdout P
+    kbot h005-research-check --start D --end D             H-005 rule on research data E (check only, D-038)
+    kbot h005-evaluate --i-understand-this-runs-once       ONE-TIME H-005 test on Holdout E (from 2027-02-01)
 """
 from __future__ import annotations
 
@@ -480,6 +482,30 @@ def cmd_holdout_evaluate(s: Settings, a) -> int:
     return 0
 
 
+def cmd_h005_research_check(s: Settings, a) -> int:
+    from kbot.research import h005
+    try:
+        res = h005.research_check(str(s.data_dir), h005._day(a.start), h005._day(a.end), a.procs)
+    except h005.H005Refused as e:
+        print(str(e))
+        return 2
+    h005.print_report(res, f"H-005 RESEARCH CHECK (not the holdout): closes {a.start} <= close < {a.end}")
+    return 0
+
+
+def cmd_h005_evaluate(s: Settings, a) -> int:
+    from kbot.config import REPO_ROOT
+    from kbot.research import h005
+    try:
+        res = h005.holdout_evaluate(str(REPO_ROOT), str(s.data_dir), a.i_understand_this_runs_once, procs=a.procs)
+    except h005.H005Refused as e:
+        print(str(e))
+        return 2
+    h005.print_report(res, "H-005 — HOLDOUT E (January 2027) — ONE-TIME RESULT")
+    print("\nRecorded in docs/RESEARCH_LOG.md and data/derived/h005/E_result.json. This cannot be re-run.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kbot")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -527,6 +553,13 @@ def main(argv: list[str] | None = None) -> int:
     he.add_argument("--series", default="KXBTC15M")
     he.add_argument("--rate", type=float, default=50)
     he.add_argument("--i-understand-this-runs-once", action="store_true")
+    h5c = sub.add_parser("h005-research-check", help="H-005 rule on research period E (D-038)")
+    h5c.add_argument("--start", required=True, help="first close, e.g. 2026-11-29")
+    h5c.add_argument("--end", required=True, help="end (exclusive), at most 2027-01-01")
+    h5c.add_argument("--procs", type=int, default=None)
+    h5e = sub.add_parser("h005-evaluate", help="ONE-TIME H-005 test on Holdout E (D-038)")
+    h5e.add_argument("--i-understand-this-runs-once", action="store_true")
+    h5e.add_argument("--procs", type=int, default=None)
     a = ap.parse_args(argv)
     if getattr(a, "cmd", None) == "record-spot" and not a.product:
         a.product = ["BTC-USD"]
@@ -543,7 +576,8 @@ def main(argv: list[str] | None = None) -> int:
                 "markets-download": cmd_markets_download, "cf-download": cmd_cf_download,
                 "build-labels": cmd_build_labels, "db-backup": cmd_db_backup,
                 "trades-download": cmd_trades_download, "h001-research": cmd_h001_research,
-                "h002-research": cmd_h002_research, "market-calibration": cmd_market_calibration, "holdout-evaluate": cmd_holdout_evaluate}
+                "h002-research": cmd_h002_research, "market-calibration": cmd_market_calibration, "holdout-evaluate": cmd_holdout_evaluate,
+                "h005-research-check": cmd_h005_research_check, "h005-evaluate": cmd_h005_evaluate}
     return handlers[a.cmd](s, a)
 
 

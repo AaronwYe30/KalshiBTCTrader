@@ -105,3 +105,75 @@ Selected C (fit-period parameters) vs market on the validation period, 99.5% day
 60 s: n=2656, days=28, diff=-0.00226 [-0.00709, 0.00286]  
 30 s: n=2656, days=28, diff=-0.00235 [-0.00654, 0.00243]  
 Frozen model: candidate C (/Users/aaronye/Documents/Projects/KalshiBTCTrader/data/derived/h002/frozen_20261129T171313Z.json).
+
+---
+
+## H-005 — Bet only when the direction model says a side is underpriced by at least 5¢ after fee
+
+**Registered:** 2026-12-02, by the owner (D-038). **Status:** registered, not yet evaluated.
+**Holdout:** E (markets closing 2027-01-01T00:00Z ≤ close < 2027-02-01T00:00Z), from the owner's recordings. Evaluated
+**once** with `kbot h005-evaluate --i-understand-this-runs-once`, not before 2027-02-01 02:00 UTC.
+**Research data:** model fitted on closes 2026-09-23 → 2026-10-31 (research P); rule explored on recordings closing
+2026-11-29 → 2026-12-02 (research E).
+
+**Frozen model:** `data/derived/h005/frozen_model_20261202.json` (identical copy committed at
+`docs/research/h005/frozen_model_20261202.json`), sha256
+`286e0c9a75e70752c79b86156ddd11013ad5e83bf541f14b5962eea7ba83df35`. One logistic regression per decision time
+τ ∈ {900, 840, 780, 720, 660, 600, 540, 480, 420, 360, 300, 240, 180, 120, 90, 60, 30} s before close, p_yes =
+1/(1+exp(−(w0 + Σ w_i·(x_i − mu_i)/sd_i))). 14 inputs: Model 0 z-score (exact settlement average in the last
+minute), BRTI change over 10 s, 30 s, 1 min, 5 min, 15 min, 1 h (scaled by 15-min volatility), change since open,
+gap at open, log 15-min volatility, log ratio of 15-min to 1-h volatility, hour of day (sin, cos), previous
+window's result. Fitted on research P only; L2 strength chosen on closes 2026-10-21 → 10-31. Feature code:
+`features()` in `src/kbot/research/h005.py`, identical to the exploration
+(`scripts/research/direction_model_2026-12-02/m_features.py`). BRTI input: recorded `cfbenchmarks_value` (1 Hz),
+the value at or before t by index timestamp.
+
+**Rule, per market, at the 17 decision times in order from 900 s to 30 s before close:**
+1. Skip a decision time if its data is incomplete: latest BRTI value older than 5 s, fewer than 600 one-second
+   changes in the previous 15 min or fewer than 2,400 in the previous hour, or no order-book quote at or before t.
+2. Quotes come from the top of book rebuilt from recorded `orderbook_delta`, by exchange time (`ts_ms`): YES ask a,
+   YES bid b; the NO ask is 1 − b.
+3. If a exists and p − a − 0.07·a·(1−a) ≥ 0.05, buy YES; otherwise if b exists and (1−p) − (1−b) − 0.07·b·(1−b) ≥ 0.05,
+   buy NO.
+4. Fill: immediate-or-cancel at the decision price, checked against the book 250 ms later (exchange time). Filled at
+   that later price if it is not worse. If it is worse, or that side is empty, there is no fill and no further bet in
+   that window.
+5. At most one bet per market, held to settlement.
+
+**P&L per contract:** win (Kalshi's official result: 1 or 0) − price paid − taker fee with Kalshi's rounding for a
+10-contract order (round_up(0.07·10·P·(1−P)) to the cent, ÷ 10).
+
+**Metric and pass rule:** mean P&L per contract over all bets, with a day-block bootstrap CI (UTC day of close,
+10,000 resamples, seed 20261202). **PASS if there are at least 500 bets and the 99% CI is entirely above 0.**
+Otherwise FAIL.
+Reported but not part of the pass rule: the 95% CI, win rate vs model probability vs price paid, results by time in
+the window, windows skipped for no fill, markets without data, and the settlement recomputation check.
+
+**Power:** the exploration produced ~40 bets/day, so about 1,250 bets are expected in January. With a per-bet SD of
+≈ 0.45, the SE is ≈ 1.3¢: a true edge of ~4¢ or more would usually pass, and one below ~2¢ would usually fail.
+
+**Known limits:**
+- Fills are simulated at the top of book; the size available is not checked.
+- The 250 ms latency is assumed. Measured: book updates ~3 ms median after exchange time, BRTI ~31 ms, REST round trip
+  ~40 ms.
+- Recording gaps remove markets; they are counted.
+- Maker fees are not involved.
+
+**Evidence before registration (exploratory, counted):**
+- Recordings Nov 29–Dec 2, real books: 125 bets, won 45% at 36¢ on average, **+7.9¢ per contract (SE 3.9)**.
+- Research P Sep 23–Oct 31, last-trade prices (optimistic): 1,655 bets, won 34% at 35¢, **−1.5¢ (SE 1.0)**.
+- Variants of this rule tried: 8 (θ = 5/10/15/20¢ × 2 datasets). θ = 5¢ was kept because the others give too few
+  bets.
+- Earlier exploratory work on KXBTC15M (~126 tests, `docs/research/DEEP_ANALYSIS_2026-12-02.md`) found no edge.
+
+**Implementation check (2026-12-02):** `kbot h005-research-check` reproduces the exploration bet for bet on two
+12-hour ranges (Nov 30 00:00–12:00 and Dec 1 12:00–Dec 2 00:00, including a recorder restart): 38 of 38 bets
+identical (market, side, decision time, price).
+
+**No-change rule:**
+- Until the evaluation, this rule may be re-run on research data E (closes before 2027-01-01) with
+  `kbot h005-research-check` for monitoring only.
+- Nothing in it may be changed. Any change is a new hypothesis with a new number.
+
+**What a pass means:** the rule made money on one unseen month with simulated fills. It opens paper trading
+(Stage 5) and demo (Stage 6), not real money.

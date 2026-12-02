@@ -1,0 +1,29 @@
+trades 15,787,085  contracts 1,327,791,934  markets 281
+ALL                          mk 281 contr 1,327,791,934  taker gross  +0.06c [ -0.39, +0.52]  fee 0.79c  taker net  -0.73c  maker  -0.06c
+
+-- by time to close (s)
+600-900                      mk 280 contr  301,898,956  taker gross  +0.62c [ -1.04, +2.32]  fee 1.50c  taker net  -0.89c  maker  -0.62c
+300-600                      mk 281 contr  317,021,031  taker gross  -0.30c [ -1.29, +0.76]  fee 1.05c  taker net  -1.35c  maker  +0.30c
+120-300                      mk 281 contr  323,431,930  taker gross  +0.02c [ -0.46, +0.49]  fee 0.59c  taker net  -0.57c  maker  -0.02c
+60-120                       mk 281 contr  190,025,278  taker gross  -0.11c [ -0.54, +0.24]  fee 0.28c  taker net  -0.39c  maker  +0.11c
+30-60                        mk 281 contr  120,629,774  taker gross  +0.11c [ -0.35, +1.08]  fee 0.13c  taker net  -0.03c  maker  -0.11c
+10-30                        mk 281 contr   53,503,407  taker gross  -0.07c [ -0.17, +0.05]  fee 0.08c  taker net  -0.15c  maker  +0.07c
+0-10                         mk 281 contr   21,281,558  taker gross  -0.11c [ -0.15, -0.07]  fee 0.02c  taker net  -0.13c  maker  +0.11c  <-- maker side CI excludes 0
+
+-- by price the taker paid
+0-5c                         mk 281 contr  323,666,986  taker gross  +0.05c [ -0.78, +1.92]  fee 0.06c  taker net  -0.01c  maker  -0.05c
+5-20c                        mk 281 contr  130,794,791  taker gross  +0.86c [ -4.25, +6.82]  fee 0.72c  taker net  +0.14c  maker  -0.86c
+20-40c                       mk 281 contr  186,808,898  taker gross  +3.59c [ -1.74, +8.97]  fee 1.46c  taker net  +2.14c  maker  -3.59c
+40-60c                       mk 280 contr  213,298,583  taker gross  -0.08c [ -1.13, +0.85]  fee 1.73c  taker net  -1.81c  maker  +0.08c
+60-80c                       mk 281 contr  137,502,778  taker gross  -3.84c [ -8.84, +1.15]  fee 1.48c  taker net  -5.33c  maker  +3.84c
+80-95c                       mk 281 contr  108,115,154  taker gross  -1.17c [ -6.78, +3.42]  fee 0.72c  taker net  -1.89c  maker  +1.17c
+95-100c                      mk 281 contr  227,604,744  taker gross  -0.19c [ -1.94, +0.84]  fee 0.07c  taker net  -0.26c  maker  +0.19c
+
+-- last 60 s, by price the taker paid
+last60 0-5c                  mk 281 contr  132,680,666  taker gross  +0.16c [ -0.31, +1.33]  fee 0.02c  taker net  +0.14c  maker  -0.16c
+last60 5-20c                 mk  61 contr    5,251,982  taker gross  -2.28c [-10.71,+16.12]  fee 0.65c  taker net  -2.93c  maker  +2.28c
+last60 20-40c                mk  40 contr    2,456,847  taker gross  -7.63c [-23.01, +6.78]  fee 1.38c  taker net  -9.02c  maker  +7.63c
+last60 40-60c                mk  21 contr    1,815,108  taker gross  -1.10c [ -9.34, +7.22]  fee 1.73c  taker net  -2.83c  maker  +1.10c
+last60 60-80c                mk  36 contr    2,114,086  taker gross  +3.16c [-12.64,+20.17]  fee 1.41c  taker net  +1.74c  maker  -3.16c
+last60 80-95c                mk  58 contr    4,725,126  taker gross  +3.82c [-10.09,+11.09]  fee 0.69c  taker net  +3.14c  maker  -3.82c
+last60 95-100c               mk 161 contr   46,370,925  taker gross  -0.14c [ -1.79, +0.59]  fee 0.04c  taker net  -0.18c  maker  +0.14c

@@ -1,0 +1,61 @@
+windows used 4001 skipped {'holdout': 2656, 'unusable': 0, 'no_price': 1}
+
+=== ALL research windows: 4001 windows; base rate YES  49.6%  [48.0-51.1]  (1984/4001)
+  Up in first 90 s   -> finished ABOVE target:  60.1%  [58.0-62.3]  (1199/1994)
+  Down in first 90 s -> finished BELOW target:  60.9%  [58.8-63.0]  (1222/2006)
+  Flat: 1
+  Trend agreed with result overall:  60.5%  [59.0-62.0]  (2421/4000)
+  Above target at 90 s -> finished above:  62.2%  [60.0-64.3]  (1218/1959)
+  Below target at 90 s -> finished below:  62.5%  [60.4-64.6]  (1276/2042)
+  By size of the 90 s move ($):
+    $  0-25   up->above  54.7%  [51.8-57.6]  (610/1115)   down->below  55.5%  [52.5-58.5]  (584/1052)
+    $ 25-50   up->above  62.5%  [57.9-66.8]  (283/453)   down->below  61.5%  [57.2-65.7]  (307/499)
+    $ 50-100  up->above  69.0%  [63.8-73.8]  (223/323)   down->below  72.2%  [67.0-76.8]  (228/316)
+    $100-200  up->above  81.6%  [72.2-88.4]  (71/87)   down->below  71.2%  [62.4-78.6]  (84/118)
+    $200-     up->above  75.0%  [50.5-89.8]  (12/16)   down->below  90.5%  [71.1-97.3]  (19/21)
+  By size of the move relative to recent volatility (z):
+    z 0-0.5 up->above  52.8%  [49.3-56.2]  (429/813)   down->below  55.0%  [51.6-58.5]  (437/794)
+    z 0.5-1   up->above  57.3%  [53.0-61.4]  (296/517)   down->below  55.4%  [51.2-59.6]  (297/536)
+    z 1-1.5 up->above  61.7%  [56.3-66.9]  (200/324)   down->below  67.3%  [61.9-72.3]  (208/309)
+    z 1.5-2   up->above  80.1%  [73.1-85.7]  (121/151)   down->below  72.5%  [65.5-78.5]  (129/178)
+    z 2-99  up->above  81.4%  [75.2-86.3]  (153/188)   down->below  79.8%  [73.5-84.9]  (150/188)
+
+=== history (Sep 23-Oct 31): 3696 windows; base rate YES  49.5%  [47.9-51.2]  (1831/3696)
+  Up in first 90 s   -> finished ABOVE target:  60.2%  [57.9-62.4]  (1106/1838)
+  Down in first 90 s -> finished BELOW target:  61.0%  [58.8-63.2]  (1133/1857)
+  Flat: 1
+  Trend agreed with result overall:  60.6%  [59.0-62.2]  (2239/3695)
+  Above target at 90 s -> finished above:  62.3%  [60.0-64.5]  (1129/1813)
+  Below target at 90 s -> finished below:  62.7%  [60.5-64.9]  (1181/1883)
+  By size of the 90 s move ($):
+    $  0-25   up->above  54.7%  [51.7-57.7]  (571/1044)   down->below  55.2%  [52.1-58.3]  (544/986)
+    $ 25-50   up->above  62.7%  [57.9-67.2]  (260/415)   down->below  62.0%  [57.4-66.3]  (285/460)
+    $ 50-100  up->above  69.5%  [64.0-74.5]  (203/292)   down->below  74.0%  [68.6-78.7]  (213/288)
+    $100-200  up->above  84.4%  [74.7-90.9]  (65/77)   down->below  71.4%  [62.2-79.2]  (75/105)
+    $200-     up->above  70.0%  [39.7-89.2]  (7/10)   down->below  88.9%  [67.2-96.9]  (16/18)
+  By size of the move relative to recent volatility (z):
+    z 0-0.5 up->above  52.9%  [49.4-56.5]  (398/752)   down->below  54.8%  [51.2-58.4]  (405/739)
+    z 0.5-1   up->above  57.1%  [52.6-61.4]  (275/482)   down->below  55.8%  [51.4-60.1]  (275/493)
+    z 1-1.5 up->above  61.2%  [55.5-66.6]  (178/291)   down->below  67.5%  [61.9-72.6]  (193/286)
+    z 1.5-2   up->above  80.4%  [73.2-86.1]  (115/143)   down->below  73.2%  [65.9-79.4]  (120/164)
+    z 2-99  up->above  82.4%  [75.9-87.3]  (140/170)   down->below  80.0%  [73.5-85.3]  (140/175)
+
+=== recorded (Nov 29+): 305 windows; base rate YES  50.2%  [44.6-55.7]  (153/305)
+  Up in first 90 s   -> finished ABOVE target:  59.6%  [51.8-67.0]  (93/156)
+  Down in first 90 s -> finished BELOW target:  59.7%  [51.7-67.3]  (89/149)
+  Flat: 0
+  Trend agreed with result overall:  59.7%  [54.1-65.0]  (182/305)
+  Above target at 90 s -> finished above:  61.0%  [52.9-68.5]  (89/146)
+  Below target at 90 s -> finished below:  59.7%  [52.0-67.1]  (95/159)
+  By size of the 90 s move ($):
+    $  0-25   up->above  54.9%  [43.4-66.0]  (39/71)   down->below  60.6%  [48.5-71.5]  (40/66)
+    $ 25-50   up->above  60.5%  [44.7-74.4]  (23/38)   down->below  56.4%  [41.0-70.7]  (22/39)
+    $ 50-100  up->above  64.5%  [46.9-78.9]  (20/31)   down->below  53.6%  [35.8-70.5]  (15/28)
+    $100-200  up->above  60.0%  [31.3-83.2]  (6/10)   down->below  69.2%  [42.4-87.3]  (9/13)
+    $200-     up->above  83.3%  [43.6-97.0]  (5/6)   down->below 100.0%  [43.8-100.0]  (3/3)
+  By size of the move relative to recent volatility (z):
+    z 0-0.5 up->above  50.8%  [38.6-62.9]  (31/61)   down->below  58.2%  [45.0-70.3]  (32/55)
+    z 0.5-1   up->above  60.0%  [43.6-74.4]  (21/35)   down->below  51.2%  [36.8-65.4]  (22/43)
+    z 1-1.5 up->above  66.7%  [49.6-80.2]  (22/33)   down->below  65.2%  [44.9-81.2]  (15/23)
+    z 1.5-2   up->above  75.0%  [40.9-92.9]  (6/8)   down->below  64.3%  [38.8-83.7]  (9/14)
+    z 2-99  up->above  72.2%  [49.1-87.5]  (13/18)   down->below  76.9%  [49.7-91.8]  (10/13)

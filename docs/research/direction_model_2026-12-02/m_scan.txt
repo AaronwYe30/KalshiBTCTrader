@@ -1,0 +1,11 @@
+(A) recorded markets, real order book, scanning at [900, 840, 780, 720, 660, 600, 540, 480, 420, 360, 300, 240, 180, 120, 90, 60, 30] s before close
+  edge >= 5c                         bets  125  model said 0.44  price paid 0.36  won 0.45  profit/contract  +7.93c (SE 3.93)  longshots(<30c) 62 won 0.21
+  edge >= 10c                        bets   26  model said 0.50  price paid 0.33  won 0.50  profit/contract +15.70c (SE 8.19)  longshots(<30c) 14 won 0.21
+  edge >= 15c                        bets    9  model said 0.48  price paid 0.21  won 0.33  profit/contract +10.94c (SE 14.90)  longshots(<30c) 7 won 0.14
+  edge >= 20c                        bets    5  model said 0.44  price paid 0.14  won 0.20  profit/contract  +5.40c (SE 22.03)  longshots(<30c) 5 won 0.20
+
+(B) research P Sep 23-Oct 31, out-of-sample model, last-trade price at 600/300/120/60/30 s (optimistic)
+  edge >= 5c                         bets 1655  model said 0.44  price paid 0.35  won 0.34  profit/contract  -1.54c (SE 1.01)  longshots(<30c) 889 won 0.16
+  edge >= 10c                        bets  603  model said 0.52  price paid 0.35  won 0.34  profit/contract  -2.32c (SE 1.78)  longshots(<30c) 297 won 0.19
+  edge >= 15c                        bets  266  model said 0.61  price paid 0.37  won 0.35  profit/contract  -3.70c (SE 2.66)  longshots(<30c) 115 won 0.15
+  edge >= 20c                        bets  145  model said 0.65  price paid 0.36  won 0.37  profit/contract  -0.18c (SE 3.66)  longshots(<30c) 64 won 0.12

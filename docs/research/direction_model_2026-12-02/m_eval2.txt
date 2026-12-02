@@ -1,0 +1,6 @@
+840s before close (1 min in), top 25%: n 69  model says 0.693  right 0.667  price paid 0.730  profit -7.66c/contract
+840s before close (1 min in), top 10%: n 27  model says 0.766  right 0.667  price paid 0.800  profit -14.43c/contract
+780s before close (2 min in), top 25%: n 69  model says 0.788  right 0.739  price paid 0.786  profit -5.78c/contract
+780s before close (2 min in), top 10%: n 27  model says 0.862  right 0.815  price paid 0.844  profit -3.86c/contract
+720s before close (3 min in), top 25%: n 69  model says 0.819  right 0.783  price paid 0.808  profit -3.61c/contract
+720s before close (3 min in), top 10%: n 27  model says 0.888  right 0.889  price paid 0.880  profit +0.15c/contract

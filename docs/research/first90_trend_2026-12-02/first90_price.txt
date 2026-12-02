@@ -1,0 +1,6 @@
+Follow the first-90 s trend at 90 s, taker at the quoted price, held to settlement (recorded Nov 29 - Dec 2):
+all windows                  n=284  right  60.2%  avg price paid  62.5c  P&L/contract after fee  -3.8c (SE 2.9)
+trend up -> buy YES          n=142  right  59.9%  avg price paid  62.1c  P&L/contract after fee  -3.8c (SE 4.1)
+trend down -> buy NO         n=142  right  60.6%  avg price paid  62.8c  P&L/contract after fee  -3.8c (SE 4.2)
+move >= $50 only             n= 91  right  63.7%  avg price paid  72.7c  P&L/contract after fee -10.3c (SE 4.9)
+move >= $100 only            n= 32  right  71.9%  avg price paid  79.5c  P&L/contract after fee  -8.7c (SE 7.7)

@@ -1,0 +1,10 @@
+minutes left at the bet
+  11-6   bets  57  price 0.36  won 0.42  profit/contract  +4.86c  (SE 6.06)
+  15-12  bets  36  price 0.41  won 0.56  profit/contract +13.46c  (SE 7.51)
+  5-0    bets  32  price 0.29  won 0.38  profit/contract  +7.18c  (SE 7.08)
+day (UTC)
+  11-29  bets  45  price 0.40  won 0.42  profit/contract  +1.02c  (SE 6.10)
+  11-30  bets  40  price 0.34  won 0.45  profit/contract  +9.92c  (SE 6.94)
+  12-01  bets  36  price 0.33  won 0.47  profit/contract +12.42c  (SE 8.00)
+  12-02  bets   4  price 0.24  won 0.50  profit/contract +25.42c  (SE 22.47)
+total bets 125  total profit (1 contract each) $9.92  without the best 5 bets $5.61

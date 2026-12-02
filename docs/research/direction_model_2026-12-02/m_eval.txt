@@ -1,0 +1,18 @@
+(1) accuracy when guessing only the most confident windows (out-of-sample, research P folds + test, n~3,970)
+   900s before close ( 0 min in)   100%: 0.541   50%: 0.569   25%: 0.597   10%: 0.599    5%: 0.631
+   840s before close ( 1 min in)   100%: 0.597   50%: 0.652   25%: 0.709   10%: 0.758    5%: 0.793
+   780s before close ( 2 min in)   100%: 0.637   50%: 0.711   25%: 0.786   10%: 0.824    5%: 0.869
+   720s before close ( 3 min in)   100%: 0.661   50%: 0.771   25%: 0.834   10%: 0.904    5%: 0.924
+   600s before close ( 5 min in)   100%: 0.711   50%: 0.812   25%: 0.879   10%: 0.950    5%: 0.975
+
+(2) buy the model's pick at the real ask on the recorded books (Nov 29-Dec 2), hold to settlement, taker fee paid
+   900s before close: trades 279  guessed right 47.3%  avg price paid 0.705  avg profit per $1 contract -24.54c  (SE 3.12c)
+   720s before close: trades 278  guessed right 60.1%  avg price paid 0.660  avg profit per $1 contract -7.38c  (SE 2.83c)
+   600s before close: trades 280  guessed right 67.1%  avg price paid 0.706  avg profit per $1 contract -4.83c  (SE 2.70c)
+   480s before close: trades 280  guessed right 71.8%  avg price paid 0.750  avg profit per $1 contract -4.35c  (SE 2.42c)
+   420s before close: trades 280  guessed right 77.1%  avg price paid 0.782  avg profit per $1 contract -2.11c  (SE 2.35c)
+   360s before close: trades 280  guessed right 78.6%  avg price paid 0.795  avg profit per $1 contract -1.92c  (SE 2.27c)
+   300s before close: trades 281  guessed right 78.3%  avg price paid 0.816  avg profit per $1 contract -4.19c  (SE 2.24c)
+   180s before close: trades 280  guessed right 87.1%  avg price paid 0.871  avg profit per $1 contract -0.61c  (SE 1.86c)
+   120s before close: trades 269  guessed right 89.6%  avg price paid 0.897  avg profit per $1 contract -0.60c  (SE 1.70c)
+    60s before close: trades 225  guessed right 95.6%  avg price paid 0.946  avg profit per $1 contract +0.69c  (SE 1.25c)

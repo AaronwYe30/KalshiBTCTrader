@@ -1,0 +1,41 @@
+windows with BRTI at 0/90 s and quotes near 1:30: 284 | trades loaded: 14475230
+
+=== A. TAKER at 1:30, buy at the ask, taker fee, held to settlement ===
+  follow L=   0ms all        right  60.2%  paid  62.5c  n=284  P&L  -3.83c (SE 2.91, t=-1.31)
+  follow L=   0ms move>=$50  right  63.7%  paid  72.7c  n= 91  P&L -10.27c (SE 4.93, t=-2.08)
+  follow L=   0ms move>=$100 right  71.9%  paid  79.5c  n= 32  P&L  -8.73c (SE 7.74, t=-1.13)
+  follow L= 250ms all        right  60.2%  paid  62.6c  n=284  P&L  -3.98c (SE 2.92, t=-1.36)
+  follow L= 250ms move>=$50  right  63.7%  paid  72.9c  n= 91  P&L -10.51c (SE 4.95, t=-2.13)
+  follow L= 250ms move>=$100 right  71.9%  paid  80.0c  n= 32  P&L  -9.16c (SE 7.81, t=-1.17)
+  follow L=1000ms all        right  60.2%  paid  62.6c  n=284  P&L  -3.97c (SE 2.92, t=-1.36)
+  follow L=1000ms move>=$50  right  63.7%  paid  72.9c  n= 91  P&L -10.48c (SE 4.95, t=-2.12)
+  follow L=1000ms move>=$100 right  71.9%  paid  80.0c  n= 32  P&L  -9.16c (SE 7.81, t=-1.17)
+  fade   L=   0ms all        right  39.8%  paid  38.5c  n=284  P&L  -0.32c (SE 2.91, t=-0.11)
+  fade   L=   0ms move>=$50  right  36.3%  paid  28.3c  n= 91  P&L  +6.60c (SE 4.92, t=+1.34)
+  fade   L=   0ms move>=$100 right  28.1%  paid  21.4c  n= 32  P&L  +5.63c (SE 7.71, t=+0.73)
+  fade   L= 250ms all        right  39.8%  paid  38.4c  n=284  P&L  -0.15c (SE 2.92, t=-0.05)
+  fade   L= 250ms move>=$50  right  36.3%  paid  28.0c  n= 91  P&L  +6.87c (SE 4.94, t=+1.39)
+  fade   L= 250ms move>=$100 right  28.1%  paid  20.9c  n= 32  P&L  +6.09c (SE 7.79, t=+0.78)
+  fade   L=1000ms all        right  39.8%  paid  38.4c  n=284  P&L  -0.17c (SE 2.92, t=-0.06)
+  fade   L=1000ms move>=$50  right  36.3%  paid  28.1c  n= 91  P&L  +6.83c (SE 4.94, t=+1.38)
+  fade   L=1000ms move>=$100 right  28.1%  paid  20.9c  n= 32  P&L  +6.09c (SE 7.79, t=+0.78)
+
+=== B. MAKER: 1-contract bid joining the best bid at 1:30 on that side ===
+  follow 60 s           touch    filled  97.2%  right when filled  59.4% (all windows  60.2%)  n=276  P&L  -1.96c (SE 2.97, t=-0.66)  | with maker fee  -2.36c
+  follow 60 s           queue/2  filled  90.8%  right when filled  59.7% (all windows  60.2%)  n=258  P&L  -1.95c (SE 3.07, t=-0.64)  | with maker fee  -2.35c
+  follow 60 s           queue    filled  89.1%  right when filled  59.7% (all windows  60.2%)  n=253  P&L  -1.87c (SE 3.11, t=-0.60)  | with maker fee  -2.27c
+  follow 5 min          touch    filled  98.6%  right when filled  59.6% (all windows  60.2%)  n=280  P&L  -1.81c (SE 2.94, t=-0.61)  | with maker fee  -2.20c
+  follow 5 min          queue/2  filled  95.4%  right when filled  59.8% (all windows  60.2%)  n=271  P&L  -1.85c (SE 2.99, t=-0.62)  | with maker fee  -2.25c
+  follow 5 min          queue    filled  94.7%  right when filled  59.5% (all windows  60.2%)  n=269  P&L  -1.96c (SE 3.01, t=-0.65)  | with maker fee  -2.36c
+  follow to 1 min left  touch    filled  98.9%  right when filled  59.8% (all windows  60.2%)  n=281  P&L  -1.66c (SE 2.93, t=-0.57)  | with maker fee  -2.06c
+  follow to 1 min left  queue/2  filled  97.5%  right when filled  59.2% (all windows  60.2%)  n=277  P&L  -2.28c (SE 2.96, t=-0.77)  | with maker fee  -2.68c
+  follow to 1 min left  queue    filled  96.8%  right when filled  58.9% (all windows  60.2%)  n=275  P&L  -2.39c (SE 2.98, t=-0.80)  | with maker fee  -2.79c
+  fade   60 s           touch    filled  97.2%  right when filled  40.2% (all windows  39.8%)  n=276  P&L  +2.71c (SE 2.96, t=+0.92)  | with maker fee  +2.32c
+  fade   60 s           queue/2  filled  90.5%  right when filled  40.1% (all windows  39.8%)  n=257  P&L  +2.73c (SE 3.06, t=+0.89)  | with maker fee  +2.34c
+  fade   60 s           queue    filled  89.8%  right when filled  39.6% (all windows  39.8%)  n=255  P&L  +2.30c (SE 3.07, t=+0.75)  | with maker fee  +1.91c
+  fade   5 min          touch    filled  98.9%  right when filled  40.2% (all windows  39.8%)  n=281  P&L  +2.71c (SE 2.93, t=+0.92)  | with maker fee  +2.31c
+  fade   5 min          queue/2  filled  98.2%  right when filled  39.8% (all windows  39.8%)  n=279  P&L  +2.27c (SE 2.94, t=+0.77)  | with maker fee  +1.88c
+  fade   5 min          queue    filled  97.2%  right when filled  39.1% (all windows  39.8%)  n=276  P&L  +1.66c (SE 2.95, t=+0.56)  | with maker fee  +1.27c
+  fade   to 1 min left  touch    filled 100.0%  right when filled  39.8% (all windows  39.8%)  n=284  P&L  +2.26c (SE 2.91, t=+0.77)  | with maker fee  +1.86c
+  fade   to 1 min left  queue/2  filled  99.6%  right when filled  39.6% (all windows  39.8%)  n=283  P&L  +2.03c (SE 2.92, t=+0.70)  | with maker fee  +1.64c
+  fade   to 1 min left  queue    filled  98.9%  right when filled  39.1% (all windows  39.8%)  n=281  P&L  +1.64c (SE 2.92, t=+0.56)  | with maker fee  +1.24c

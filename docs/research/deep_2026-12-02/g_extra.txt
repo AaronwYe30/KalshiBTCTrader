@@ -1,0 +1,7 @@
+(1) lock trades L=50: n 10  mean price 0.8477  won 0.900  losses 1  mean net +4.85c  expected losses at paid price 1.5
+(1) lock trades L=250: n 7  mean price 0.7583  won 0.857  losses 1  mean net +9.40c  expected losses at paid price 1.7
+(2) open-minute EV>2c L=50: n 126  mean paid 0.489 model 0.535 won 0.460  mean net -4.54c  (SE 4.39c)
+(2) open-minute EV>2c L=250: n 100  mean paid 0.485 model 0.534 won 0.510  mean net +0.79c  (SE 4.87c)
+
+book update receive time minus exchange timestamp (ms): median 3.0  p90 36.0  p99 85.0
+BRTI 5 Hz receive time minus index timestamp (ms): median 31.0  p90 60.0
