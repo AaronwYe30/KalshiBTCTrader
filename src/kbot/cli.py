@@ -15,6 +15,7 @@
     kbot trades-download                      Stage 3: last trade before each H-001 checkpoint (research period)
     kbot h001-research                        Stage 3: H-001 volatility selection + research-period comparison
     kbot h002-research                        Stage 3: H-002 candidate selection (fit Sep 23-Oct 20, validate Oct 21-31)
+    kbot market-calibration                   Stage 3: D-033 market price vs outcome (research period)
     kbot holdout-evaluate --i-understand-this-runs-once   ONE-TIME H-001 + H-002 test on Holdout P
 """
 from __future__ import annotations
@@ -415,6 +416,35 @@ def cmd_h002_research(s: Settings, a) -> int:
     return 0
 
 
+def cmd_market_calibration(s: Settings, a) -> int:
+    from kbot.research.calibration import run
+    res = run(s.data_dir, a.series, level=a.level, resamples=a.resamples)
+    out = s.data_dir / "derived" / "calibration" / f"calibration_{_stamp()}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(res, indent=2))
+    n = res["notes"]
+    print(f"MARKET CALIBRATION (D-033) - {res['period']}")
+    print(f"markets: {n.get('markets', 0)}  observations: {n.get('obs', 0)}  missing trade: {n.get('no_trade', 0)}")
+    print("gap = YES win rate - mean price (+ favours buying YES, - favours buying NO); "
+          f"CI = {res['level']:.0%} day-block bootstrap; after_fee = |gap| - taker fee, BEFORE spread")
+    off = None
+    for c in res["cells"]:
+        if c["offset_s"] != off:
+            off = c["offset_s"]
+            print(f"\n  {off}s before close")
+            print("    bucket      n     price   win     gap       CI                  fee     after_fee")
+        flag = "  <-- significant" if c["significant"] else ""
+        print(f"    {c['bucket']:<10}{c['n']:>6}  {c['mean_price']:.3f}  {c['win_rate']:.3f}  {c['gap']:+.4f}  "
+              f"[{c['ci_lo']:+.4f}, {c['ci_hi']:+.4f}]  {c['fee']:.4f}  {c['after_fee']:+.4f}{flag}")
+    sm = res["summary"]
+    print(f"\ncells: {sm['cells']}  significant: {sm['significant']}  expected by chance: {sm['expected_by_chance']}  "
+          f"significant and positive after fee: {sm['significant_and_positive_after_fee']}")
+    print("Limits: last trade is not an executable price (spread unknown for this period); "
+          "results are upper bounds and candidates only.")
+    print(f"details: {out}")
+    return 0
+
+
 def cmd_holdout_evaluate(s: Settings, a) -> int:
     from kbot.config import REPO_ROOT
     from kbot.kalshi.rest import ReadOnlyClient
@@ -489,6 +519,10 @@ def main(argv: list[str] | None = None) -> int:
     h2 = sub.add_parser("h002-research")
     h2.add_argument("--series", default="KXBTC15M")
     h2.add_argument("--resamples", type=int, default=10_000)
+    mc = sub.add_parser("market-calibration", help="D-033: market price vs outcome (research period)")
+    mc.add_argument("--series", default="KXBTC15M")
+    mc.add_argument("--level", type=float, default=0.99)
+    mc.add_argument("--resamples", type=int, default=5_000)
     he = sub.add_parser("holdout-evaluate")
     he.add_argument("--series", default="KXBTC15M")
     he.add_argument("--rate", type=float, default=50)
@@ -509,7 +543,7 @@ def main(argv: list[str] | None = None) -> int:
                 "markets-download": cmd_markets_download, "cf-download": cmd_cf_download,
                 "build-labels": cmd_build_labels, "db-backup": cmd_db_backup,
                 "trades-download": cmd_trades_download, "h001-research": cmd_h001_research,
-                "h002-research": cmd_h002_research, "holdout-evaluate": cmd_holdout_evaluate}
+                "h002-research": cmd_h002_research, "market-calibration": cmd_market_calibration, "holdout-evaluate": cmd_holdout_evaluate}
     return handlers[a.cmd](s, a)
 
 

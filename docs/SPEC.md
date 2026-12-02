@@ -25,7 +25,7 @@
 | 0 — Verification spike | **Accepted by the owner** | 2026-11-28 | D-001…D-016 |
 | 1 — Foundation + recorder | **Accepted by the owner** (56 h clean run; README-on-clean-machine check still open) | 2026-12-01 | D-017…D-019, D-035 |
 | 2 — Normalization, state, settlement validator | **Accepted by the owner** (226/226 settlements; books 99.99%) | 2026-12-01 | D-020…D-023, D-036 |
-| 3 — Research / go-no-go | In progress. **Holdout P evaluated 2026-12-01: H-001 FAIL, H-002 FAIL** — Model 0 alone does not beat the market price (strategy family 1 has no edge). Recorders (Kalshi + Coinbase) run until 2027-02-01 for Holdout E. Spot price recorder built and running. Not yet built: market calibration study (D-033), speed-gap study (D-032) and market-making study (D-037), the last two run together on December's recordings | — | D-024…D-034, D-037 |
+| 3 — Research / go-no-go | In progress. **Holdout P evaluated 2026-12-01: H-001 FAIL, H-002 FAIL** — Model 0 alone does not beat the market price (strategy family 1 has no edge). Recorders (Kalshi + Coinbase) run until 2027-02-01 for Holdout E. Spot price recorder built and running. Market calibration study (D-033) **built and run 2026-12-01: no robust mispricing** (§7.7). Exploratory spread check on recordings: spreads sit at the minimum tick almost always (§7.7). Not yet built: speed-gap study (D-032) and market-making study (D-037), run together on December's recordings | — | D-024…D-034, D-037 |
 | 4–8 | Not started | — | — |
 
 ---
@@ -229,13 +229,15 @@ Until Stage 5 recording provides enough live order-book history, the market benc
   | 60 s | −0.00016 [−0.00456, 0.00451] | −0.00226 [−0.00709, 0.00286] |
   | 30 s | −0.00175 [−0.00530, 0.00183] | −0.00235 [−0.00654, 0.00243] |
   **H-001 FAIL, H-002 FAIL.** No checkpoint has a CI above 0. The model is significantly *worse* than the last trade price at 120 s (both) and 300 s (H-001), and indistinguishable elsewhere. This confirms the research-period finding out of sample.
+- **Market calibration (D-033), run 2026-12-01 on research P (3,696 markets, 18,480 checkpoint prices):** 60 cells (price bucket × checkpoint) with n ≥ 30; 4 significant at 99% vs 0.6 expected by chance. Two are degenerate extremes where every contract won or lost (300 s, 0.98–1.00: n=219, priced 98.7¢, all won, +1.2¢ after fee; 60 s, 0.00–0.02: n=1,339, priced 0.3¢, none won), so their bootstrap CIs are too narrow — at a fair price ~2.8 losses would be expected in the first, so 0 has roughly a 6% chance; the other two (300 s 0.60–0.70 and 60 s 0.20–0.30) are isolated and inconsistent with neighbouring buckets. **No consistent favourite–longshot pattern; near-certain contracts (0.98–1.00 at ≤ 120 s) are priced about right after fees.** Not pre-registered as anything.
+- **Exploratory spread check (2026-12-01, `scripts/research/ticker_spreads.py`, recordings Nov 29–Dec 1, research period E):** the quoted spread is at the minimum tick ~100% of the time until the last minute — 1¢ between 0.10 and 0.90, 0.1¢ near 0 and 1 — with typically 500–4,500 contracts at the best price on the thinner side, and a median of ~8 million contracts traded per market. A taker pays half a tick plus the fee (≈ 0.5¢ + 1.75¢ at 50¢), so any taker edge must exceed ≈ 2.25¢ near 50¢; a maker joins a queue of thousands of contracts at a 1-tick spread. A taker P&L check at real bid/ask on the same 264 settled markets (`scripts/research/ticker_exec_calibration.py`) is too small to conclude anything (±10–20¢ per cell) and showed nothing that contradicts research P. These looks are exploratory and counted as such; they are not hypotheses.
 - **Conclusion:** by the rule in §5.2 (a model that does not beat the market out of sample has no edge), **strategy family 1 — Model 0 vs taker prices — is ruled out.** H-001 and H-002 are closed and are not re-tested on Holdout E. Remaining questions are execution-level: speed gap (D-032 → H-003), market making (D-037 → H-004), and market calibration (D-033).
 
 ### 7.8 Next research (adopted 2026-11-30; descriptive, research data only)
 - **Kalshi-vs-BRTI lead–lag (D-032):** on recordings closing ≥ 2026-11-29 (before Holdout E), measure whether Kalshi's prices react late to BRTI 5 Hz moves, by how much, how often the gap exceeds fees + spread, and whether it survives measured latency. If it shows something, pre-register **H-003** for Holdout E before any January data is read; spot-price lead (D-031 data) is tested the same way.
 - **Market making / passive quoting (D-037; strategy family 3):** run alongside D-032 on the same December recordings. Measures quoted spread and depth, how often trades print through each price, queue ahead, adverse selection (how far fair value and the Kalshi mid move after a passive fill), and net maker P&L per contract under the optimistic and pessimistic fill bounds of §7.3, by time-to-close and price level. Maker fee taken as 0 (likely, not yet confirmed by a real fill) with a sensitivity line at the taker rate. Simulated fills are an upper bound until confirmed with real demo orders (Stage 6). If promising, pre-registered as **H-004** for Holdout E.
 - **One hypothesis at a time still applies to testing:** D-032 and D-037 share data and run in parallel as descriptive studies, but H-003 and H-004 are pre-registered separately, each with its own variant count, and each is evaluated once on Holdout E.
-- **Market calibration (D-033):** last-trade price vs outcome by price bucket and checkpoint, research period 2026-09-23 → 10-31 only, with the fee at each price (fee ∝ P(1−P), smallest at extremes).
+- **Market calibration (D-033):** last-trade price vs outcome by price bucket and checkpoint, research period 2026-09-23 → 10-31 only, with the fee at each price (fee ∝ P(1−P), smallest at extremes). Built as `kbot market-calibration`: 14 buckets (finer below 0.10 and above 0.90) × 5 checkpoints, cells with n < 30 skipped, 99% day-block bootstrap CI on the gap (win rate − mean price), taker fee at the mean price, and the count of significant cells expected by chance printed next to the count found. The last trade is not an executable price (spread unknown for this period), so "after fee" is an upper bound; anything promising becomes a pre-registered candidate for Holdout E, not a result.
 - **Not pursued now (D-034):** YES + NO ask < $1 (needs a crossed book, which the exchange prevents); Polymarket feed (deferred); H-002 stays registered.
 
 ---
@@ -436,6 +438,7 @@ Stage 0 outputs plus a short implementation plan for Stages 1–2. Not a trading
 | `kbot h001-research` / `kbot h002-research` | 3 | Run H-001 / H-002 on research data; H-002 writes the frozen model |
 | `kbot holdout-evaluate --i-understand-this-runs-once` | 3 | One-time holdout evaluation (locked, §7.6) |
 | `kbot record-spot [--minutes N]` | 3 | Separate Coinbase BTC-USD spot recorder → `data/spot/` (D-031) |
+| `kbot market-calibration [--level --resamples]` | 3 | D-033: market price vs outcome by bucket and checkpoint, research period only |
 
 ## Appendix B — Decision index by stage
 
@@ -449,6 +452,8 @@ Full text, reasoning and evidence are in `docs/DECISIONS.md`.
 | 3 | D-024 … D-034, D-037 | Stage 3 groundwork; two-part holdout; H-001; build before acceptance, holdout after; holdout boundary; H-002; locked holdout command; spot recorder (D-031); lag study (D-032); market calibration (D-033); items not adopted (D-034); market-making study (D-037) |
 
 ## Changelog
+- **v2.5.2 (2026-12-01):** D-033 calibration run (no robust mispricing); exploratory spread findings; §0.1, §7.7.
+- **v2.5.1 (2026-12-01):** `kbot market-calibration` built (D-033); §0.1, §7.8, Appendix A.
 - **v2.5 (2026-12-01):** Holdout P result — H-001 FAIL, H-002 FAIL; strategy family 1 ruled out; §0.1, §7.7, §12.
 - **v2.4.1 (2026-12-01):** market-making study added (D-037), run alongside the D-032 speed-gap study; §0.1, §7.8, Appendix B.
 - **v2.4 (2026-12-01):** Stages 1 and 2 accepted (D-035, D-036); Holdout P evaluation unlocked; measured data volume; §0.1, §10.1, §12, Appendix B.
