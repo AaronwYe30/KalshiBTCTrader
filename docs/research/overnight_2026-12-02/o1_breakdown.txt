@@ -1,0 +1,39 @@
+
+== price paid
+  20-40c       | REC n   43  +3.46c (SE  7.0) | P   n  458  -2.03c (SE  2.1)
+  40-60c       | REC n   25 +14.95c (SE  9.2) | P   n  218  -0.15c (SE  3.4)
+  <20c         | REC n   36  +8.96c (SE  6.8) | P   n  628  -0.17c (SE  1.3)
+  >=60c        | REC n   23  +3.51c (SE  9.0) | P   n  351  -4.24c (SE  2.3)
+
+== time left
+  10-5 min     | REC n   46 +10.13c (SE  6.8) | P   n  514  -3.84c (SE  1.9)
+  15-10 min    | REC n   54  +7.75c (SE  6.3) | P   n  501  -1.28c (SE  1.8)
+  <5 min       | REC n   27  +1.51c (SE  6.7) | P   n  640  +0.09c (SE  1.6)
+
+== model edge
+  12c+         | REC n    4  +1.31c (SE 26.9) | P   n  220  -3.04c (SE  3.0)
+  5-8c         | REC n   95  +8.57c (SE  4.5) | P   n  983  -0.82c (SE  1.3)
+  8-12c        | REC n   28  +3.79c (SE  8.6) | P   n  452  -2.40c (SE  1.9)
+
+== volatility (15m)
+  high         | REC n   64  +5.15c (SE  5.6) | P   n  583  -0.05c (SE  1.6)
+  low          | REC n   15 +12.20c (SE 11.1) | P   n  600  -4.91c (SE  1.8)
+  mid          | REC n   48  +8.60c (SE  6.4) | P   n  472  +0.88c (SE  1.9)
+
+== time of day (ET)
+  0-9          | REC n   53 +12.54c (SE  6.3) | P   n  555  +0.03c (SE  1.7)
+  16-24        | REC n   37  +5.36c (SE  7.2) | P   n  560  -2.98c (SE  1.8)
+  9:30-16 US   | REC n   37  +1.69c (SE  6.9) | P   n  540  -1.68c (SE  1.7)
+
+== side bought
+  NO           | REC n   70 +10.16c (SE  5.2) | P   n  969  -0.74c (SE  1.3)
+  YES          | REC n   57  +3.76c (SE  5.9) | P   n  686  -2.68c (SE  1.6)
+ALL REC: n 127  +7.29c (SE 3.90)  won 0.441 model 0.439 price 0.355
+ALL P: n 1655  -1.54c (SE 1.01)  won 0.341 model 0.444 price 0.345
+
+== Does the model add information beyond the price? logit P(YES) = a + b*logit(price) + c*logit(model)  (research P, out-of-sample model)
+  600s  n 3696  b(price) +0.922  c(model) +0.138  99% CI for c [-0.294, +0.534]
+  300s  n 3696  b(price) +1.101  c(model) -0.100  99% CI for c [-0.303, +0.132]
+  120s  n 3696  b(price) +1.124  c(model) -0.158  99% CI for c [-0.337, +0.029]
+   60s  n 3696  b(price) +1.067  c(model) +0.012  99% CI for c [-0.213, +0.411]
+   30s  n 3696  b(price) +0.608  c(model) +0.466  99% CI for c [+0.009, +0.902]

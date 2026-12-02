@@ -1,0 +1,7 @@
+big trade = at least 1,535 contracts (top 0.5%)
+events 17642
+  +   1s  mid move +0.57c  fair-value move +0.38c  excess +0.19c (SE 0.01)
+  +   5s  mid move +0.58c  fair-value move +0.41c  excess +0.17c (SE 0.01)
+  +  30s  mid move +0.53c  fair-value move +0.38c  excess +0.14c (SE 0.02)
+  +  60s  mid move +0.51c  fair-value move +0.39c  excess +0.12c (SE 0.02)
+  reading: a positive excess that shrinks later = overshoot that reverts; a stable excess = the big trader knew something

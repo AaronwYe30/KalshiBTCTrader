@@ -1,0 +1,22 @@
+samples every minute: 1750 (12-01 13:33 -> 12-02 18:42 UTC)
+
+Correlation of each signal with BTC's move over the NEXT 5 / 15 minutes (scaled by volatility). 0 = no use.
+(rough SE: 5 min ~0.05, 15 min ~0.09, because overlapping samples share moves)
+  signal                                   next 5 min next 15 min
+  taker imbalance, last 1 min                  +0.026      -0.012
+  net taker BTC (CVD change), last 1 min       -0.005      -0.037
+  taker imbalance, last 5 min                  +0.006      -0.057
+  net taker BTC (CVD change), last 5 min       -0.010      -0.073
+  taker imbalance, last 15 min                 -0.051      -0.099
+  net taker BTC (CVD change), last 15 min      -0.059      -0.122
+  price momentum, last 1 min                   -0.005      +0.014
+  price momentum, last 5 min                   -0.030      -0.012
+  price momentum, last 15 min                  -0.002      +0.032
+
+Same-minute link (how much flow explains the CURRENT move): corr(imbalance last 1 min, price change last 1 min) = +0.340
+
+Does taker flow add anything to Kalshi's own price? (recorded windows in the same period; likelihood-ratio, 99% needs > 6.63)
+  10 min left: n 117 windows; adding imbalance last 1 min: LR 0.40, weight +0.13
+  10 min left: n 117 windows; adding imbalance last 5 min: LR 0.15, weight +0.11
+  5 min left: n 117 windows; adding imbalance last 1 min: LR -0.44, weight +0.01
+  5 min left: n 117 windows; adding imbalance last 5 min: LR 0.32, weight -0.17

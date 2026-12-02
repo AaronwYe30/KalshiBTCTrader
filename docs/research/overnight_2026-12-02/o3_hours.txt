@@ -1,0 +1,32 @@
+
+== 600s before close: buy the UNDERDOG (price 5-45c) / the FAVOURITE (55-95c) at the last trade
+  0-4 ET   | underdog  n  504 net  -5.05c z -1.96 | favourite n  505 net  +2.34c z +1.90
+  4-8      | underdog  n  520 net  -4.27c z -1.59 | favourite n  524 net  +1.78c z +1.64
+  8-12     | underdog  n  549 net  +0.19c z +0.80 | favourite n  557 net  -2.57c z -0.73
+  12-16    | underdog  n  524 net  -1.51c z -0.09 | favourite n  531 net  -0.94c z +0.21
+  16-20    | underdog  n  533 net  +1.14c z +1.30 | favourite n  545 net  -3.45c z -1.15
+  20-24    | underdog  n  540 net  -3.75c z -1.30 | favourite n  545 net  +1.32c z +1.42
+  weekend  | underdog  n  858 net  -2.47c z -0.78 | favourite n  867 net  -0.06c z +0.85
+  weekday  | underdog  n 2312 net  -2.05c z -0.86 | favourite n 2340 net  -0.39c z +1.01
+
+== 300s before close: buy the UNDERDOG (price 5-45c) / the FAVOURITE (55-95c) at the last trade
+  0-4 ET   | underdog  n  393 net  -0.72c z +0.18 | favourite n  387 net  -1.55c z -0.22
+  4-8      | underdog  n  416 net  +0.28c z +0.70 | favourite n  413 net  -2.29c z -0.62
+  8-12     | underdog  n  404 net  +2.53c z +1.86 | favourite n  404 net  -4.60c z -1.82
+  12-16    | underdog  n  419 net  -3.24c z -1.10 | favourite n  417 net  +0.86c z +1.01
+  16-20    | underdog  n  432 net  +4.07c z +2.69 | favourite n  431 net  -6.23c z -2.61
+  20-24    | underdog  n  440 net  -5.15c z -2.19 | favourite n  442 net  +2.69c z +2.02
+  weekend  | underdog  n  738 net  +0.61c z +1.17 | favourite n  740 net  -2.94c z -1.25
+  weekday  | underdog  n 1766 net  -0.83c z +0.27 | favourite n 1754 net  -1.35c z -0.27
+
+== 120s before close: buy the UNDERDOG (price 5-45c) / the FAVOURITE (55-95c) at the last trade
+  0-4 ET   | underdog  n  206 net  +1.88c z +1.09 | favourite n  207 net  -4.05c z -1.10
+  4-8      | underdog  n  244 net  -0.92c z +0.03 | favourite n  245 net  -0.75c z +0.11
+  8-12     | underdog  n  203 net  +1.50c z +0.94 | favourite n  204 net  -3.63c z -0.96
+  12-16    | underdog  n  221 net  -1.59c z -0.25 | favourite n  218 net  +0.21c z +0.47
+  16-20    | underdog  n  268 net  +4.65c z +2.43 | favourite n  265 net  -6.68c z -2.39
+  20-24    | underdog  n  216 net  -3.49c z -0.96 | favourite n  216 net  +1.82c z +1.09
+  weekend  | underdog  n  406 net  +3.27c z +2.27 | favourite n  405 net  -5.12c z -2.16
+  weekday  | underdog  n  952 net  -0.76c z +0.21 | favourite n  950 net  -1.07c z -0.03
+
+cells tested 48; |z| > 2.58 (99%): 2; expected by chance ~0.5 [(300, '16-20', 'underdog', 432, np.float64(4.07), np.float64(2.69)), (300, '16-20', 'favourite', 431, np.float64(-6.23), np.float64(-2.61))]

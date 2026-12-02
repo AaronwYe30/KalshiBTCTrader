@@ -1,0 +1,43 @@
+(1) near-certain favourites, last trade + 0.2c, one bet per window, fee for a 10-lot
+  SepOct 600s favourite 0.90-0.94: n  221  losses  14 (price implies  17.9)  P&L +1.19c  99% CI -2.74..+4.62
+  SepOct 600s favourite 0.94-0.97: n   81  losses   2 (price implies   3.7)  P&L +1.78c  99% CI -3.57..+4.41
+  SepOct 600s favourite 0.97-0.99: n   14  losses   0 (price implies   0.3)  P&L +2.04c  99% CI +1.74..+2.35
+  SepOct 600s 0.99-1.00: n 0
+  SepOct 300s favourite 0.90-0.94: n  420  losses  34 (price implies  33.1)  P&L -0.78c  99% CI -5.68..+3.22
+  SepOct 300s favourite 0.94-0.97: n  507  losses  25 (price implies  21.7)  P&L -0.99c  99% CI -4.37..+1.93
+  SepOct 300s favourite 0.97-0.99: n  511  losses   6 (price implies   9.1)  P&L +0.44c  99% CI -0.80..+1.42
+  SepOct 300s favourite 0.99-1.00: n  127  losses   0 (price implies   0.7)  P&L +0.46c  99% CI +0.41..+0.50
+  Nov    600s favourite 0.90-0.94: n  159  losses   6 (price implies  12.8)  P&L +3.69c  99% CI -0.61..+6.92
+  Nov    600s favourite 0.94-0.97: n   55  losses   1 (price implies   2.6)  P&L +2.51c  99% CI -2.58..+4.52
+  Nov    600s favourite 0.97-0.99: n    7  losses   0 (price implies   0.1)  P&L +1.86c  99% CI +1.66..+2.10
+  Nov    600s 0.99-1.00: n 0
+  Nov    300s favourite 0.90-0.94: n  328  losses  33 (price implies  26.1)  P&L -2.67c  99% CI -6.15..+0.78
+  Nov    300s favourite 0.94-0.97: n  303  losses  12 (price implies  13.1)  P&L +0.01c  99% CI -2.51..+2.29
+  Nov    300s favourite 0.97-0.99: n  344  losses   3 (price implies   6.0)  P&L +0.70c  99% CI -0.90..+1.61
+  Nov    300s favourite 0.99-1.00: n  144  losses   0 (price implies   0.8)  P&L +0.44c  99% CI +0.39..+0.49
+
+(2) share settling YES by weekday (ET)
+  SepOct Mon 49.0% (n 480, z -0.5) | Tue 51.1% (n 497, z +0.5) | Wed 46.4% (n 576, z -1.7) | Thu 49.4% (n 528, z -0.3) | Fri 45.8% (n 576, z -2.0) | Sat 54.2% (n 559, z +2.0) | Sun 51.5% (n 480, z +0.6)
+  Nov    Mon 47.1% (n 384, z -1.1) | Tue 46.9% (n 384, z -1.2) | Wed 48.7% (n 384, z -0.5) | Thu 40.9% (n 352, z -3.4) | Fri 49.7% (n 384, z -0.1) | Sat 48.9% (n 380, z -0.4) | Sun 48.5% (n 388, z -0.6)
+
+(3) settlement minus target, November vs Sep-Oct
+  SepOct n 3696  YES 49.5%  mean |A-K| $92  same direction as last window 49.3% (n 3689)
+         after 2 in a row: continues 49.0% (n 934)
+         after 3 in a row: continues 47.0% (n 457)
+         after 4 in a row: continues 43.5% (n 214)
+         after 5+ in a row: continues 56.5% (n 209)
+  Nov    n 2656  YES 47.3%  mean |A-K| $122  same direction as last window 48.1% (n 2652)
+         after 2 in a row: continues 48.4% (n 686)
+         after 3 in a row: continues 43.5% (n 331)
+         after 4 in a row: continues 50.7% (n 144)
+         after 5+ in a row: continues 33.9% (n 112)
+
+(4) first 90 s: windows with a >= $50 move, share where the move held to settlement
+  SepOct 790 windows, held 73.3%   (recordings Nov 29-Dec 2: 63.7%)
+  Nov    866 windows, held 70.2%   (recordings Nov 29-Dec 2: 63.7%)
+
+(5) H-005 frozen model + rule (theta 5c, first signal, one bet per window), last-trade price at 600/300/120/60/30 s
+  SepOct theta 5c: 1564 bets, paid 0.35, won 0.36, P&L -0.14c (SE 1.05; 99% CI -2.82..+2.71) (Sep-Oct is in-sample for the frozen model; the exploration used 5-fold out-of-sample: -1.5c)
+  SepOct theta 10c: 560 bets, paid 0.35, won 0.38, P&L +1.26c (SE 1.83; 99% CI -2.93..+5.51) (Sep-Oct is in-sample for the frozen model; the exploration used 5-fold out-of-sample: -1.5c)
+  Nov    theta 5c: 943 bets, paid 0.35, won 0.36, P&L -0.58c (SE 1.33; 99% CI -4.06..+2.42)
+  Nov    theta 10c: 293 bets, paid 0.35, won 0.36, P&L -0.51c (SE 2.44; 99% CI -7.36..+4.89)

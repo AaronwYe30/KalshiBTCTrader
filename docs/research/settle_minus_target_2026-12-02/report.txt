@@ -1,0 +1,109 @@
+
+=== RESEARCH P  Sep 23 - Oct 31: 3696 windows ===
+settlement - target ($): mean -2.04  median -1.05  SD 141.29  mean |D| 92.44  5/25/75/95%: [-212.1, -60.8, 61.4, 213.9]  min -1355.76  max 1277.17
+drift: mean D -2.04 $ per window (day-clustered SE 1.75, z -1.17)
+settled YES (>= target) 49.5%; exact ties 0; |D| < $5 5.5%, < $12 13.0%, < $25 24.8%
+scaled by recent volatility (z = D / expected SD): SD 1.22 (1.00 = volatility forecast right), kurtosis 8.4 (3 = normal); |z|>3: 2.92% (normal 0.27%)
+-- does the last window predict the next? (null: autocorrelation +0.011 from the 60-s averaging, i.e. ~50.4% same direction)
+  autocorrelation lag 1: +0.020 (SE 0.016, n 3689)
+  autocorrelation lag 2: -0.002 (SE 0.016, n 3682)
+  autocorrelation lag 3: -0.001 (SE 0.016, n 3675)
+  autocorrelation lag 4: -0.018 (SE 0.017, n 3668)
+  same direction as last window                  n  3689  happened  49.3%  expected  50.4%  diff  -1.1 pts (z -1.33)
+  after 2 in a row: continues                    n   934  happened  49.0%  expected  50.4%  diff  -1.4 pts (z -0.83)
+  after 3 in a row: continues                    n   457  happened  47.0%  expected  50.4%  diff  -3.4 pts (z -1.43)
+  after 4 in a row: continues                    n   214  happened  43.5%  expected  50.4%  diff  -6.9 pts (z -2.03)
+  after 5+ in a row: continues                   n   209  happened  56.5%  expected  50.4%  diff  +6.1 pts (z +1.68)
+  last move big (|z| >= 2): same direction again n   298  happened  52.7%  expected  50.4%  diff  +2.3 pts (z +0.78)
+  last move medium (1 <= |z| < 2): same direction again n   836  happened  48.7%  expected  50.4%  diff  -1.7 pts (z -0.98)
+  last move small (|z| < 0.5): same direction again n  1554  happened  50.6%  expected  50.4%  diff  +0.2 pts (z +0.19)
+-- BTC vs target at the open (Model 0 at the open) — calibration: does the result follow the opening gap more or less than fair?
+  opening fair value 0.00-0.30: YES              n    11  (too few)
+  opening fair value 0.30-0.45: YES              n   545  happened  39.8%  expected  41.8%  diff  -1.9 pts (z -0.88)
+  opening fair value 0.45-0.55: YES              n  2656  happened  49.7%  expected  50.0%  diff  -0.3 pts (z -0.32)
+  opening fair value 0.55-0.70: YES              n   472  happened  59.7%  expected  58.6%  diff  +1.2 pts (z +0.46)
+  opening fair value 0.70-1.00: YES              n    12  (too few)
+
+=== RECORDED  Nov 29 - Dec 2: 362 windows ===
+settlement - target ($): mean +0.50  median +1.08  SD 159.09  mean |D| 111.14  5/25/75/95%: [-250.5, -83.2, 71.4, 251.3]  min -537.67  max 827.43
+drift: mean D +0.50 $ per window (day-clustered SE 3.47, z +0.14)
+settled YES (>= target) 50.3%; exact ties 0; |D| < $5 3.3%, < $12 8.3%, < $25 16.9%
+scaled by recent volatility (z = D / expected SD): SD 1.42 (1.00 = volatility forecast right), kurtosis 13.3 (3 = normal); |z|>3: 3.33% (normal 0.27%)
+-- does the last window predict the next? (null: autocorrelation +0.011 from the 60-s averaging, i.e. ~50.4% same direction)
+  autocorrelation lag 1: +0.086 (SE 0.053, n 359)
+  autocorrelation lag 2: +0.084 (SE 0.053, n 359)
+  autocorrelation lag 3: -0.031 (SE 0.053, n 359)
+  autocorrelation lag 4: -0.030 (SE 0.053, n 358)
+  same direction as last window                  n   361  happened  52.6%  expected  50.4%  diff  +2.2 pts (z +0.85)
+  after 2 in a row: continues                    n    89  happened  55.1%  expected  50.4%  diff  +4.7 pts (z +0.88)
+  after 3 in a row: continues                    n    49  happened  51.0%  expected  50.4%  diff  +0.6 pts (z +0.09)
+  after 4 in a row: continues                    n    25  happened  68.0%  expected  50.4%  diff +17.6 pts (z +1.76)
+  after 5+ in a row: continues                   n    27  happened  37.0%  expected  50.4%  diff -13.4 pts (z -1.39)
+  last move big (|z| >= 2): same direction again n    32  happened  53.1%  expected  50.4%  diff  +2.7 pts (z +0.31)
+  last move medium (1 <= |z| < 2): same direction again n    86  happened  54.7%  expected  50.4%  diff  +4.3 pts (z +0.79)
+  last move small (|z| < 0.5): same direction again n   138  happened  53.6%  expected  50.4%  diff  +3.2 pts (z +0.76)
+-- BTC vs target at the open (Model 0 at the open) — calibration: does the result follow the opening gap more or less than fair?
+  opening fair value 0.00-0.30: YES              n     1  (too few)
+  opening fair value 0.30-0.45: YES              n    51  happened  47.1%  expected  41.3%  diff  +5.8 pts (z +0.84)
+  opening fair value 0.45-0.55: YES              n   259  happened  48.6%  expected  49.7%  diff  -1.1 pts (z -0.35)
+  opening fair value 0.55-0.70: YES              n    48  happened  66.7%  expected  57.8%  diff  +8.9 pts (z +1.24)
+  opening fair value 0.70-1.00: YES              n     1  (too few)
+
+=== Time of day and weekday (research P; ET; 99% flag |z| > 2.58) ===
+  00:00 ET  n  159  YES 56.6%  mean D  +23.18  mean |D|   80.9  z +1.58
+  01:00 ET  n  156  YES 50.6%  mean D   -9.50  mean |D|   84.9  z +0.15
+  02:00 ET  n  156  YES 53.2%  mean D   +3.57  mean |D|   73.4  z +0.77
+  03:00 ET  n  132  YES 52.3%  mean D   +1.88  mean |D|   73.5  z +0.52
+  04:00 ET  n  132  YES 54.5%  mean D   +3.05  mean |D|   88.7  z +1.04
+  05:00 ET  n  156  YES 48.1%  mean D   +2.41  mean |D|   76.9  z -0.48
+  06:00 ET  n  156  YES 51.9%  mean D   +5.07  mean |D|   71.8  z +0.48
+  07:00 ET  n  156  YES 53.2%  mean D   +2.94  mean |D|   75.7  z +0.80
+  08:00 ET  n  156  YES 42.9%  mean D  -11.92  mean |D|  101.2  z -1.76
+  09:00 ET  n  156  YES 42.3%  mean D  -13.08  mean |D|  133.0  z -1.92
+  10:00 ET  n  156  YES 50.6%  mean D   -0.83  mean |D|  175.1  z +0.14
+  11:00 ET  n  156  YES 55.1%  mean D  -18.54  mean |D|  141.9  z +1.15
+  12:00 ET  n  156  YES 42.9%  mean D   -2.99  mean |D|   97.2  z -1.76
+  13:00 ET  n  156  YES 48.1%  mean D   -3.72  mean |D|  103.1  z -0.48
+  14:00 ET  n  156  YES 46.2%  mean D   +2.37  mean |D|   87.6  z -0.86
+  15:00 ET  n  156  YES 52.6%  mean D   +5.97  mean |D|   73.0  z +0.64
+  16:00 ET  n  156  YES 52.6%  mean D   -8.05  mean |D|   78.9  z +0.64
+  17:00 ET  n  156  YES 48.7%  mean D   -2.75  mean |D|   74.1  z -0.32
+  18:00 ET  n  155  YES 51.0%  mean D   +9.93  mean |D|   75.8  z +0.24
+  19:00 ET  n  153  YES 47.1%  mean D   -5.74  mean |D|   71.6  z -0.65
+  20:00 ET  n  156  YES 43.6%  mean D  -11.19  mean |D|   80.1  z -1.60
+  21:00 ET  n  156  YES 48.7%  mean D  -22.94  mean |D|  112.7  z -0.30
+  22:00 ET  n  156  YES 51.3%  mean D   +1.65  mean |D|  100.2  z +0.32
+  23:00 ET  n  157  YES 45.9%  mean D   +1.09  mean |D|   83.5  z -1.04
+  Mon  n  480  YES 49.0%  mean D   -2.86  mean |D|  107.1  z -0.46
+       per day YES: [54, 47, 46, 51, 47]; at 10 min left the market (last trade) was off by +0.1 pts
+  Tue  n  497  YES 51.1%  mean D   +3.63  mean |D|   92.0  z +0.49
+       per day YES: [65, 50, 49, 53, 49, 52]; at 10 min left the market (last trade) was off by +0.3 pts
+  Wed  n  576  YES 46.4%  mean D  -13.23  mean |D|  104.6  z -1.75
+       per day YES: [43, 48, 45, 45, 55, 43]; at 10 min left the market (last trade) was off by -2.4 pts
+  Thu  n  528  YES 49.4%  mean D   +2.58  mean |D|  124.5  z -0.26
+       per day YES: [51, 55, 49, 53, 44, 44]; at 10 min left the market (last trade) was off by -0.1 pts
+  Fri  n  577  YES 45.9%  mean D   -5.90  mean |D|  100.0  z -1.96
+       per day YES: [48, 42, 50, 46, 46, 44]; at 10 min left the market (last trade) was off by -4.6 pts
+  Sat  n  558  YES 54.1%  mean D   +2.66  mean |D|   44.9  z +1.95
+       per day YES: [54, 53, 51, 55, 55, 56]; at 10 min left the market (last trade) was off by +0.9 pts
+  Sun  n  480  YES 51.5%  mean D   +0.43  mean |D|   74.7  z +0.64
+       per day YES: [55, 54, 55, 49, 44]; at 10 min left the market (last trade) was off by +0.1 pts
+
+=== Everything known at the open, combined (logistic, research P, 5 day-folds out of sample) ===
+  log loss: Model 0 at open 0.6858 | recalibrated opening gap only 0.6860 | all features 0.6860  (lower = better)
+  adding last result (+1/-1)   : likelihood-ratio  1.42 (99% needs > 6.63)  weight -0.040
+  adding last move z           : likelihood-ratio  1.61 (99% needs > 6.63)  weight -0.042
+  adding streak (signed)       : likelihood-ratio  0.93 (99% needs > 6.63)  weight -0.032
+  adding hour sin              : likelihood-ratio  0.11 (99% needs > 6.63)  weight +0.011
+  adding hour cos              : likelihood-ratio  1.26 (99% needs > 6.63)  weight +0.037
+  adding weekend               : likelihood-ratio  6.45 (99% needs > 6.63)  weight +0.084
+
+=== Recorded windows: Kalshi price at the open (5 s in) ===
+  n 343; spread at open: median 1.0c; market mid vs Model 0 at open: corr 0.781, mean |diff| 3.2c
+  log loss: market mid 0.6939 | Model 0 0.6923 | research-P model, all features 0.6932
+  bet at the open when research-P model beats ask+fee by 2c: 128 bets, paid 0.46, won 0.45, profit/contract -2.55c (SE 4.45)
+  bet at the open when research-P model beats ask+fee by 5c: 50 bets, paid 0.45, won 0.44, profit/contract -2.30c (SE 7.20)
+  beyond the market price, last result: likelihood-ratio 0.86 (99% needs > 6.63), weight +0.099
+  beyond the market price, streak (signed): likelihood-ratio 0.64 (99% needs > 6.63), weight +0.086
+
+Tests counted: 77; at the 99% level about 0.8 would look significant by luck alone (|z| > 2.58).

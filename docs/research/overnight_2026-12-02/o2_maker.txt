@@ -1,0 +1,75 @@
+M1: H-005 maker version (join the best bid of the side the model favours), first signal per window
+  theta 3c, cancel 60 s:
+    touch   filled  85/289 ( 29%)  won when filled 0.49 (all orders 0.53, avg price 0.30)  P&L/filled  +8.36c (SE  5.4, t +1.56)  with maker fee  +7.95c
+    queue   filled  72/289 ( 25%)  won when filled 0.46 (all orders 0.53, avg price 0.30)  P&L/filled  +4.65c (SE  5.8, t +0.81)  with maker fee  +4.24c
+    through filled  72/289 ( 25%)  won when filled 0.46 (all orders 0.53, avg price 0.30)  P&L/filled  +4.65c (SE  5.8, t +0.81)  with maker fee  +4.24c
+  theta 3c, cancel to 1 min left:
+    touch   filled 200/289 ( 69%)  won when filled 0.35 (all orders 0.53, avg price 0.30)  P&L/filled  +2.11c (SE  3.2, t +0.66)  with maker fee  +1.76c
+    queue   filled 195/289 ( 67%)  won when filled 0.33 (all orders 0.53, avg price 0.30)  P&L/filled  +0.61c (SE  3.2, t +0.19)  with maker fee  +0.26c
+    through filled 195/289 ( 67%)  won when filled 0.33 (all orders 0.53, avg price 0.30)  P&L/filled  +0.61c (SE  3.2, t +0.19)  with maker fee  +0.26c
+  theta 5c, cancel 60 s:
+    touch   filled  80/287 ( 28%)  won when filled 0.45 (all orders 0.52, avg price 0.30)  P&L/filled  +5.00c (SE  5.5, t +0.91)  with maker fee  +4.60c
+    queue   filled  69/287 ( 24%)  won when filled 0.41 (all orders 0.52, avg price 0.30)  P&L/filled  +0.77c (SE  5.9, t +0.13)  with maker fee  +0.36c
+    through filled  68/287 ( 24%)  won when filled 0.41 (all orders 0.52, avg price 0.30)  P&L/filled  +1.56c (SE  5.9, t +0.26)  with maker fee  +1.15c
+  theta 5c, cancel to 1 min left:
+    touch   filled 197/287 ( 69%)  won when filled 0.32 (all orders 0.52, avg price 0.30)  P&L/filled  +0.24c (SE  3.2, t +0.08)  with maker fee  -0.11c
+    queue   filled 192/287 ( 67%)  won when filled 0.31 (all orders 0.52, avg price 0.30)  P&L/filled  -1.19c (SE  3.2, t -0.37)  with maker fee  -1.54c
+    through filled 192/287 ( 67%)  won when filled 0.31 (all orders 0.52, avg price 0.30)  P&L/filled  -1.19c (SE  3.2, t -0.37)  with maker fee  -1.54c
+  theta 8c, cancel 60 s:
+    touch   filled  63/269 ( 23%)  won when filled 0.40 (all orders 0.48, avg price 0.28)  P&L/filled  -0.10c (SE  6.0, t -0.02)  with maker fee  -0.50c
+    queue   filled  55/269 ( 20%)  won when filled 0.36 (all orders 0.48, avg price 0.28)  P&L/filled  -3.06c (SE  6.4, t -0.48)  with maker fee  -3.46c
+    through filled  55/269 ( 20%)  won when filled 0.36 (all orders 0.48, avg price 0.28)  P&L/filled  -3.06c (SE  6.4, t -0.48)  with maker fee  -3.46c
+  theta 8c, cancel to 1 min left:
+    touch   filled 182/269 ( 68%)  won when filled 0.27 (all orders 0.48, avg price 0.28)  P&L/filled  -3.51c (SE  3.1, t -1.12)  with maker fee  -3.85c
+    queue   filled 179/269 ( 67%)  won when filled 0.26 (all orders 0.48, avg price 0.28)  P&L/filled  -4.46c (SE  3.1, t -1.42)  with maker fee  -4.80c
+    through filled 179/269 ( 67%)  won when filled 0.26 (all orders 0.48, avg price 0.28)  P&L/filled  -4.46c (SE  3.1, t -1.42)  with maker fee  -4.80c
+
+M2: first-90-second trend at 1:30 into the window; bid joining the best bid (FOLLOW = trend side, FADE = other side)
+  fade   cancel 60 s          move >= $0:
+    touch   filled 284/287 ( 99%)  won when filled 0.39 (all orders 0.39, avg price 0.37)  P&L/filled  +1.96c (SE  2.9, t +0.67)  with maker fee  +1.57c
+    queue   filled 254/287 ( 89%)  won when filled 0.39 (all orders 0.39, avg price 0.37)  P&L/filled  +1.28c (SE  3.1, t +0.42)  with maker fee  +0.89c
+    through filled 253/287 ( 88%)  won when filled 0.38 (all orders 0.39, avg price 0.37)  P&L/filled  +0.97c (SE  3.1, t +0.32)  with maker fee  +0.58c
+  fade   cancel 60 s          move >= $50:
+    touch   filled  91/91  (100%)  won when filled 0.36 (all orders 0.36, avg price 0.27)  P&L/filled  +9.13c (SE  4.9, t +1.85)  with maker fee  +8.80c
+    queue   filled  81/91  ( 89%)  won when filled 0.35 (all orders 0.36, avg price 0.27)  P&L/filled  +7.62c (SE  5.2, t +1.47)  with maker fee  +7.29c
+    through filled  80/91  ( 88%)  won when filled 0.34 (all orders 0.36, avg price 0.27)  P&L/filled  +6.71c (SE  5.2, t +1.30)  with maker fee  +6.38c
+  fade   cancel 5 min         move >= $0:
+    touch   filled 286/287 (100%)  won when filled 0.40 (all orders 0.39, avg price 0.37)  P&L/filled  +2.03c (SE  2.9, t +0.70)  with maker fee  +1.64c
+    queue   filled 275/287 ( 96%)  won when filled 0.39 (all orders 0.39, avg price 0.37)  P&L/filled  +1.10c (SE  2.9, t +0.37)  with maker fee  +0.71c
+    through filled 274/287 ( 95%)  won when filled 0.39 (all orders 0.39, avg price 0.37)  P&L/filled  +1.21c (SE  3.0, t +0.41)  with maker fee  +0.82c
+  fade   cancel 5 min         move >= $50:
+    touch   filled  91/91  (100%)  won when filled 0.36 (all orders 0.36, avg price 0.27)  P&L/filled  +9.13c (SE  4.9, t +1.85)  with maker fee  +8.80c
+    queue   filled  87/91  ( 96%)  won when filled 0.33 (all orders 0.36, avg price 0.27)  P&L/filled  +6.34c (SE  5.0, t +1.28)  with maker fee  +6.01c
+    through filled  86/91  ( 95%)  won when filled 0.34 (all orders 0.36, avg price 0.27)  P&L/filled  +6.76c (SE  5.0, t +1.35)  with maker fee  +6.42c
+  fade   cancel to 1 min left move >= $0:
+    touch   filled 287/287 (100%)  won when filled 0.39 (all orders 0.39, avg price 0.37)  P&L/filled  +1.91c (SE  2.9, t +0.66)  with maker fee  +1.52c
+    queue   filled 282/287 ( 98%)  won when filled 0.38 (all orders 0.39, avg price 0.37)  P&L/filled  +0.76c (SE  2.9, t +0.26)  with maker fee  +0.37c
+    through filled 282/287 ( 98%)  won when filled 0.38 (all orders 0.39, avg price 0.37)  P&L/filled  +0.76c (SE  2.9, t +0.26)  with maker fee  +0.37c
+  fade   cancel to 1 min left move >= $50:
+    touch   filled  91/91  (100%)  won when filled 0.36 (all orders 0.36, avg price 0.27)  P&L/filled  +9.13c (SE  4.9, t +1.85)  with maker fee  +8.80c
+    queue   filled  87/91  ( 96%)  won when filled 0.33 (all orders 0.36, avg price 0.27)  P&L/filled  +6.34c (SE  5.0, t +1.28)  with maker fee  +6.01c
+    through filled  87/91  ( 96%)  won when filled 0.33 (all orders 0.36, avg price 0.27)  P&L/filled  +6.34c (SE  5.0, t +1.28)  with maker fee  +6.01c
+  follow cancel 60 s          move >= $0:
+    touch   filled 278/287 ( 97%)  won when filled 0.61 (all orders 0.61, avg price 0.62)  P&L/filled  -0.56c (SE  2.9, t -0.19)  with maker fee  -0.96c
+    queue   filled 262/287 ( 91%)  won when filled 0.59 (all orders 0.61, avg price 0.62)  P&L/filled  -2.33c (SE  3.1, t -0.76)  with maker fee  -2.72c
+    through filled 255/287 ( 89%)  won when filled 0.59 (all orders 0.61, avg price 0.62)  P&L/filled  -2.17c (SE  3.1, t -0.70)  with maker fee  -2.57c
+  follow cancel 60 s          move >= $50:
+    touch   filled  89/91  ( 98%)  won when filled 0.63 (all orders 0.64, avg price 0.72)  P&L/filled  -9.20c (SE  5.0, t -1.84)  with maker fee  -9.54c
+    queue   filled  82/91  ( 90%)  won when filled 0.60 (all orders 0.64, avg price 0.72)  P&L/filled -12.00c (SE  5.3, t -2.26)  with maker fee -12.34c
+    through filled  80/91  ( 88%)  won when filled 0.60 (all orders 0.64, avg price 0.72)  P&L/filled -11.64c (SE  5.4, t -2.17)  with maker fee -11.99c
+  follow cancel 5 min         move >= $0:
+    touch   filled 281/287 ( 98%)  won when filled 0.61 (all orders 0.61, avg price 0.62)  P&L/filled  -0.83c (SE  2.9, t -0.28)  with maker fee  -1.22c
+    queue   filled 272/287 ( 95%)  won when filled 0.60 (all orders 0.61, avg price 0.62)  P&L/filled  -1.52c (SE  3.0, t -0.51)  with maker fee  -1.92c
+    through filled 267/287 ( 93%)  won when filled 0.60 (all orders 0.61, avg price 0.62)  P&L/filled  -1.83c (SE  3.0, t -0.60)  with maker fee  -2.23c
+  follow cancel 5 min         move >= $50:
+    touch   filled  90/91  ( 99%)  won when filled 0.63 (all orders 0.64, avg price 0.72)  P&L/filled  -8.68c (SE  5.0, t -1.75)  with maker fee  -9.02c
+    queue   filled  86/91  ( 95%)  won when filled 0.62 (all orders 0.64, avg price 0.72)  P&L/filled  -9.96c (SE  5.2, t -1.93)  with maker fee -10.30c
+    through filled  85/91  ( 93%)  won when filled 0.61 (all orders 0.64, avg price 0.72)  P&L/filled -10.28c (SE  5.2, t -1.97)  with maker fee -10.62c
+  follow cancel to 1 min left move >= $0:
+    touch   filled 285/287 ( 99%)  won when filled 0.60 (all orders 0.61, avg price 0.62)  P&L/filled  -1.20c (SE  2.9, t -0.41)  with maker fee  -1.59c
+    queue   filled 278/287 ( 97%)  won when filled 0.59 (all orders 0.61, avg price 0.62)  P&L/filled  -1.96c (SE  3.0, t -0.66)  with maker fee  -2.36c
+    through filled 274/287 ( 95%)  won when filled 0.59 (all orders 0.61, avg price 0.62)  P&L/filled  -2.48c (SE  3.0, t -0.83)  with maker fee  -2.88c
+  follow cancel to 1 min left move >= $50:
+    touch   filled  90/91  ( 99%)  won when filled 0.63 (all orders 0.64, avg price 0.72)  P&L/filled  -8.68c (SE  5.0, t -1.75)  with maker fee  -9.02c
+    queue   filled  86/91  ( 95%)  won when filled 0.62 (all orders 0.64, avg price 0.72)  P&L/filled  -9.96c (SE  5.2, t -1.93)  with maker fee -10.30c
+    through filled  85/91  ( 93%)  won when filled 0.61 (all orders 0.64, avg price 0.72)  P&L/filled -10.28c (SE  5.2, t -1.97)  with maker fee -10.62c

@@ -1,0 +1,18 @@
+=== Sep 23 - Oct 31 (3,696 windows), last trade at the checkpoint, ask = last + 0.2c ===
+  600 s left, favourite 0.90-0.94    n  221  paid 0.919  losses 14 (fair price implies 17.9)  P&L/contract +1.19c  99% day CI -2.59..+4.58
+  600 s left, favourite 0.94-0.97    n   81  paid 0.954  losses  2 (fair price implies  3.7)  P&L/contract +1.78c  99% day CI -3.63..+4.42
+  600 s left, favourite 0.97-0.99    n   14  paid 0.978  losses  0 (fair price implies  0.3)  P&L/contract +2.04c  99% day CI +1.74..+2.36
+  600 s left, favourite 0.99-1.00    n    0
+  300 s left, favourite 0.90-0.94    n  420  paid 0.921  losses 34 (fair price implies 33.1)  P&L/contract -0.78c  99% day CI -5.63..+3.13
+  300 s left, favourite 0.94-0.97    n  507  paid 0.957  losses 25 (fair price implies 21.7)  P&L/contract -0.99c  99% day CI -4.43..+1.90
+  300 s left, favourite 0.97-0.99    n  511  paid 0.982  losses  6 (fair price implies  9.1)  P&L/contract +0.44c  99% day CI -0.75..+1.44
+  300 s left, favourite 0.99-1.00    n  127  paid 0.994  losses  0 (fair price implies  0.7)  P&L/contract +0.46c  99% day CI +0.41..+0.50
+=== Recorded Nov 29 - Dec 2 05:00 UTC, real ask, first entry in the time band ===
+  10-15 min left, favourite 0.90-0.94 n   52  paid 0.900  losses  7 (fair price implies  5.2)  P&L/contract -4.16c  99% day CI -13.34..+4.30
+  10-15 min left, favourite 0.94-0.97 n   17  paid 0.940  losses  1 (fair price implies  1.0)  P&L/contract -0.28c  99% day CI -14.40..+5.60
+  10-15 min left, favourite 0.97-0.99 n   10  paid 0.970  losses  0 (fair price implies  0.3)  P&L/contract +2.70c  99% day CI +2.70..+2.70
+  10-15 min left, favourite 0.99-1.00 n    0
+  5-10 min left, favourite 0.90-0.94 n  156  paid 0.903  losses 16 (fair price implies 15.2)  P&L/contract -1.21c  99% day CI -8.59..+7.45
+  5-10 min left, favourite 0.94-0.97 n  115  paid 0.942  losses  4 (fair price implies  6.7)  P&L/contract +1.94c  99% day CI -1.64..+4.54
+  5-10 min left, favourite 0.97-0.99 n   89  paid 0.970  losses  0 (fair price implies  2.6)  P&L/contract +2.68c  99% day CI +2.67..+2.69
+  5-10 min left, favourite 0.99-1.00 n   34  paid 0.990  losses  0 (fair price implies  0.3)  P&L/contract +0.90c  99% day CI +0.90..+0.90

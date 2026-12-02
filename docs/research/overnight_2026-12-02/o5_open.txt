@@ -1,0 +1,5 @@
+target published after the open: median 0.60 s, p10 0.53 s, p90 0.71 s  (n 287)
+  trades    0-2  s after open: markets 287  contracts      508,339  taker gross -1.42c [-12.28, +8.72]  (maker = minus that)
+  trades    2-5  s after open: markets 287  contracts    2,835,100  taker gross +0.49c [-4.04, +5.01]  (maker = minus that)
+  trades    5-15 s after open: markets 287  contracts   18,508,983  taker gross -0.56c [-3.28, +2.16]  (maker = minus that)
+  trades   15-60 s after open: markets 287  contracts   61,172,198  taker gross +0.44c [-1.87, +2.78]  (maker = minus that)

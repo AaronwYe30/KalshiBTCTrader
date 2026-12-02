@@ -1,0 +1,46 @@
+recorded windows before deployed cutoff 305 11-29 00:30 -> 12-02 04:30 | after cutoff (overnight live run period) 37 12-02 04:45 -> 12-02 13:45 UTC
+
+=== A. Sep 23-Oct 31 (3,696 windows; only 5:00 and 10:00 have a Kalshi price: last trade) ===
+ask = last trade (optimistic), slip 0c, near-line 0        bets   993  paid 0.36  won 0.34  profit/contract  -3.49c (SE 1.28; 99% day CI -6.7..-0.2)  z -1.85  by cp [0, 0, 463, 530]  NO-side 64%
+ask = last trade (optimistic), slip 1c, near-line 12       bets   466  paid 0.38  won 0.34  profit/contract  -5.15c (SE 1.89; 99% day CI -10.0..-0.7)  z -2.18  by cp [0, 0, 192, 274]  NO-side 66%
+ask = last trade + 0.5c, slip 0c, near-line 0              bets   716  paid 0.37  won 0.34  profit/contract  -4.35c (SE 1.54; 99% day CI -8.5..-0.2)  z -2.11  by cp [0, 0, 310, 406]  NO-side 65%
+ask = last trade + 0.5c, slip 1c, near-line 12             bets   303  paid 0.40  won 0.35  profit/contract  -6.01c (SE 2.43; 99% day CI -11.6..+0.2)  z -2.10  by cp [0, 0, 116, 187]  NO-side 68%
+
+=== B. Recorded Nov 29 - Dec 2 04:30 UTC, model fit on Sep-Oct only, real Kalshi quotes ===
+all 4 checkpoints, slip 0c, near-line 0                    bets    55  paid 0.32  won 0.42  profit/contract  +8.73c (SE 5.89; 99% day CI +1.9..+15.5)  z +1.76  by cp [0, 19, 12, 24]  NO-side 53%
+all 4 checkpoints, slip 1c, near-line 12                   bets    19  paid 0.32  won 0.47  profit/contract +14.20c (SE 10.40; 99% day CI +8.6..+19.8)  z +1.61  by cp [0, 7, 2, 10]  NO-side 68%
+5:00/10:00 only, slip 0, near-line 0                       bets    43  paid 0.34  won 0.44  profit/contract  +9.11c (SE 6.30; 99% day CI +2.9..+22.6)  z +1.65  by cp [0, 0, 16, 27]  NO-side 58%
+
+=== C. Overnight Dec 2 04:30-13:45 UTC (same period as the live run) ===
+deployed model, slip 0c, near-line 0                       bets     8  paid 0.34  won 0.38  profit/contract  +2.41c (SE 15.89; 99% day CI +2.4..+2.4)  z +0.24  by cp [1, 3, 1, 3]  NO-side 50%
+deployed model, slip 1c, near-line 12                      bets    0
+P model, slip 0c, near-line 0                              bets     7  paid 0.31  won 0.43  profit/contract +10.50c (SE 17.28; 99% day CI +10.5..+10.5)  z +0.71  by cp [1, 3, 1, 2]  NO-side 71%
+P model, slip 1c, near-line 12                             bets    0
+
+=== D. All recorded windows (B+C), model fit on Sep-Oct only ===
+slip 0c, near-line 0                                       bets    62  paid 0.32  won 0.42  profit/contract  +8.93c (SE 5.53; 99% day CI +5.5..+14.8)  z +1.90  by cp [1, 22, 13, 26]  NO-side 55%
+slip 1c, near-line 12                                      bets    19  paid 0.32  won 0.47  profit/contract +14.20c (SE 10.40; 99% day CI +8.6..+19.8)  z +1.61  by cp [0, 7, 2, 10]  NO-side 68%
+
+=== Live bets vs replay (deployed model, slip 0, no near-line) and recorded quotes ===
+time(ET) cp     | bot: side px  CBgap  | rec quote ask(at t, t+1s) BRTIgap | replay: cp side px | result
+00:20:05  5:00 | YES 0.34   -10.7 | 0.45 0.44   -13.4 | no bet          | OVER (rec OVER)
+00:31:05  1:00 | NO  0.38   +13.7 | 0.48 0.45    18.6 | 0:05 NO 0.22    | UNDER (rec UNDER)
+00:50:05  5:00 | NO  0.87  -145.1 | 0.912 0.912  -134.1 | no bet          | UNDER (rec UNDER)
+01:00:39  0:05 | YES 0.31   -43.2 | 0.42 0.39   -39.9 | no bet          | UNDER (rec UNDER)
+02:00:22  0:05 | YES 0.38   -21.2 | 0.44 0.43   -19.7 | no bet          | UNDER (rec UNDER)
+02:15:22  0:05 | NO  0.27   +61.4 | 0.26 0.25    61.1 | 1:00 NO 0.23    | OVER (rec OVER)
+02:40:04 10:00 | YES 0.57   +23.8 | 0.73 0.73    23.5 | no bet          | OVER (rec OVER)
+03:01:04  1:00 | YES 0.70  +258.5 | 0.88 0.89   271.9 | no bet          | OVER (rec OVER)
+03:16:05  1:00 | NO  0.37   +55.0 | 0.37 0.37    63.3 | 10:00 YES 0.17  | UNDER (rec UNDER)
+03:31:01  1:00 | NO  0.34   +40.9 | 0.39 0.41    46.0 | 10:00 YES 0.39  | UNDER (rec UNDER)
+04:00:22  0:05 | NO  0.48   -32.6 | 0.6 0.57   -25.8 | no bet          | UNDER (rec UNDER)
+04:45:39  0:05 | NO  0.37    +4.2 | 0.44 0.44     9.2 | no bet          | OVER (rec OVER)
+05:40:03 10:00 | NO  0.46   -23.5 | 0.68 0.69   -21.8 | no bet          | UNDER (rec UNDER)
+06:35:02  5:00 | NO  0.42    -0.8 | 0.52 0.55    -7.9 | no bet          | OVER (rec OVER)
+06:46:00  1:00 | NO  0.19   +72.5 | 0.23 0.23    79.1 | no bet          | OVER (rec OVER)
+07:10:04 10:00 | NO  0.45    -9.7 | 0.54 0.54    -0.6 | no bet          | OVER (rec OVER)
+07:55:02 10:00 | NO  0.25    -0.8 | 0.49 0.51     7.5 | no bet          | UNDER (rec UNDER)
+08:00:22  0:05 | NO  0.47   -37.5 | 0.67 0.7   -51.9 | no bet          | UNDER (rec UNDER)
+08:15:40  0:05 | NO  0.28   +62.1 | 0.32 0.32    65.3 | no bet          | UNDER (rec UNDER)
+08:35:02  5:00 | NO  0.20   +40.4 | 0.36 0.36    45.1 | no bet          | UNDER (rec UNDER)
+09:05:00  5:00 | NO  0.70  -111.3 | - -       - | no bet          | UNDER
