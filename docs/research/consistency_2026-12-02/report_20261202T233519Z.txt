@@ -1,0 +1,104 @@
+consistency_scan snapshot 2026-12-02T23:35:19Z (Dec 02 18:35 ET)
+
+Series (open markets):
+  KXBTC: 318 open, 318 usable, fee x1
+  KXBTC100: 0 open, 0 usable, fee x1
+  KXBTC15M: 1 open, 1 usable, fee x1
+  KXBTC2025100: 0 open, 0 usable, fee x1
+  KXBTC2026200: 1 open, 1 usable, fee x1
+  KXBTC2026250: 1 open, 1 usable, fee x1
+  KXBTC25ATTEND: 0 open, 0 usable, fee x1
+  KXBTC50VS100: 1 open, 0 usable, fee x1
+  KXBTC60VS100: 0 open, 0 usable, fee x1
+  KXBTC70VS100: 0 open, 0 usable, fee x1
+  KXBTC75VS100: 0 open, 0 usable, fee x1
+  KXBTCABOVE100BY: 0 open, 0 usable, fee x1
+  KXBTCABOVE85BY: 0 open, 0 usable, fee x1
+  KXBTCABOVE90BY: 0 open, 0 usable, fee x1
+  KXBTCABOVE95BY: 0 open, 0 usable, fee x1
+  KXBTCABOVEBY: 0 open, 0 usable, fee x1
+  KXBTCATH: 0 open, 0 usable, fee x1
+  KXBTCD: 318 open, 318 usable, fee x1
+  KXBTCD-B: 0 open, 0 usable, fee x1
+  KXBTCDIFFEOY: 5 open, 5 usable, fee x1
+  KXBTCDIFFICULTY: 10 open, 10 usable, fee x1
+  KXBTCDOM: 0 open, 0 usable, fee x1
+  KXBTCE: 0 open, 0 usable, fee x1
+  KXBTCETHATH: 0 open, 0 usable, fee x1
+  KXBTCETHRETURN: 0 open, 0 usable, fee x1
+  KXBTCEU: 0 open, 0 usable, fee x1
+  KXBTCEVENT: 68 open, 68 usable, fee x1
+  KXBTCHALF: 4 open, 0 usable, fee x1
+  KXBTCHIT85K: 1 open, 1 usable, fee x1
+  KXBTCHIT90K: 1 open, 1 usable, fee x1
+  KXBTCHIT95K: 1 open, 1 usable, fee x1
+  KXBTCHITBY: 5 open, 5 usable, fee x1
+  KXBTCMAX100: 1 open, 1 usable, fee x1
+  KXBTCMAX100INAUG: 0 open, 0 usable, fee x1
+  KXBTCMAX125: 0 open, 0 usable, fee x1
+  KXBTCMAX130: 0 open, 0 usable, fee x1
+  KXBTCMAX150: 1 open, 1 usable, fee x1
+  KXBTCMAX90: 0 open, 0 usable, fee x1
+  KXBTCMAXD: 0 open, 0 usable, fee x1
+  KXBTCMAXM: 0 open, 0 usable, fee x1
+  KXBTCMAXMON: 8 open, 8 usable, fee x1
+  KXBTCMAXQ: 0 open, 0 usable, fee x1
+  KXBTCMAXW: 0 open, 0 usable, fee x1
+  KXBTCMAXWEEK: 0 open, 0 usable, fee x1
+  KXBTCMAXY: 7 open, 7 usable, fee x1
+  KXBTCMENTIONULBRICHT: 0 open, 0 usable, fee x1
+  KXBTCMENTIONVANCE: 0 open, 0 usable, fee x1
+  KXBTCMINMAXY: 0 open, 0 usable, fee x1
+  KXBTCMINMON: 7 open, 7 usable, fee x1
+  KXBTCMINY: 4 open, 4 usable, fee x1
+  KXBTCPRICE: 8 open, 8 usable, fee x1
+  KXBTCQ: 0 open, 0 usable, fee x1
+  KXBTCRESERVE: 2 open, 0 usable, fee x1
+  KXBTCRESERVECOUNTRY: 0 open, 0 usable, fee x1
+  KXBTCRESERVESTATES: 0 open, 0 usable, fee x1
+  KXBTCVSETH: 0 open, 0 usable, fee x1
+  KXBTCVSGOLD: 1 open, 0 usable, fee x1
+  KXBTCVSHYPE: 0 open, 0 usable, fee x1
+  KXBTCVSSOL: 0 open, 0 usable, fee x1
+  KXBTCY: 28 open, 28 usable, fee x1
+  KXBTCYEAR: 0 open, 0 usable, fee x1
+
+Rules checked: 23214 ladder 22613, same-min 435, sum<1 4, sum>1 4, touch>=end 158
+Broken on list quotes (gap > 0 before fees): 2; re-checked on order books: 2
+Still broken on the books: 2; profitable after taker fees: 1
+
+Still broken on the order books (best first):
+  [touch>=end] touching a price at some point >= ending past it (settlement rules differ slightly)
+      buy YES KXBTCMAXMON-BTC-26DEC31-8250000 (above $82,500.00, closes Dec 31 23:59 ET) at 3.0c (19,067 available)
+      buy NO  KXBTCHIT85K-01JAN270000-8500000-YES (above $85,000.00, closes Jan 01 00:00 ET) at 96.0c (51 available)
+      (book) cost 99.0c, pays at least 100c -> gap +1.0c, taker fees 0.5c at 51 sets, net +0.5c per set; sets available 51; money back in 29.2 days (+0.51% on cost)
+  [sum<1] KXBTCY-27JAN0100: YES asks of all 28 ranges
+      buy YES KXBTCY-27JAN0100-T20000.00 (below $20,000.00, closes Jan 01 00:00 ET) at 1.0c
+      buy YES KXBTCY-27JAN0100-T149999.99 (above $149,999.99, closes Jan 01 00:00 ET) at 0.2c
+      buy YES KXBTCY-27JAN0100-B97500 ($95,000.00-$99,999.99, closes Jan 01 00:00 ET) at 0.4c
+      buy YES KXBTCY-27JAN0100-B92500 ($90,000.00-$94,999.99, closes Jan 01 00:00 ET) at 0.3c
+      buy YES KXBTCY-27JAN0100-B87500 ($85,000.00-$89,999.99, closes Jan 01 00:00 ET) at 0.4c
+      buy YES KXBTCY-27JAN0100-B82500 ($80,000.00-$84,999.99, closes Jan 01 00:00 ET) at 1.0c
+      buy YES KXBTCY-27JAN0100-B77500 ($75,000.00-$79,999.99, closes Jan 01 00:00 ET) at 1.6c
+      buy YES KXBTCY-27JAN0100-B72500 ($70,000.00-$74,999.99, closes Jan 01 00:00 ET) at 4.6c
+      buy YES KXBTCY-27JAN0100-B67500 ($65,000.00-$69,999.99, closes Jan 01 00:00 ET) at 12.4c
+      buy YES KXBTCY-27JAN0100-B62500 ($60,000.00-$64,999.99, closes Jan 01 00:00 ET) at 23.4c
+      buy YES KXBTCY-27JAN0100-B57500 ($55,000.00-$59,999.99, closes Jan 01 00:00 ET) at 26.6c
+      buy YES KXBTCY-27JAN0100-B52500 ($50,000.00-$54,999.99, closes Jan 01 00:00 ET) at 14.7c
+      buy YES KXBTCY-27JAN0100-B47500 ($45,000.00-$49,999.99, closes Jan 01 00:00 ET) at 5.8c
+      buy YES KXBTCY-27JAN0100-B42500 ($40,000.00-$44,999.99, closes Jan 01 00:00 ET) at 2.6c
+      buy YES KXBTCY-27JAN0100-B37500 ($35,000.00-$39,999.99, closes Jan 01 00:00 ET) at 1.4c
+      buy YES KXBTCY-27JAN0100-B32500 ($30,000.00-$34,999.99, closes Jan 01 00:00 ET) at 0.7c
+      buy YES KXBTCY-27JAN0100-B27500 ($25,000.00-$29,999.99, closes Jan 01 00:00 ET) at 1.0c
+      buy YES KXBTCY-27JAN0100-B22500 ($20,000.00-$24,999.99, closes Jan 01 00:00 ET) at 0.4c
+      buy YES KXBTCY-27JAN0100-B147500 ($145,000.00-$149,999.99, closes Jan 01 00:00 ET) at 0.1c
+      buy YES KXBTCY-27JAN0100-B142500 ($140,000.00-$144,999.99, closes Jan 01 00:00 ET) at 0.1c
+      buy YES KXBTCY-27JAN0100-B137500 ($135,000.00-$139,999.99, closes Jan 01 00:00 ET) at 0.1c
+      buy YES KXBTCY-27JAN0100-B132500 ($130,000.00-$134,999.99, closes Jan 01 00:00 ET) at 0.1c
+      buy YES KXBTCY-27JAN0100-B127500 ($125,000.00-$129,999.99, closes Jan 01 00:00 ET) at 0.1c
+      buy YES KXBTCY-27JAN0100-B122500 ($120,000.00-$124,999.99, closes Jan 01 00:00 ET) at 0.1c
+      buy YES KXBTCY-27JAN0100-B117500 ($115,000.00-$119,999.99, closes Jan 01 00:00 ET) at 0.1c
+      buy YES KXBTCY-27JAN0100-B112500 ($110,000.00-$114,999.99, closes Jan 01 00:00 ET) at 0.1c
+      buy YES KXBTCY-27JAN0100-B107500 ($105,000.00-$109,999.99, closes Jan 01 00:00 ET) at 0.1c
+      buy YES KXBTCY-27JAN0100-B102500 ($100,000.00-$104,999.99, closes Jan 01 00:00 ET) at 0.2c
+      (list quotes only) cost 99.6c, pays at least 100c -> gap +0.4c, taker fees 5.9c at 100 sets, net -5.5c per set; sets available ?; money back in 29.2 days (-5.51% on cost)

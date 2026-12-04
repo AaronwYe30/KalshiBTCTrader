@@ -1,0 +1,58 @@
+ALGORITHM BAKE-OFF (exploratory, 2026-12-02). Fit: Sep 23-Oct 31 (learned: train to Oct 20, calibrate Oct 21-31). Test: November, 2656 windows x 3 checkpoints (10/5/2 min left), real Kalshi 1-minute bid/ask.
+Model 0 width factor 1.10, Kalman width factor 1.10 (fitted on Sep-Oct).
+
+1) Accuracy vs Kalshi, November (log loss; diff = Kalshi minus method, positive = method more accurate) and blend test
+   (blend = Kalshi price + method fitted on held-out Sep-Oct data; gain = log-loss improvement on November; weight on method):
+   method                                                   logloss    diff vs Kalshi        blend gain  weight
+   Kalshi mid (benchmark)                                    0.3942
+   Model 0 (normal, 15-min vol)                              0.4013  -0.0071 (0.0019)  -0.0001 (0.0000)   -0.03
+   Model 0, width fitted                                     0.3999  -0.0057 (0.0016)  -0.0000 (0.0000)   -0.03
+   Kalman filter vol (+time of day)                          0.4043  -0.0100 (0.0024)  -0.0002 (0.0001)   -0.05
+   Particle filter + MultiPath paths                         0.4060  -0.0117 (0.0022)  -0.0001 (0.0002)   -0.10
+   Conformal, split (on Model 0)                             0.4022  -0.0080 (0.0020)  -0.0001 (0.0001)   -0.09
+   Conformal, rolling 14 d (EnbPI/ACI-style, on KF)          0.4056  -0.0114 (0.0029)  -0.0003 (0.0002)   -0.08
+   Model 0 + isotonic                                        0.4004  -0.0062 (0.0018)  -0.0000 (0.0002)   +0.14
+   Logistic L2, 13 features + Platt                          0.3991  -0.0049 (0.0016)  +0.0001 (0.0001)   +0.07
+   Boosted trees (LightGBM-style) + isotonic                 0.4020  -0.0078 (0.0025)  +0.0001 (0.0006)   +0.30
+   Neural net on 30-min patches (PatchTST/N-HiTS stand-in)   0.4036  -0.0094 (0.0017)  -0.0000 (0.0001)   +0.07
+
+2) Betting: one bet per window, first checkpoint where the method beats the real ask by >= theta after the 10-lot fee
+   method                                                  theta      Sep-Oct n / P&L c (SE)     November n / P&L c (SE)
+   Model 0 (normal, 15-min vol)                               3c         1854   -0.63 (0.88)         1132   -1.18 (0.93)
+   Model 0 (normal, 15-min vol)                               5c         1102   -1.50 (1.22)          585   -0.81 (1.29)
+   Model 0, width fitted                                      3c         1975   -0.75 (0.88)         1164   +1.47 (0.98)
+   Model 0, width fitted                                      5c         1190   -2.07 (1.35)          585   -1.43 (1.22)
+   Kalman filter vol (+time of day)                           3c         2676   -1.99 (0.79)         1710   -1.17 (0.85)
+   Kalman filter vol (+time of day)                           5c         1970   -1.69 (0.89)         1142   -1.32 (0.88)
+   Particle filter + MultiPath paths                          3c         2100   -1.61 (0.93)         1512   -2.09 (0.72)
+   Particle filter + MultiPath paths                          5c         1324   -3.46 (1.02)          959   -0.86 (1.24)
+   Conformal, split (on Model 0)                              3c         1850   -0.48 (0.93)         1204   -2.60 (0.97)
+   Conformal, split (on Model 0)                              5c         1080   -3.30 (1.16)          638   -1.91 (1.77)
+   Conformal, rolling 14 d (EnbPI/ACI-style, on KF)           3c         2218   -2.25 (1.01)         1643   -1.18 (0.72)
+   Conformal, rolling 14 d (EnbPI/ACI-style, on KF)           5c         1501   -3.54 (1.14)         1044   -0.95 (0.85)
+   Model 0 + isotonic                                         3c         2037   +1.33 (0.99)         1244   +0.01 (0.86)
+   Model 0 + isotonic                                         5c         1251   -0.35 (1.24)          645   -1.52 (1.63)
+   Logistic L2, 13 features + Platt                           3c         2142   -0.78 (0.83)         1256   +1.05 (1.00)
+   Logistic L2, 13 features + Platt                           5c         1332   -0.81 (1.25)          625   -1.19 (1.44)
+   Boosted trees (LightGBM-style) + isotonic                  3c         2667   +4.04 (0.68)         1790   +0.01 (1.05)
+   Boosted trees (LightGBM-style) + isotonic                  5c         1902   +4.89 (0.96)         1162   +0.06 (1.31)
+   Neural net on 30-min patches (PatchTST/N-HiTS stand-in)    3c         2447   +0.96 (0.79)         1615   -0.02 (0.80)
+   Neural net on 30-min patches (PatchTST/N-HiTS stand-in)    5c         1632   +1.97 (1.06)          980   -1.13 (1.31)
+   (Sep-Oct is in-sample or near it for every method; November is the fair column.)
+
+3) Cross-Entropy Method: tune theta, model-vs-Kalshi weight, price band and checkpoint on Sep-Oct; test on November
+   Model 0, width fitted                         best Sep-Oct t +2.75: 82 bets, +14.20c (SE 4.66)  ->  November: 22 bets, -7.85c (SE 6.08)
+      rule: theta 5.0c, weight on method 0.82, prices 0.24-0.62, checkpoints 10 min
+   Kalman filter vol (+time of day)              best Sep-Oct t +3.50: 111 bets, +14.71c (SE 3.95)  ->  November: 82 bets, -1.62c (SE 4.82)
+      rule: theta 6.1c, weight on method 0.78, prices 0.23-0.77, checkpoints 10 min
+   Particle filter + MultiPath paths             best Sep-Oct t +2.62: 293 bets, +5.50c (SE 2.17)  ->  November: 115 bets, +3.17c (SE 2.65)
+      rule: theta 0.9c, weight on method 0.86, prices 0.05-0.16, checkpoints 5 min
+   Boosted trees (LightGBM-style) + isotonic     best Sep-Oct t +5.82: 2464 bets, +5.00c (SE 0.81)  ->  November: 1759 bets, -0.02c (SE 0.91)
+      rule: theta 0.0c, weight on method 0.76, prices 0.07-0.99, checkpoints 10 min
+
+4) Your framings, boosted trees, November:
+   event-triggered (only after a 5-min move > 2 sd), theta 3c: 160 bets, +2.35c (SE 1.54)
+   model >= 65% -> buy YES at ask: 2966 checkpoint quotes, won 0.857, paid 0.869, P&L -1.95c (SE 0.65)
+   model <= 35% -> buy NO at ask: 3349 checkpoint quotes, won 0.867, paid 0.872, P&L -1.21c (SE 0.67)
+
+Looks in this report: ~60 (11 methods x accuracy, blend, 2 thetas x 2 periods, 4 CEM, 3 extras); ~0.6 expected beyond 99% by chance.

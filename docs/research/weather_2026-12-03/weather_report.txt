@@ -1,0 +1,44 @@
+kalshi_scan weather  run 2026-12-03T15:30:16Z
+daily-high series: 65; with coordinates: ['KXHIGHLAX', 'KXHIGHNY', 'KXHIGHCHI', 'KXHIGHMIA', 'KXHIGHAUS', 'KXHIGHDEN', 'KXHIGHPHIL', 'KXHIGHHOU']; unmatched: ['KXHIGHMOVKH', 'KXHIGHCLTFM', 'KXHIGHTSATX', 'KXHIGHTYSSY', 'KXHIGHINFLATION', 'KXHIGHCMMMX', 'KXHIGHTLV', 'KXHIGHCRJTT', 'KXHIGHTSFO', 'KXHIGHTTTN', 'KXHIGHCEDDB', 'KXHIGHTHOU', 'KXHIGHMOVDJT', 'KXHIGHCSBGR', 'KXHIGHTSAN', 'KXHIGHCEHAM', 'KXHIGHCLSGG', 'KXHIGHTKSAN', 'KXHIGHTOMDB', 'KXHIGHUS', 'KXHIGHTWSSS', 'KXHIGHCVHHH', 'KXHIGHTDAL', 'KXHIGHTLSGG', 'KXHIGHTZSPD', 'KXHIGHCEGLL', 'KXHIGHTATL', 'KXHIGHTEDDF', 'KXHIGHTNOLA', 'KXHIGHTRJTT', 'KXHIGHTSEA', 'KXHIGHCEBBR', 'KXHIGHTEDDB', 'KXHIGHTZBAA', 'KXHIGHTEBBR', 'KXHIGHTEHAM', 'KXHIGHNY0', 'KXHIGHOU', 'KXHIGHTSBGR', 'KXHIGHTBOS', 'KXHIGHTMMMX', 'KXHIGHTSDF', 'KXHIGHTEGLL', 'KXHIGHTCYYZ', 'KXHIGHTOKC', 'KXHIGHTLTFM', 'KXHIGHTEWR', 'KXHIGHTVABB', 'KXHIGHTDC', 'KXHIGHTPHX', 'KXHIGHTLFPG', 'KXHIGHNYD', 'KXHIGHTVHHH', 'KXHIGHTRKSI', 'KXHIGHCRKSI', 'KXHIGHTEMPDEN', 'KXHIGHTMIN']
+
+KXHIGHLAX: settlement sources ['The Weather Company']
+  date alignment: close time minus 8 h (mean |actual - forecast| on early events 2.22F)
+  events 46; bracket-rule check vs Kalshi results: 264/264 agree
+
+KXHIGHNY: settlement sources ['The Weather Company']
+  date alignment: close time minus 8 h (mean |actual - forecast| on early events 1.75F)
+  events 45; bracket-rule check vs Kalshi results: 264/264 agree
+
+KXHIGHCHI: settlement sources ['The Weather Company']
+  date alignment: close time minus 8 h (mean |actual - forecast| on early events 2.6F)
+  events 46; bracket-rule check vs Kalshi results: 270/270 agree
+
+KXHIGHMIA: settlement sources ['The Weather Company']
+  date alignment: close time minus 8 h (mean |actual - forecast| on early events 2.86F)
+  events 46; bracket-rule check vs Kalshi results: 270/270 agree
+
+KXHIGHAUS: settlement sources ['The Weather Company']
+  date alignment: close time minus 8 h (mean |actual - forecast| on early events 2.13F)
+  events 46; bracket-rule check vs Kalshi results: 270/270 agree
+
+KXHIGHDEN: settlement sources ['The Weather Company']
+  date alignment: close time minus 8 h (mean |actual - forecast| on early events 2.01F)
+  events 46; bracket-rule check vs Kalshi results: 270/270 agree
+
+KXHIGHPHIL: settlement sources ['The Weather Company']
+  date alignment: close time minus 8 h (mean |actual - forecast| on early events 3.02F)
+  events 46; bracket-rule check vs Kalshi results: 270/270 agree
+
+KXHIGHHOU: settlement sources ['NWS Climatological Report Houston']
+
+forecast model: actual daily high ~ Normal(forecast + bias, sd), fitted per series on the first 60% of dates
+  KXHIGHAUS: train days 27, bias +1.35F, sd 2.00F
+  KXHIGHCHI: train days 27, bias +1.93F, sd 2.57F
+  KXHIGHDEN: train days 27, bias +1.17F, sd 2.26F
+  KXHIGHLAX: train days 26, bias +1.82F, sd 2.20F
+  KXHIGHMIA: train days 27, bias +2.60F, sd 1.98F
+  KXHIGHNY: train days 26, bias -0.68F, sd 2.17F
+  KXHIGHPHIL: train days 27, bias +2.94F, sd 1.80F
+
+  TEST dates, log loss: model 0.4089 vs market mid 0.2763 over 756 brackets (market better)
+  TEST dates, buy when model - ask - fee >= 5c: 418 trades, won 0.27, avg price 0.27, model said 0.50, net -0.41c (SE 1.71, t -0.24; clustered by date)

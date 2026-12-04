@@ -1,0 +1,61 @@
+btc_candles run 2026-12-03T01:25:21Z
+
+===== SEP 23 - OCT 31 =====
+
+windows with candles: 3696 of 3696
+
+(1) favourite (>= 90c), first entry with 5-10 min left, real ask, one bet per market
+  favourite 0.90-0.94                          n 1393  paid 0.915  won 0.915  P&L/contract -0.63c (SE 0.75; 99% day CI -3.06..+1.47)
+  favourite 0.94-0.97                          n 1088  paid 0.953  won 0.958  P&L/contract +0.11c (SE 0.61; 99% day CI -2.20..+2.12)
+  favourite 0.97-0.99                          n  701  paid 0.978  won 0.984  P&L/contract +0.46c (SE 0.47; 99% day CI -0.92..+1.58)
+  favourite 0.99-1.00                          n  148  paid 0.992  won 0.993  P&L/contract +0.02c (SE 0.67; 99% day CI -2.10..+0.73)
+
+(2) favourite at exactly 10 / 5 min left (quote from the candle ending then)
+  10 min left, favourite 0.90-0.94             n  257  paid 0.915  won 0.938  P&L/contract +1.71c (SE 1.51; 99% day CI -2.60..+5.35)
+  10 min left, favourite 0.94-0.97             n   81  paid 0.952  won 0.975  P&L/contract +1.99c (SE 1.74; 99% day CI -3.30..+4.61)
+  10 min left, favourite 0.97-0.99             n   16  paid 0.975  won 1.000  P&L/contract +2.27c (SE 0.11; 99% day CI +1.95..+2.55)
+  10 min left, favourite 0.99-1.00             n    0
+  5 min left, favourite 0.90-0.94              n  448  paid 0.918  won 0.915  P&L/contract -0.84c (SE 1.31; 99% day CI -5.10..+2.78)
+  5 min left, favourite 0.94-0.97              n  503  paid 0.955  won 0.948  P&L/contract -1.03c (SE 0.99; 99% day CI -4.36..+1.99)
+  5 min left, favourite 0.97-0.99              n  513  paid 0.980  won 0.990  P&L/contract +0.82c (SE 0.43; 99% day CI -0.36..+1.65)
+  5 min left, favourite 0.99-1.00              n  138  paid 0.993  won 0.993  P&L/contract -0.10c (SE 0.72; 99% day CI -2.37..+0.67)
+
+(3) buy YES at the ask after the first minute, by weekday (ET)
+  Mon YES at the 1-minute ask                  n  479  paid 0.489  won 0.489  P&L/contract -1.68c (SE 2.20; 99% day CI -7.70..+3.13)
+  Tue YES at the 1-minute ask                  n  497  paid 0.505  won 0.511  P&L/contract -1.09c (SE 2.17; 99% day CI -4.88..+1.94)
+  Wed YES at the 1-minute ask                  n  575  paid 0.515  won 0.463  P&L/contract -6.89c (SE 2.01; 99% day CI -13.65..-2.18)
+  Thu YES at the 1-minute ask                  n  528  paid 0.493  won 0.494  P&L/contract -1.60c (SE 2.08; 99% day CI -7.31..+5.51)
+  Fri YES at the 1-minute ask                  n  575  paid 0.508  won 0.459  P&L/contract -6.56c (SE 2.03; 99% day CI -11.87..-2.95)
+  Sat YES at the 1-minute ask                  n  559  paid 0.515  won 0.542  P&L/contract +1.00c (SE 2.04; 99% day CI -1.63..+4.01)
+  Sun YES at the 1-minute ask                  n  480  paid 0.503  won 0.515  P&L/contract -0.57c (SE 2.19; 99% day CI -6.90..+3.58)
+  all days YES at the 1-minute ask             n 3693  paid 0.504  won 0.495  P&L/contract -2.61c (SE 0.79; 99% day CI -4.63..-0.78)
+
+===== NOVEMBER 1 - 28 =====
+
+windows with candles: 2656 of 2656
+
+(1) favourite (>= 90c), first entry with 5-10 min left, real ask, one bet per market
+  favourite 0.90-0.94                          n 1027  paid 0.915  won 0.917  P&L/contract -0.35c (SE 0.86; 99% day CI -2.03..+1.33)
+  favourite 0.94-0.97                          n  734  paid 0.953  won 0.955  P&L/contract -0.20c (SE 0.76; 99% day CI -2.07..+1.31)
+  favourite 0.97-0.99                          n  532  paid 0.978  won 0.985  P&L/contract +0.49c (SE 0.53; 99% day CI -0.72..+1.55)
+  favourite 0.99-1.00                          n  160  paid 0.992  won 1.000  P&L/contract +0.69c (SE 0.01; 99% day CI +0.65..+0.73)
+
+(2) favourite at exactly 10 / 5 min left (quote from the candle ending then)
+  10 min left, favourite 0.90-0.94             n  191  paid 0.915  won 0.937  P&L/contract +1.65c (SE 1.75; 99% day CI -3.24..+5.53)
+  10 min left, favourite 0.94-0.97             n   58  paid 0.951  won 0.983  P&L/contract +2.79c (SE 1.71; 99% day CI -2.07..+4.71)
+  10 min left, favourite 0.97-0.99             n    7  paid 0.978  won 1.000  P&L/contract +1.99c (SE 0.10; 99% day CI +1.79..+2.26)
+  10 min left, favourite 0.99-1.00             n    0
+  5 min left, favourite 0.90-0.94              n  363  paid 0.916  won 0.898  P&L/contract -2.41c (SE 1.59; 99% day CI -6.10..+1.18)
+  5 min left, favourite 0.94-0.97              n  305  paid 0.955  won 0.961  P&L/contract +0.24c (SE 1.11; 99% day CI -2.71..+2.69)
+  5 min left, favourite 0.97-0.99              n  342  paid 0.981  won 0.988  P&L/contract +0.58c (SE 0.58; 99% day CI -1.22..+1.76)
+  5 min left, favourite 0.99-1.00              n  152  paid 0.993  won 1.000  P&L/contract +0.60c (SE 0.02; 99% day CI +0.56..+0.65)
+
+(3) buy YES at the ask after the first minute, by weekday (ET)
+  Mon YES at the 1-minute ask                  n  383  paid 0.498  won 0.470  P&L/contract -4.48c (SE 2.46; 99% day CI -12.16..+1.64)
+  Tue YES at the 1-minute ask                  n  384  paid 0.492  won 0.469  P&L/contract -3.97c (SE 2.48; 99% day CI -11.12..-0.80)
+  Wed YES at the 1-minute ask                  n  384  paid 0.502  won 0.487  P&L/contract -3.18c (SE 2.46; 99% day CI -9.17..+4.75)
+  Thu YES at the 1-minute ask                  n  352  paid 0.493  won 0.409  P&L/contract -10.01c (SE 2.53; 99% day CI -16.03..-4.22)
+  Fri YES at the 1-minute ask                  n  384  paid 0.491  won 0.497  P&L/contract -1.04c (SE 2.48; 99% day CI -8.51..+3.52)
+  Sat YES at the 1-minute ask                  n  379  paid 0.501  won 0.488  P&L/contract -2.96c (SE 2.48; 99% day CI -10.46..+3.22)
+  Sun YES at the 1-minute ask                  n  388  paid 0.500  won 0.485  P&L/contract -3.17c (SE 2.42; 99% day CI -8.94..+0.23)
+  all days YES at the 1-minute ask             n 2654  paid 0.497  won 0.473  P&L/contract -4.05c (SE 0.93; 99% day CI -6.40..-1.84)

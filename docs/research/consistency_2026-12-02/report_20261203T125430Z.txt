@@ -1,0 +1,98 @@
+consistency_scan snapshot 2026-12-03T12:54:30Z (Dec 03 07:54 ET)
+
+Series (open markets):
+  KXBTC: 318 open, 318 usable, fee x1
+  KXBTC100: 0 open, 0 usable, fee x1
+  KXBTC15M: 1 open, 1 usable, fee x1
+  KXBTC2025100: 0 open, 0 usable, fee x1
+  KXBTC2026200: 1 open, 1 usable, fee x1
+  KXBTC2026250: 1 open, 1 usable, fee x1
+  KXBTC25ATTEND: 0 open, 0 usable, fee x1
+  KXBTC50VS100: 1 open, 0 usable, fee x1
+  KXBTC60VS100: 0 open, 0 usable, fee x1
+  KXBTC70VS100: 0 open, 0 usable, fee x1
+  KXBTC75VS100: 0 open, 0 usable, fee x1
+  KXBTCABOVE100BY: 0 open, 0 usable, fee x1
+  KXBTCABOVE85BY: 0 open, 0 usable, fee x1
+  KXBTCABOVE90BY: 0 open, 0 usable, fee x1
+  KXBTCABOVE95BY: 0 open, 0 usable, fee x1
+  KXBTCABOVEBY: 0 open, 0 usable, fee x1
+  KXBTCATH: 0 open, 0 usable, fee x1
+  KXBTCD: 358 open, 358 usable, fee x1
+  KXBTCD-B: 0 open, 0 usable, fee x1
+  KXBTCDIFFEOY: 5 open, 5 usable, fee x1
+  KXBTCDIFFICULTY: 10 open, 10 usable, fee x1
+  KXBTCDOM: 0 open, 0 usable, fee x1
+  KXBTCE: 0 open, 0 usable, fee x1
+  KXBTCETHATH: 0 open, 0 usable, fee x1
+  KXBTCETHRETURN: 0 open, 0 usable, fee x1
+  KXBTCEU: 0 open, 0 usable, fee x1
+  KXBTCEVENT: 170 open, 170 usable, fee x1
+  KXBTCHALF: 4 open, 0 usable, fee x1
+  KXBTCHIT85K: 1 open, 1 usable, fee x1
+  KXBTCHIT90K: 1 open, 1 usable, fee x1
+  KXBTCHIT95K: 1 open, 1 usable, fee x1
+  KXBTCHITBY: 5 open, 5 usable, fee x1
+  KXBTCMAX100: 1 open, 1 usable, fee x1
+  KXBTCMAX100INAUG: 0 open, 0 usable, fee x1
+  KXBTCMAX125: 0 open, 0 usable, fee x1
+  KXBTCMAX130: 0 open, 0 usable, fee x1
+  KXBTCMAX150: 1 open, 1 usable, fee x1
+  KXBTCMAX90: 0 open, 0 usable, fee x1
+  KXBTCMAXD: 0 open, 0 usable, fee x1
+  KXBTCMAXM: 0 open, 0 usable, fee x1
+  KXBTCMAXMON: 8 open, 8 usable, fee x1
+  KXBTCMAXQ: 0 open, 0 usable, fee x1
+  KXBTCMAXW: 0 open, 0 usable, fee x1
+  KXBTCMAXWEEK: 0 open, 0 usable, fee x1
+  KXBTCMAXY: 7 open, 7 usable, fee x1
+  KXBTCMENTIONULBRICHT: 0 open, 0 usable, fee x1
+  KXBTCMENTIONVANCE: 0 open, 0 usable, fee x1
+  KXBTCMINMAXY: 0 open, 0 usable, fee x1
+  KXBTCMINMON: 7 open, 7 usable, fee x1
+  KXBTCMINY: 4 open, 4 usable, fee x1
+  KXBTCPRICE: 8 open, 8 usable, fee x1
+  KXBTCQ: 0 open, 0 usable, fee x1
+  KXBTCRESERVE: 2 open, 0 usable, fee x1
+  KXBTCRESERVECOUNTRY: 0 open, 0 usable, fee x1
+  KXBTCRESERVESTATES: 0 open, 0 usable, fee x1
+  KXBTCVSETH: 0 open, 0 usable, fee x1
+  KXBTCVSGOLD: 1 open, 0 usable, fee x1
+  KXBTCVSHYPE: 0 open, 0 usable, fee x1
+  KXBTCVSSOL: 0 open, 0 usable, fee x1
+  KXBTCY: 28 open, 28 usable, fee x1
+  KXBTCYEAR: 0 open, 0 usable, fee x1
+
+Rules checked: 30034 ladder 29169, period 12, period= 3, same-min 684, sum<1 4, sum>1 4, touch>=end 158
+Broken on list quotes (gap > 0 before fees): 3; re-checked on order books: 3
+Still broken on the books: 3; profitable after taker fees: 1
+
+Still broken on the order books (best first):
+  [period] KXBTCMINY (longer period) must be >= KXBTCMINMON
+      buy YES KXBTCMINY-27JAN01-50000.00 (below $50,000.00, closes Jan 01 00:00 ET) at 86.0c (54 available)
+      buy NO  KXBTCMINMON-BTC-26DEC31-5000000 (below $50,000.00, closes Dec 31 23:59 ET) at 12.0c (8,406 available)
+      (book) cost 98.0c, pays at least 100c -> gap +2.0c, taker fees 1.6c at 53 sets, net +0.4c per set; sets available 54; money back in 28.7 days (+0.40% on cost)
+  [touch>=end] touch above $80,000.00 >= ending in the 6 ranges past it (KXBTCY-27JAN0100)
+      buy YES KXBTCMAXMON-BTC-26DEC31-8000000 (above $80,000.00, closes Dec 31 23:59 ET) at 2.0c (17,110 available)
+      buy NO  KXBTCY-27JAN0100-T149999.99 (above $149,999.99, closes Jan 01 00:00 ET) at 99.9c (807,534 available)
+      buy NO  KXBTCY-27JAN0100-B97500 ($95,000.00-$99,999.99, closes Jan 01 00:00 ET) at 99.9c (12,765 available)
+      buy NO  KXBTCY-27JAN0100-B92500 ($90,000.00-$94,999.99, closes Jan 01 00:00 ET) at 99.7c (4 available)
+      buy NO  KXBTCY-27JAN0100-B87500 ($85,000.00-$89,999.99, closes Jan 01 00:00 ET) at 99.6c (17 available)
+      buy NO  KXBTCY-27JAN0100-B82500 ($80,000.00-$84,999.99, closes Jan 01 00:00 ET) at 97.4c (19 available)
+      buy NO  KXBTCY-27JAN0100-B102500 ($100,000.00-$104,999.99, closes Jan 01 00:00 ET) at 99.9c (12,657 available)
+      (book) cost 598.4c, pays at least 600c -> gap +1.6c, taker fees 1.8c at 4 sets, net -0.1c per set; sets available 4; money back in 28.7 days (-0.03% on cost)
+  [touch>=end] touch above $75,000.00 >= ending in the 7 ranges past it (KXBTCY-27JAN0100)
+      buy YES KXBTCMAXMON-BTC-26DEC31-7500000 (above $75,000.00, closes Dec 31 23:59 ET) at 4.0c (4,176 available)
+      buy NO  KXBTCY-27JAN0100-T149999.99 (above $149,999.99, closes Jan 01 00:00 ET) at 99.9c (807,534 available)
+      buy NO  KXBTCY-27JAN0100-B97500 ($95,000.00-$99,999.99, closes Jan 01 00:00 ET) at 99.9c (12,765 available)
+      buy NO  KXBTCY-27JAN0100-B92500 ($90,000.00-$94,999.99, closes Jan 01 00:00 ET) at 99.7c (4 available)
+      buy NO  KXBTCY-27JAN0100-B87500 ($85,000.00-$89,999.99, closes Jan 01 00:00 ET) at 99.6c (17 available)
+      buy NO  KXBTCY-27JAN0100-B82500 ($80,000.00-$84,999.99, closes Jan 01 00:00 ET) at 97.4c (19 available)
+      buy NO  KXBTCY-27JAN0100-B77500 ($75,000.00-$79,999.99, closes Jan 01 00:00 ET) at 98.8c (15 available)
+      buy NO  KXBTCY-27JAN0100-B102500 ($100,000.00-$104,999.99, closes Jan 01 00:00 ET) at 99.9c (12,657 available)
+      (book) cost 699.2c, pays at least 700c -> gap +0.8c, taker fees 2.2c at 4 sets, net -1.4c per set; sets available 4; money back in 28.7 days (-0.21% on cost)
+
+Same-payoff pairs (must be priced the same), on list quotes:
+  KXBTCMINMON-BTC-26DEC31-4500000 bid/ask 47c/49c  vs  KXBTCMINY-27JAN01-45000.00 bid/ask 47c/49c
+  KXBTCMINMON-BTC-26DEC31-5000000 bid/ask 88c/89c  vs  KXBTCMINY-27JAN01-50000.00 bid/ask 84c/85c
+  KXBTCMINMON-BTC-26DEC31-5500000 bid/ask 99c/-  vs  KXBTCMINY-27JAN01-55000.00 bid/ask 99c/-
