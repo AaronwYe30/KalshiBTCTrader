@@ -52,7 +52,8 @@ def load_rec(ext):
                 try: e = json.loads(ln)
                 except ValueError: continue
                 if e.get('event_type') == 'determined' and e.get('result') in ('yes', 'no'):
-                    res[e['market_ticker']] = e['result'] == 'yes'; close[e['market_ticker']] = int(e['determination_ts'])
+                    ts = int(e['determination_ts']); ts -= ts % 900   # determination can come seconds after the close; markets close on 15-min marks
+                    res[e['market_ticker']] = e['result'] == 'yes'; close[e['market_ticker']] = ts
     rec = {}
     for t, rows in tk.items():
         rows.sort(); rec[t] = np.array(rows)

@@ -1,0 +1,30 @@
+recorded windows 433; with archived candles 462
+
+PART 1 -- candle quote vs our recording (6468 candle minutes; 0 with no bid/ask in the candle)
+  all minutes:
+    recording at  +0 s: n   6447  bid+ask same  62.6%  bid  62.8%  ask  62.7%  mean gap ask 0.67c bid 0.67c  ask within 1c  85.4%
+    recording at  -1 s: n   6447  bid+ask same  46.6%  bid  46.9%  ask  46.9%  mean gap ask 1.12c bid 1.12c  ask within 1c  74.2%
+    recording at  +1 s: n   6447  bid+ask same  82.2%  bid  82.4%  ask  82.4%  mean gap ask 0.31c bid 0.31c  ask within 1c  94.0%
+    recording at -60 s: n   5998  bid+ask same  10.5%  bid  10.6%  ask  10.6%  mean gap ask 8.33c bid 8.35c  ask within 1c  22.2%
+    recording at +60 s: n   6448  bid+ask same  14.0%  bid  14.1%  ask  14.1%  mean gap ask 8.06c bid 8.06c  ask within 1c  25.8%
+  minute 5 only (10 min left, where FAV90 buys):
+    recording at  +0 s: n    461  bid+ask same  59.0%  bid  59.0%  ask  59.0%  mean gap ask 0.67c bid 0.66c  ask within 1c  86.6%
+    recording at  -1 s: n    461  bid+ask same  39.7%  bid  39.7%  ask  39.7%  mean gap ask 1.10c bid 1.09c  ask within 1c  73.8%
+    recording at  +1 s: n    461  bid+ask same  80.0%  bid  80.0%  ask  80.3%  mean gap ask 0.35c bid 0.36c  ask within 1c  93.3%
+    recording at -60 s: n    460  bid+ask same   3.5%  bid   3.5%  ask   3.5%  mean gap ask 7.67c bid 7.66c  ask within 1c  14.3%
+    recording at +60 s: n    461  bid+ask same   3.3%  bid   3.3%  ask   3.3%  mean gap ask 9.44c bid 9.43c  ask within 1c   9.5%
+  minutes where one side was >= 90c:
+    recording at  +0 s: n   2030  bid+ask same  90.2%  bid  90.7%  ask  90.5%  mean gap ask 0.18c bid 0.18c  ask within 1c  97.6%
+    recording at  -1 s: n   2030  bid+ask same  79.7%  bid  80.5%  ask  80.5%  mean gap ask 0.33c bid 0.33c  ask within 1c  95.0%
+    recording at  +1 s: n   2030  bid+ask same  94.9%  bid  95.5%  ask  95.5%  mean gap ask 0.09c bid 0.09c  ask within 1c  99.1%
+    recording at -60 s: n   2028  bid+ask same  23.9%  bid  24.4%  ask  24.3%  mean gap ask 4.80c bid 4.79c  ask within 1c  44.4%
+    recording at +60 s: n   2029  bid+ask same  38.6%  bid  38.9%  ask  39.1%  mean gap ask 2.49c bid 2.49c  ask within 1c  61.0%
+  VERDICT: archive NOT RELIABLE (rule: best lag 0 or +-1 s, >=90% same there, mean ask gap < 1c; best lag here +1 s, 82.2% same)
+
+PART 2 -- FAV90 at 10 min left on the recorded days (information only; too few bets to judge the rule)
+  priced from our recording: 44 bets, +1.61c/contract after fee, won 42/44
+  priced from the archive  : 44 bets, +1.58c/contract after fee, won 42/44
+  same bet in both: 43; only in recording: 1; only in archive: 1; mean price gap on the same bets 0.11c
+  contracts offered at the bet price: median 1848, smallest 10% below 364; >=100 in 98%, >=1000 in 68% of bets
+  price 1 s later: same or cheaper in 61% of bets, average move +0.03c (a slow order pays this)
+  price 5 s later: same or cheaper in 34% of bets, average move +0.27c (a slow order pays this)

@@ -1,0 +1,260 @@
+rerun_all.py run 2026-12-04T13:17:54Z; windows 33131 (backfill 26327); recorded results matching our BRTI settlement 394/394
+
+FAV90 first 5-10 min left: buy the >=90c side the first minute it appears with 10..5 min left (spread <=2c)
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 12982  0.927  0.933  +2.76      +0.10  0.20  +0.51     +13.48
+  Sep23-Oct31        1833  0.923  0.927  +0.60      -0.18  0.74  -0.24      -3.28
+  Nov1-28            1356  0.923  0.928  +0.60      -0.12  0.60  -0.20      -1.61
+  Nov29-Dec3 (rec)    203  0.928  0.926  -0.13      -0.75  1.98  -0.38      -1.51
+  ALL               16374  0.926  0.932  +2.81      +0.04  0.19  +0.22      +7.07
+
+FAV90 at 10 min left: buy the side priced 90-99.9c with exactly 10 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  2289  0.928  0.942  +2.75      +0.96  0.44  +2.19     +21.99
+  Sep23-Oct31         354  0.926  0.949  +1.68      +1.80  1.14  +1.58      +6.36
+  Nov1-28             256  0.925  0.949  +1.50      +1.92  1.28  +1.49      +4.91
+  Nov29-Dec3 (rec)     44  0.934  0.955  +0.56      +1.61  2.09  +0.77      +0.71
+  ALL                2943  0.927  0.944  +3.52      +1.15  0.38  +3.02     +33.97
+
+FAV90 at 5 min left: same, 5 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 11603  0.955  0.960  +2.68      +0.16  0.18  +0.92     +19.03
+  Sep23-Oct31        1602  0.956  0.956  +0.07      -0.31  0.69  -0.44      -4.89
+  Nov1-28            1162  0.955  0.954  -0.16      -0.44  0.55  -0.80      -5.14
+  Nov29-Dec3 (rec)    180  0.962  0.956  -0.44      -0.92  1.95  -0.47      -1.65
+  ALL               14547  0.955  0.959  +2.34      +0.05  0.17  +0.29      +7.34
+
+FAV90 at 2 min left: same, 2 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 15219  0.976  0.974  -1.80      -0.43  0.12  -3.59     -66.03
+  Sep23-Oct31        2417  0.977  0.974  -1.04      -0.52  0.24  -2.16     -12.68
+  Nov1-28            1626  0.978  0.977  -0.29      -0.31  0.36  -0.88      -5.10
+  Nov29-Dec3 (rec)    270  0.979  0.974  -0.59      -0.71  0.93  -0.76      -1.92
+  ALL               19532  0.977  0.974  -2.10      -0.44  0.11  -4.12     -85.73
+
+FAV90 at 1 min left: same, 1 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 10985  0.983  0.984  +0.43      -0.12  0.12  -1.05     -13.72
+  Sep23-Oct31        1827  0.983  0.984  +0.47      -0.04  0.29  -0.15      -0.80
+  Nov1-28            1076  0.980  0.979  -0.36      -0.35  0.30  -1.14      -3.72
+  Nov29-Dec3 (rec)    187  0.985  0.979  -0.69      -0.78  1.17  -0.67      -1.45
+  ALL               14075  0.983  0.984  +0.36      -0.14  0.11  -1.33     -19.69
+
+FAV80-95 at 2 min left: buy the side priced 80-95c with 2 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  4735  0.888  0.878  -2.29      -1.77  0.51  -3.49     -83.73
+  Sep23-Oct31         778  0.889  0.871  -1.61      -2.51  0.97  -2.59     -19.55
+  Nov1-28             514  0.887  0.891  +0.27      -0.36  0.96  -0.37      -1.86
+  Nov29-Dec3 (rec)     91  0.886  0.846  -1.22      -4.76  4.92  -0.97      -4.33
+  ALL                6118  0.888  0.877  -2.66      -1.79  0.44  -4.05    -109.47
+
+FAV80-95 at 1 min left: same, 1 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  2082  0.889  0.899  +1.39      +0.22  0.64  +0.35      +4.65
+  Sep23-Oct31         411  0.887  0.900  +0.86      +0.60  1.50  +0.40      +2.46
+  Nov1-28             315  0.887  0.883  -0.28      -1.22  1.46  -0.84      -3.84
+  Nov29-Dec3 (rec)     36  0.885  0.889  +0.07      -0.36  4.50  -0.08      -0.13
+  ALL                2844  0.889  0.897  +1.43      +0.11  0.54  +0.20      +3.14
+
+LONGSHOT 2-10c at 10 min left: buy the side priced 2-10c with 10 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  1654  0.071  0.056  -2.45      -2.05  0.54  -3.81     -33.90
+  Sep23-Oct31         278  0.069  0.047  -1.47      -2.72  0.98  -2.76      -7.55
+  Nov1-28             205  0.070  0.034  -2.03      -4.12  1.23  -3.34      -8.45
+  Nov29-Dec3 (rec)     33  0.056  0.030  -0.65      -3.01  2.35  -1.28      -0.99
+  ALL                2170  0.070  0.052  -3.36      -2.35  0.45  -5.25     -50.90
+
+LONGSHOT 2-10c at 5 min left: same, 5 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  8906  0.054  0.041  -5.30      -1.67  0.19  -8.54    -148.36
+  Sep23-Oct31        1149  0.051  0.050  -0.27      -0.56  0.90  -0.63      -6.48
+  Nov1-28             768  0.054  0.053  -0.02      -0.42  0.67  -0.63      -3.22
+  Nov29-Dec3 (rec)    104  0.051  0.029  -1.04      -2.60  1.32  -1.98      -2.71
+  ALL               10927  0.054  0.043  -4.99      -1.47  0.20  -7.48    -160.75
+
+Always YES at 1:00: buy YES at the ask 1 min into every window
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 26193  0.510  0.499  -3.89      -2.86  0.29  -9.88    -748.85
+  Sep23-Oct31        3696  0.505  0.495  -1.15      -2.60  0.71  -3.67     -96.13
+  Nov1-28            2656  0.497  0.473  -2.49      -4.00  0.90  -4.43    -106.27
+  Nov29-Dec3 (rec)    431  0.503  0.480  -0.99      -3.96  1.44  -2.74     -17.06
+  ALL               32976  0.509  0.496  -4.67      -2.94  0.25 -11.97    -968.31
+
+Always NO at 1:00: buy NO at the ask 1 min into every window
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 26197  0.511  0.501  -3.33      -2.69  0.30  -9.10    -705.57
+  Sep23-Oct31        3696  0.505  0.505  -0.11      -1.77  0.71  -2.50     -65.55
+  Nov1-28            2656  0.513  0.527  +1.42      -0.35  0.90  -0.39      -9.36
+  Nov29-Dec3 (rec)    431  0.507  0.520  +0.55      -0.39  1.43  -0.27      -1.68
+  ALL               32980  0.511  0.504  -2.55      -2.37  0.25  -9.58    -782.15
+
+Saturday YES at 1:00: buy YES 1 min in, Saturday (ET) windows only
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  3788  0.513  0.507  -0.70      -2.25  0.80  -2.80     -85.32
+  Sep23-Oct31         559  0.515  0.542  +1.32      +1.00  1.01  +0.99      +5.58
+  Nov1-28             380  0.501  0.489  -0.46      -2.83  2.73  -1.04     -10.74
+  Nov29-Dec3 (rec)      1  0.590  1.000  +0.83     +39.30   nan   +nan      +0.39
+  ALL                4728  0.512  0.510  -0.29      -1.91  0.67  -2.83     -90.09
+
+Friday NO at 1:00: buy NO 1 min in, Friday (ET) windows only
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  3818  0.512  0.489  -2.91      -3.97  0.71  -5.60    -151.62
+  Sep23-Oct31         576  0.502  0.542  +1.97      +2.27  1.81  +1.25     +13.09
+  Nov1-28             384  0.519  0.503  -0.67      -3.33  2.48  -1.34     -12.79
+  Nov29-Dec3 (rec)      0
+  ALL                4778  0.511  0.497  -2.10      -3.17  0.69  -4.62    -151.32
+
+4-8pm ET underdog at 5 min left: buy the side under 50c with 5 min left, 4-8 pm ET only
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  4055  0.187  0.181  -1.01      -1.56  0.56  -2.79     -63.21
+  Sep23-Oct31         571  0.210  0.226  +1.00      +0.53  1.62  +0.33      +3.01
+  Nov1-28             396  0.198  0.220  +1.17      +1.17  1.73  +0.68      +4.64
+  Nov29-Dec3 (rec)     64  0.204  0.219  +0.31      +0.41  3.65  +0.11      +0.26
+  ALL                5086  0.191  0.190  -0.19      -1.09  0.50  -2.17     -55.29
+
+Model 0 edge >=3c (H-001 as a bet): Model 0 prob - ask - fee >= 3c at 10/5/2/1 min left, first trigger
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 12529  0.470  0.494  +7.07      +1.34  0.32  +4.19    +168.00
+  Sep23-Oct31        1869  0.525  0.515  -1.09      -2.01  0.77  -2.61     -37.49
+  Nov1-28            1196  0.569  0.573  +0.33      -0.70  1.07  -0.65      -8.35
+  Nov29-Dec3 (rec)    196  0.595  0.612  +0.63      +0.64  2.06  +0.31      +1.26
+  ALL               15790  0.486  0.504  +6.08      +0.78  0.29  +2.69    +123.44
+
+Model 0 edge >=5c: same, 5c
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  7008  0.430  0.467  +8.17      +2.66  0.48  +5.52    +186.29
+  Sep23-Oct31        1097  0.501  0.487  -1.23      -2.54  1.16  -2.19     -27.82
+  Nov1-28             612  0.518  0.528  +0.60      -0.17  1.35  -0.13      -1.05
+  Nov29-Dec3 (rec)    100  0.547  0.520  -0.66      -3.91  3.96  -0.99      -3.91
+  ALL                8817  0.446  0.474  +6.90      +1.74  0.44  +3.94    +153.51
+
+H-005 direction model >=5c: frozen direction model prob - ask - fee >= 5c at whole minutes 1:00..14:00, first trigger
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 17736  0.354  0.370  +5.02      +0.28  0.32  +0.88     +49.64
+  Sep23-Oct31        2654  0.377  0.381  +0.50      -0.94  0.97  -0.97     -24.84
+  Nov1-28            1565  0.379  0.388  +0.89      -0.38  0.95  -0.40      -5.91
+  Nov29-Dec3 (rec)    258  0.406  0.457  +1.88      +3.73  2.18  +1.71      +9.64
+  ALL               22213  0.359  0.373  +5.10      +0.13  0.29  +0.45     +28.53
+
+H-005 direction model >=10c: same, 10c
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  5795  0.296  0.323  +5.03      +1.48  0.55  +2.69     +85.70
+  Sep23-Oct31         887  0.365  0.333  -2.26      -4.52  1.28  -3.53     -40.11
+  Nov1-28             386  0.355  0.381  +1.18      +1.23  1.96  +0.63      +4.75
+  Nov29-Dec3 (rec)     58  0.383  0.483  +1.75      +8.62  5.50  +1.57      +5.00
+  ALL                7126  0.309  0.329  +4.12      +0.78  0.51  +1.52     +55.34
+
+KalshiBot H-MAIN (main bot rule): 1:00/5:00/10:00, 50/50 model+mid, >=2c after ask+1c+fee, BTC >= $12 from target
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  2509  0.274  0.282  +1.00      -0.34  0.77  -0.44      -8.54
+  Sep23-Oct31         451  0.357  0.319  -1.93      -4.99  1.98  -2.52     -22.49
+  Nov1-28             150  0.363  0.380  +0.49      +0.40  3.82  +0.11      +0.61
+  Nov29-Dec3 (rec)     22  0.331  0.545  +2.41     +20.19  7.02  +2.88      +4.44
+  ALL                3132  0.291  0.294  +0.45      -0.83  0.71  -1.16     -25.97
+
+KalshiBot H-NL1 (near the line): same, but BTC within $12 of target
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S   230  0.406  0.426  +0.66      +0.43  3.33  +0.13      +0.99
+  Sep23-Oct31          50  0.426  0.340  -1.27     -10.32  7.45  -1.38      -5.16
+  Nov1-28              17  0.425  0.353  -0.61      -8.85 11.17  -0.79      -1.50
+  Nov29-Dec3 (rec)      2  0.480  1.000  +1.47     +50.20  0.69 +72.55      +1.00
+  ALL                 299  0.411  0.411  +0.03      -1.56  2.89  -0.54      -4.67
+
+KalshiBot H-CS1 (confident strike): watch a side after model >=70% at 1/5/10 min; buy when blended price beats ask+1c+fee by 2c (60 s checks)
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S   488  0.780  0.836  +3.05      +4.40  1.67  +2.64     +21.47
+  Sep23-Oct31         173  0.732  0.642  -2.78     -10.40  2.48  -4.18     -17.99
+  Nov1-28              64  0.717  0.781  +1.19      +5.11  5.05  +1.01      +3.27
+  Nov29-Dec3 (rec)      3  0.703  0.333  -1.45     -38.43  9.80  -3.92      -1.15
+  ALL                 728  0.763  0.783  +1.31      +0.77  1.43  +0.54      +5.60
+
+First 2 min move >=$50: follow: BTC moved >= $50 in the first 2 min: buy that direction at 2:00
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  7466  0.726  0.724  -0.55      -1.66  0.52  -3.21    -123.58
+  Sep23-Oct31         983  0.739  0.726  -0.89      -2.57  1.35  -1.91     -25.25
+  Nov1-28            1030  0.727  0.716  -0.87      -2.57  1.18  -2.18     -26.44
+  Nov29-Dec3 (rec)    185  0.718  0.719  +0.02      -1.34  3.94  -0.34      -2.47
+  ALL                9664  0.728  0.723  -1.04      -1.84  0.46  -4.00    -177.74
+
+First 2 min move >=$50: fade: same, buy the opposite direction
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  7471  0.292  0.277  -2.96      -2.96  0.51  -5.79    -220.88
+  Sep23-Oct31         983  0.271  0.274  +0.17      -1.15  1.34  -0.86     -11.32
+  Nov1-28            1030  0.283  0.284  +0.14      -1.22  1.18  -1.04     -12.59
+  Nov29-Dec3 (rec)    185  0.291  0.281  -0.32      -2.46  3.95  -0.62      -4.56
+  ALL                9669  0.289  0.277  -2.56      -2.58  0.46  -5.66    -249.34
+
+Repeat last window: buy the side that won the previous window, at 1:00
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 26102  0.504  0.482  -7.12      -3.83  0.32 -12.12    -999.79
+  Sep23-Oct31        3690  0.499  0.493  -0.73      -2.27  0.82  -2.76     -83.79
+  Nov1-28            2652  0.497  0.481  -1.73      -3.30  0.68  -4.87     -87.40
+  Nov29-Dec3 (rec)    430  0.507  0.521  +0.61      -0.27  1.68  -0.16      -1.14
+  ALL               32874  0.503  0.484  -7.01      -3.57  0.28 -12.84   -1172.12
+
+Reverse last window: buy the side that lost the previous window, at 1:00
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S 26109  0.518  0.518  -0.10      -1.72  0.31  -5.64    -450.01
+  Sep23-Oct31        3690  0.511  0.507  -0.52      -2.10  0.82  -2.56     -77.63
+  Nov1-28            2652  0.513  0.519  +0.66      -1.06  0.68  -1.57     -28.06
+  Nov29-Dec3 (rec)    430  0.503  0.479  -1.04      -4.08  1.69  -2.41     -17.55
+  ALL               32881  0.517  0.516  -0.19      -1.74  0.27  -6.46    -573.24
+
+Bounce after a big move (|z|>=3): previous window settled >= 3 SD from its target: buy the opposite side at 1:00
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S   701  0.522  0.582  +3.31      +4.33  1.79  +2.42     +30.38
+  Sep23-Oct31         110  0.519  0.482  -0.82      -5.42  4.85  -1.12      -5.96
+  Nov1-28              75  0.549  0.600  +0.93      +3.49  5.06  +0.69      +2.61
+  Nov29-Dec3 (rec)     17  0.491  0.588  +0.85      +8.09 17.19  +0.47      +1.38
+  ALL                 903  0.523  0.571  +3.02      +3.15  1.59  +1.98     +28.41
+
+Target within $100 of the month low: YES: the 'floor' idea: buy YES at 1:00 when the target is $0-100 above the month's low so far
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S   140  0.536  0.514  -0.54      -3.85  3.25  -1.19      -5.39
+  Sep23-Oct31          16  0.499  0.562  +0.53      +4.70 10.57  +0.44      +0.75
+  Nov1-28              32  0.525  0.594  +0.80      +5.16  8.12  +0.64      +1.65
+  Nov29-Dec3 (rec)      5  0.530  0.600  +0.33      +5.40 22.05  +0.24      +0.27
+  ALL                 193  0.531  0.534  +0.08      -1.41  3.04  -0.46      -2.72
+
+5-min move > 2 SD: follow: first minute (6:00..13:00) BTC moved > 2 SD in 5 min: buy that direction
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  6443  0.916  0.922  +1.89      +0.09  0.30  +0.30      +5.96
+  Sep23-Oct31         887  0.910  0.905  -0.57      -1.05  0.71  -1.49      -9.33
+  Nov1-28             653  0.907  0.925  +1.77      +1.29  0.89  +1.45      +8.42
+  Nov29-Dec3 (rec)    123  0.917  0.935  +0.75      +1.23  2.58  +0.48      +1.52
+  ALL                8106  0.914  0.920  +2.09      +0.08  0.27  +0.30      +6.56
+
+5-min move > 2 SD: fade: same, buy the opposite direction
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Backfill launch-S  6738  0.093  0.075  -5.51      -2.37  0.31  -7.67    -159.38
+  Sep23-Oct31         899  0.092  0.093  +0.17      -0.40  0.69  -0.57      -3.57
+  Nov1-28             671  0.094  0.073  -2.08      -2.68  0.87  -3.06     -17.96
+  Nov29-Dec3 (rec)    125  0.085  0.064  -0.87      -2.58  2.55  -1.01      -3.23
+  ALL                8433  0.093  0.076  -5.56      -2.18  0.28  -7.93    -184.14
+
+29 rules x 4 periods = 116 period cells (+ 29 totals). At |t| > 2 about 5% of cells pass by chance.
+
+RULES THAT MADE MONEY OVER ALL DATA (after fees), best first:
+  Bounce after a big move (|z|>=3)           903 bets   +3.15c/contract (t +1.98)  $+28.41 at 1 contract/bet  positive in 3/4 periods: Backfill +4.33c n701 | Sep23-Oct31 -5.42c n110 | Nov1-28 +3.49c n75 | Nov29-Dec3 +8.09c n17
+  Model 0 edge >=5c                         8817 bets   +1.74c/contract (t +3.94)  $+153.51 at 1 contract/bet  positive in 1/4 periods: Backfill +2.66c n7008 | Sep23-Oct31 -2.54c n1097 | Nov1-28 -0.17c n612 | Nov29-Dec3 -3.91c n100
+  FAV90 at 10 min left                      2943 bets   +1.15c/contract (t +3.02)  $+33.97 at 1 contract/bet  positive in 4/4 periods: Backfill +0.96c n2289 | Sep23-Oct31 +1.80c n354 | Nov1-28 +1.92c n256 | Nov29-Dec3 +1.61c n44
+  Model 0 edge >=3c (H-001 as a bet)       15790 bets   +0.78c/contract (t +2.69)  $+123.44 at 1 contract/bet  positive in 2/4 periods: Backfill +1.34c n12529 | Sep23-Oct31 -2.01c n1869 | Nov1-28 -0.70c n1196 | Nov29-Dec3 +0.64c n196
+  H-005 direction model >=10c               7126 bets   +0.78c/contract (t +1.52)  $+55.34 at 1 contract/bet  positive in 3/4 periods: Backfill +1.48c n5795 | Sep23-Oct31 -4.52c n887 | Nov1-28 +1.23c n386 | Nov29-Dec3 +8.62c n58
+  KalshiBot H-CS1 (confident strike)         728 bets   +0.77c/contract (t +0.54)  $+5.60 at 1 contract/bet  positive in 2/4 periods: Backfill +4.40c n488 | Sep23-Oct31 -10.40c n173 | Nov1-28 +5.11c n64 | Nov29-Dec3 -38.43c n3
+  H-005 direction model >=5c               22213 bets   +0.13c/contract (t +0.45)  $+28.53 at 1 contract/bet  positive in 2/4 periods: Backfill +0.28c n17736 | Sep23-Oct31 -0.94c n2654 | Nov1-28 -0.38c n1565 | Nov29-Dec3 +3.73c n258
+  FAV80-95 at 1 min left                    2844 bets   +0.11c/contract (t +0.20)  $+3.14 at 1 contract/bet  positive in 2/4 periods: Backfill +0.22c n2082 | Sep23-Oct31 +0.60c n411 | Nov1-28 -1.22c n315 | Nov29-Dec3 -0.36c n36
+  5-min move > 2 SD: follow                 8106 bets   +0.08c/contract (t +0.30)  $+6.56 at 1 contract/bet  positive in 3/4 periods: Backfill +0.09c n6443 | Sep23-Oct31 -1.05c n887 | Nov1-28 +1.29c n653 | Nov29-Dec3 +1.23c n123
+  FAV90 at 5 min left                      14547 bets   +0.05c/contract (t +0.29)  $+7.34 at 1 contract/bet  positive in 1/4 periods: Backfill +0.16c n11603 | Sep23-Oct31 -0.31c n1602 | Nov1-28 -0.44c n1162 | Nov29-Dec3 -0.92c n180
+  FAV90 first 5-10 min left                16374 bets   +0.04c/contract (t +0.22)  $+7.07 at 1 contract/bet  positive in 1/4 periods: Backfill +0.10c n12982 | Sep23-Oct31 -0.18c n1833 | Nov1-28 -0.12c n1356 | Nov29-Dec3 -0.75c n203
+
+RULES POSITIVE IN EVERY PERIOD:
+  FAV90 at 10 min left
+
+PRE-REGISTERED BACKFILL TEST (D-041): >= 90c favourite at exactly 10 min left, closes before 2026-09-23; PASS = P&L > 0 and day-clustered t >= 2.58
+  2289 bets, +0.96c/contract, t +2.19 -> FAIL
+PRE-REGISTERED BACKFILL CHECK (D-042): H-005 at whole minutes, frozen model, 5c; PASS = >= 500 bets and 99% day-block CI above 0
+  17736 bets, +0.28c/contract, 99% CI lower bound -0.54c -> FAIL
+
+SAME TWO TESTS WITH EVERY BACKFILL PRICE RAISED BY 0.31c (archive-check margin, SPEC 7.8; proposed, pending the owner)
+  D-041: 2289 bets, +0.67c/contract, t +1.53 -> FAIL
+  D-042: 17736 bets, -0.04c/contract, 99% CI lower bound -0.86c -> FAIL

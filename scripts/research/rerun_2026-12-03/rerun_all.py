@@ -34,9 +34,9 @@ for f in sorted(glob.glob(f'{W}/ext/*/brti1.csv')):
         if x.size: parts.append(x)
     except Exception as e:  # noqa: BLE001
         print('skip', f, e)
-a = np.concatenate(parts); a = a[(a[:, 0] % 1000 == 0) & (a[:, 0] < STOP)]
-a = a[np.argsort(a[:, 0], kind='stable')]; _, u = np.unique(a[:, 0], return_index=True); a = a[u]
-TS = a[:, 0].astype(np.int64); VS = a[:, 1]
+a = np.concatenate(parts); del parts; a = a[(a[:, 0] % 1000 == 0) & (a[:, 0] < STOP)]   # memory: ~31M seconds with the backfill
+a = a[np.argsort(a[:, 0], kind='stable')]; a = a[np.concatenate([[True], np.diff(a[:, 0]) != 0])]   # sorted: keep the first of equal times
+TS = a[:, 0].astype(np.int64); VS = a[:, 1].copy(); del a
 print('BRTI', len(TS), datetime.datetime.fromtimestamp(TS[0] / 1000, UTC), '->', datetime.datetime.fromtimestamp(TS[-1] / 1000, UTC))
 
 def exact(t):
@@ -114,8 +114,9 @@ def asks(i, m):
     return ya, na, (k - b if (b == b and k == k) else np.nan), b, k
 
 # ------------------------------------------------------------------ features (identical to kbot.research.h005.features)
-d1 = np.diff(VS); ok1 = np.diff(TS) == 1000
-c1 = np.concatenate([[0], np.cumsum(np.where(ok1, d1, 0))]); c2 = np.concatenate([[0], np.cumsum(np.where(ok1, d1 * d1, 0))]); cn = np.concatenate([[0], np.cumsum(ok1)])
+d1 = np.diff(VS); ok1 = np.diff(TS) == 1000; d1[~ok1] = 0
+c1 = np.concatenate([[0], np.cumsum(d1)]); d1 *= d1; c2 = np.concatenate([[0], np.cumsum(d1)]); del d1
+cn = np.concatenate([[0], np.cumsum(ok1, dtype=np.int32)]); del ok1
 def sig(t, w):
     j = np.searchsorted(TS, t, side='right') - 1; i = np.minimum(np.searchsorted(TS, t - w * 1000, side='left'), j)
     n = cn[j] - cn[i]; s1 = c1[j] - c1[i]; s2 = c2[j] - c2[i]
@@ -289,10 +290,14 @@ for i in range(1, N):
 rule_simple('Bounce after a big move (|z|>=3)', 'previous window settled >= 3 SD from its target: buy the opposite side at 1:00', [1],
             lambda i, m, ya, na, sp: (('N', na) if zprev[i] >= 3 and na == na else (('Y', ya) if zprev[i] <= -3 and ya == ya else None)))
 mstart = np.array([ms(datetime.datetime.fromtimestamp(t / 1000, UTC).year, datetime.datetime.fromtimestamp(t / 1000, UTC).month, 1) for t in TS[::3600]])
-cm = np.empty_like(VS); mo = (TS // 1000 // 86400)  # running minimum since the 1st of the month (UTC)
-mkey = np.array([datetime.datetime.fromtimestamp(t / 1000, UTC).strftime('%Y%m') for t in TS[::60]]).repeat(60)[:len(TS)]
-for k_ in np.unique(mkey):
-    sel = np.flatnonzero(mkey == k_); cm[sel] = np.minimum.accumulate(VS[sel])
+cm = np.empty_like(VS)   # running minimum since the 1st of the month (UTC), month by month (exact calendar months)
+_y0 = datetime.datetime.fromtimestamp(TS[0] / 1000, UTC); _y1 = datetime.datetime.fromtimestamp(TS[-1] / 1000, UTC)
+_b, _y, _m = [], _y0.year, _y0.month
+while (_y, _m) <= (_y1.year, _y1.month):
+    _b.append(ms(_y, _m, 1)); _y, _m = _y + (_m == 12), _m % 12 + 1
+_b.append(ms(_y, _m, 1)); _cut = np.searchsorted(TS, _b, side='left')
+for _a, _e in zip(_cut[:-1], _cut[1:]):
+    if _e > _a: cm[_a:_e] = np.minimum.accumulate(VS[_a:_e])
 kopen = np.searchsorted(TS, cl - 900000, side='left') - 1; low = cm[np.maximum(kopen, 0)]
 mon0 = np.array([ms(datetime.datetime.fromtimestamp(c / 1000, UTC).year, datetime.datetime.fromtimestamp(c / 1000, UTC).month, 1) for c in cl])
 low = np.where(bok & (TS[0] <= mon0), low, np.nan)
@@ -357,7 +362,21 @@ if n_bf:   # the test fixed before the backfill was downloaded (SPEC 7.8, D-041)
             b = r[3]
             lo = b['c'] - 2.576 * b['c'] / b['t'] if b and b['t'] == b['t'] and b['t'] != 0 else float('nan')
             lines.append(f"  {b['n']} bets, {b['c']:+.2f}c/contract, 99% CI lower bound {lo:+.2f}c -> {'PASS' if b['n'] >= 500 and lo > 0 else 'FAIL'}" if b else '  no bets (BRTI for the backfill missing?)')
+    PEN = 0.0031   # mean ask gap archive vs our recording (candle_check 2026-12-04); proposed margin, pending the owner
+    def shifted(name):
+        for nm, _, bets in RULES:
+            if nm != name: continue
+            b = [x for x in bets if per[x[0]] == 3]
+            if not b: return None
+            px = np.array([x[2] for x in b]) + PEN; win = np.array([Y[x[0]] if x[1] == 'Y' else 1 - Y[x[0]] for x in b])
+            pnl = win - px - np.array([fee10(q) for q in px]); se = boot_se(pnl, [day[x[0]] for x in b]); mu = pnl.mean()
+            return len(b), 100 * mu, mu / se, 100 * se
+    lines.append(f'\nSAME TWO TESTS WITH EVERY BACKFILL PRICE RAISED BY {100 * PEN:.2f}c (archive-check margin, SPEC 7.8; proposed, pending the owner)')
+    r = shifted('FAV90 at 10 min left')
+    lines.append(f"  D-041: {r[0]} bets, {r[1]:+.2f}c/contract, t {r[2]:+.2f} -> {'PASS' if r[1] > 0 and r[2] >= 2.58 else 'FAIL'}" if r else '  D-041: no bets')
+    r = shifted('H-005 direction model >=5c')
+    lines.append(f"  D-042: {r[0]} bets, {r[1]:+.2f}c/contract, 99% CI lower bound {r[1] - 2.576 * r[3]:+.2f}c -> {'PASS' if r[0] >= 500 and r[1] - 2.576 * r[3] > 0 else 'FAIL'}" if r else '  D-042: no bets')
 out_txt = '\n'.join(lines); print(out_txt)
 os.makedirs(f'{REPO}/docs/research/rerun_2026-12-03', exist_ok=True)
-open(f'{REPO}/docs/research/rerun_2026-12-03/rerun_report.txt', 'w').write(
+open(f'{REPO}/docs/research/rerun_2026-12-03/' + ('rerun_report_backfill_2026-12-04.txt' if n_bf else 'rerun_report.txt'), 'w').write(
     f"rerun_all.py run {datetime.datetime.now(UTC).isoformat()[:19]}Z; windows {N} (backfill {n_bf}); recorded results matching our BRTI settlement {agree}/{n_rec}\n" + out_txt + '\n')
