@@ -1,0 +1,218 @@
+rerun_all.py run 2026-12-04T02:07:49Z; windows 6804 (backfill 0); recorded results matching our BRTI settlement 394/394
+
+FAV90 first 5-10 min left: buy the >=90c side the first minute it appears with 10..5 min left (spread <=2c)
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        1833  0.923  0.927  +0.60      -0.18  0.74  -0.24      -3.28
+  Nov1-28            1356  0.923  0.928  +0.60      -0.12  0.60  -0.20      -1.61
+  Nov29-Dec3 (rec)    203  0.928  0.926  -0.13      -0.75  1.98  -0.38      -1.51
+  ALL                3392  0.924  0.927  +0.79      -0.19  0.49  -0.39      -6.41
+
+FAV90 at 10 min left: buy the side priced 90-99.9c with exactly 10 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         354  0.926  0.949  +1.68      +1.80  1.14  +1.58      +6.36
+  Nov1-28             256  0.925  0.949  +1.50      +1.92  1.28  +1.49      +4.91
+  Nov29-Dec3 (rec)     44  0.934  0.955  +0.56      +1.61  2.09  +0.77      +0.71
+  ALL                 654  0.926  0.950  +2.32      +1.83  0.82  +2.24     +11.98
+
+FAV90 at 5 min left: same, 5 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        1602  0.956  0.956  +0.07      -0.31  0.69  -0.44      -4.89
+  Nov1-28            1162  0.955  0.954  -0.16      -0.44  0.55  -0.80      -5.14
+  Nov29-Dec3 (rec)    180  0.962  0.956  -0.44      -0.92  1.95  -0.47      -1.65
+  ALL                2944  0.956  0.956  -0.15      -0.40  0.44  -0.90     -11.69
+
+FAV90 at 2 min left: same, 2 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        2417  0.977  0.974  -1.04      -0.52  0.24  -2.16     -12.68
+  Nov1-28            1626  0.978  0.977  -0.29      -0.31  0.36  -0.88      -5.10
+  Nov29-Dec3 (rec)    270  0.979  0.974  -0.59      -0.71  0.93  -0.76      -1.92
+  ALL                4313  0.977  0.975  -1.10      -0.46  0.20  -2.29     -19.69
+
+FAV90 at 1 min left: same, 1 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        1827  0.983  0.984  +0.47      -0.04  0.29  -0.15      -0.80
+  Nov1-28            1076  0.980  0.979  -0.36      -0.35  0.30  -1.14      -3.72
+  Nov29-Dec3 (rec)    187  0.985  0.979  -0.69      -0.78  1.17  -0.67      -1.45
+  ALL                3090  0.982  0.982  -0.03      -0.19  0.21  -0.91      -5.97
+
+FAV80-95 at 2 min left: buy the side priced 80-95c with 2 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         778  0.889  0.871  -1.61      -2.51  0.97  -2.59     -19.55
+  Nov1-28             514  0.887  0.891  +0.27      -0.36  0.96  -0.37      -1.86
+  Nov29-Dec3 (rec)     91  0.886  0.846  -1.22      -4.76  4.92  -0.97      -4.33
+  ALL                1383  0.888  0.877  -1.36      -1.86  0.75  -2.47     -25.74
+
+FAV80-95 at 1 min left: same, 1 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         411  0.887  0.900  +0.86      +0.60  1.50  +0.40      +2.46
+  Nov1-28             315  0.887  0.883  -0.28      -1.22  1.46  -0.84      -3.84
+  Nov29-Dec3 (rec)     36  0.885  0.889  +0.07      -0.36  4.50  -0.08      -0.13
+  ALL                 762  0.887  0.892  +0.47      -0.20  1.01  -0.20      -1.51
+
+LONGSHOT 2-10c at 10 min left: buy the side priced 2-10c with 10 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         278  0.069  0.047  -1.47      -2.72  0.98  -2.76      -7.55
+  Nov1-28             205  0.070  0.034  -2.03      -4.12  1.23  -3.34      -8.45
+  Nov29-Dec3 (rec)     33  0.056  0.030  -0.65      -3.01  2.35  -1.28      -0.99
+  ALL                 516  0.069  0.041  -2.52      -3.29  0.74  -4.45     -17.00
+
+LONGSHOT 2-10c at 5 min left: same, 5 min left
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        1149  0.051  0.050  -0.27      -0.56  0.90  -0.63      -6.48
+  Nov1-28             768  0.054  0.053  -0.02      -0.42  0.67  -0.63      -3.22
+  Nov29-Dec3 (rec)    104  0.051  0.029  -1.04      -2.60  1.32  -1.98      -2.71
+  ALL                2021  0.052  0.050  -0.45      -0.61  0.57  -1.08     -12.40
+
+Always YES at 1:00: buy YES at the ask 1 min into every window
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        3696  0.505  0.495  -1.15      -2.60  0.71  -3.67     -96.13
+  Nov1-28            2656  0.497  0.473  -2.49      -4.00  0.90  -4.43    -106.27
+  Nov29-Dec3 (rec)    431  0.503  0.480  -0.99      -3.96  1.44  -2.74     -17.06
+  ALL                6783  0.501  0.486  -2.65      -3.24  0.55  -5.90    -219.46
+
+Always NO at 1:00: buy NO at the ask 1 min into every window
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        3696  0.505  0.505  -0.11      -1.77  0.71  -2.50     -65.55
+  Nov1-28            2656  0.513  0.527  +1.42      -0.35  0.90  -0.39      -9.36
+  Nov29-Dec3 (rec)    431  0.507  0.520  +0.55      -0.39  1.43  -0.27      -1.68
+  ALL                6783  0.509  0.514  +0.94      -1.13  0.55  -2.06     -76.58
+
+Saturday YES at 1:00: buy YES 1 min in, Saturday (ET) windows only
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         559  0.515  0.542  +1.32      +1.00  1.01  +0.99      +5.58
+  Nov1-28             380  0.501  0.489  -0.46      -2.83  2.73  -1.04     -10.74
+  Nov29-Dec3 (rec)      1  0.590  1.000  +0.83     +39.30   nan   +nan      +0.39
+  ALL                 940  0.509  0.521  +0.75      -0.51  1.39  -0.36      -4.76
+
+Friday NO at 1:00: buy NO 1 min in, Friday (ET) windows only
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         576  0.502  0.542  +1.97      +2.27  1.81  +1.25     +13.09
+  Nov1-28             384  0.519  0.503  -0.67      -3.33  2.48  -1.34     -12.79
+  Nov29-Dec3 (rec)      0
+  ALL                 960  0.509  0.526  +1.10      +0.03  1.64  +0.02      +0.30
+
+4-8pm ET underdog at 5 min left: buy the side under 50c with 5 min left, 4-8 pm ET only
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         571  0.210  0.226  +1.00      +0.53  1.62  +0.33      +3.01
+  Nov1-28             396  0.198  0.220  +1.17      +1.17  1.73  +0.68      +4.64
+  Nov29-Dec3 (rec)     64  0.204  0.219  +0.31      +0.41  3.65  +0.11      +0.26
+  ALL                1031  0.205  0.223  +1.54      +0.77  1.11  +0.69      +7.91
+
+Model 0 edge >=3c (H-001 as a bet): Model 0 prob - ask - fee >= 3c at 10/5/2/1 min left, first trigger
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        1869  0.525  0.515  -1.09      -2.01  0.77  -2.61     -37.49
+  Nov1-28            1196  0.569  0.573  +0.33      -0.70  1.07  -0.65      -8.35
+  Nov29-Dec3 (rec)    196  0.595  0.612  +0.63      +0.64  2.06  +0.31      +1.26
+  ALL                3261  0.545  0.542  -0.46      -1.37  0.61  -2.25     -44.57
+
+Model 0 edge >=5c: same, 5c
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        1097  0.501  0.487  -1.23      -2.54  1.16  -2.19     -27.82
+  Nov1-28             612  0.518  0.528  +0.60      -0.17  1.35  -0.13      -1.05
+  Nov29-Dec3 (rec)    100  0.547  0.520  -0.66      -3.91  3.96  -0.99      -3.91
+  ALL                1809  0.510  0.502  -0.77      -1.81  0.88  -2.06     -32.78
+
+H-005 direction model >=5c: frozen direction model prob - ask - fee >= 5c at whole minutes 1:00..14:00, first trigger
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        2654  0.377  0.382  +0.59      -0.86  0.98  -0.88     -22.80
+  Nov1-28            1565  0.379  0.388  +0.89      -0.38  0.95  -0.40      -5.91
+  Nov29-Dec3 (rec)    258  0.406  0.457  +1.88      +3.73  2.18  +1.71      +9.64
+  ALL                4477  0.379  0.389  +1.44      -0.43  0.70  -0.61     -19.08
+
+H-005 direction model >=10c: same, 10c
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         888  0.364  0.332  -2.27      -4.53  1.28  -3.54     -40.27
+  Nov1-28             386  0.355  0.381  +1.18      +1.23  1.96  +0.63      +4.75
+  Nov29-Dec3 (rec)     58  0.383  0.483  +1.75      +8.62  5.50  +1.57      +5.00
+  ALL                1332  0.363  0.353  -0.83      -2.29  1.15  -2.00     -30.52
+
+KalshiBot H-MAIN (main bot rule): 1:00/5:00/10:00, 50/50 model+mid, >=2c after ask+1c+fee, BTC >= $12 from target
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         450  0.357  0.320  -1.89      -4.92  1.99  -2.47     -22.12
+  Nov1-28             149  0.364  0.383  +0.55      +0.59  3.81  +0.15      +0.88
+  Nov29-Dec3 (rec)     22  0.331  0.545  +2.41     +20.19  7.02  +2.88      +4.44
+  ALL                 621  0.357  0.343  -0.87      -2.70  1.79  -1.51     -16.80
+
+KalshiBot H-NL1 (near the line): same, but BTC within $12 of target
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31          51  0.428  0.353  -1.12      -9.21  7.50  -1.23      -4.70
+  Nov1-28              17  0.425  0.353  -0.61      -8.85 11.17  -0.79      -1.50
+  Nov29-Dec3 (rec)      2  0.480  1.000  +1.47     +50.20  0.69 +72.55      +1.00
+  ALL                  70  0.429  0.371  -1.00      -7.42  5.93  -1.25      -5.20
+
+KalshiBot H-CS1 (confident strike): watch a side after model >=70% at 1/5/10 min; buy when blended price beats ask+1c+fee by 2c (60 s checks)
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         173  0.732  0.642  -2.78     -10.40  2.48  -4.18     -17.99
+  Nov1-28              64  0.717  0.781  +1.19      +5.11  5.05  +1.01      +3.27
+  Nov29-Dec3 (rec)      3  0.703  0.333  -1.45     -38.43  9.80  -3.92      -1.15
+  ALL                 240  0.728  0.675  -1.90      -6.61  2.67  -2.48     -15.87
+
+First 2 min move >=$50: follow: BTC moved >= $50 in the first 2 min: buy that direction at 2:00
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         983  0.739  0.726  -0.89      -2.57  1.35  -1.91     -25.25
+  Nov1-28            1030  0.727  0.716  -0.87      -2.57  1.18  -2.18     -26.44
+  Nov29-Dec3 (rec)    185  0.718  0.719  +0.02      -1.34  3.94  -0.34      -2.47
+  ALL                2198  0.732  0.721  -1.18      -2.46  0.88  -2.81     -54.16
+
+First 2 min move >=$50: fade: same, buy the opposite direction
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         983  0.271  0.274  +0.17      -1.15  1.34  -0.86     -11.32
+  Nov1-28            1030  0.283  0.284  +0.14      -1.22  1.18  -1.04     -12.59
+  Nov29-Dec3 (rec)    185  0.291  0.281  -0.32      -2.46  3.95  -0.62      -4.56
+  ALL                2198  0.278  0.279  +0.11      -1.29  0.88  -1.48     -28.46
+
+Repeat last window: buy the side that won the previous window, at 1:00
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        3689  0.499  0.493  -0.72      -2.26  0.82  -2.74     -83.40
+  Nov1-28            2652  0.497  0.481  -1.73      -3.30  0.68  -4.87     -87.40
+  Nov29-Dec3 (rec)    430  0.507  0.521  +0.61      -0.27  1.68  -0.16      -1.14
+  ALL                6771  0.499  0.490  -1.46      -2.54  0.55  -4.61    -171.94
+
+Reverse last window: buy the side that lost the previous window, at 1:00
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31        3689  0.511  0.507  -0.54      -2.11  0.82  -2.57     -77.97
+  Nov1-28            2652  0.513  0.519  +0.66      -1.06  0.68  -1.57     -28.06
+  Nov29-Dec3 (rec)    430  0.503  0.479  -1.04      -4.08  1.69  -2.41     -17.55
+  ALL                6771  0.511  0.510  -0.24      -1.83  0.55  -3.32    -123.57
+
+Bounce after a big move (|z|>=3): previous window settled >= 3 SD from its target: buy the opposite side at 1:00
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         110  0.519  0.482  -0.82      -5.42  4.85  -1.12      -5.96
+  Nov1-28              75  0.549  0.600  +0.93      +3.49  5.06  +0.69      +2.61
+  Nov29-Dec3 (rec)     17  0.491  0.588  +0.85      +8.09 17.19  +0.47      +1.38
+  ALL                 202  0.528  0.535  +0.20      -0.98  3.51  -0.28      -1.97
+
+Target within $100 of the month low: YES: the 'floor' idea: buy YES at 1:00 when the target is $0-100 above the month's low so far
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31          16  0.499  0.562  +0.53      +4.70 10.57  +0.44      +0.75
+  Nov1-28              32  0.525  0.594  +0.80      +5.16  8.12  +0.64      +1.65
+  Nov29-Dec3 (rec)      5  0.530  0.600  +0.33      +5.40 22.05  +0.24      +0.27
+  ALL                  53  0.518  0.585  +1.02      +5.04  5.81  +0.87      +2.67
+
+5-min move > 2 SD: follow: first minute (6:00..13:00) BTC moved > 2 SD in 5 min: buy that direction
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         887  0.910  0.905  -0.57      -1.05  0.71  -1.49      -9.33
+  Nov1-28             653  0.907  0.925  +1.77      +1.29  0.89  +1.45      +8.42
+  Nov29-Dec3 (rec)    123  0.917  0.935  +0.75      +1.23  2.58  +0.48      +1.52
+  ALL                1663  0.909  0.915  +0.89      +0.04  0.57  +0.06      +0.61
+
+5-min move > 2 SD: fade: same, buy the opposite direction
+  period             bets  price    won      z c/contract    SE      t $ at 1/bet
+  Sep23-Oct31         899  0.092  0.093  +0.17      -0.40  0.69  -0.57      -3.57
+  Nov1-28             671  0.094  0.073  -2.08      -2.68  0.87  -3.06     -17.96
+  Nov29-Dec3 (rec)    125  0.085  0.064  -0.87      -2.58  2.55  -1.01      -3.23
+  ALL                1695  0.092  0.083  -1.41      -1.46  0.56  -2.59     -24.76
+
+29 rules x 3 periods = 87 period cells (+ 29 totals). At |t| > 2 about 5% of cells pass by chance.
+
+RULES THAT MADE MONEY OVER ALL DATA (after fees), best first:
+  Target within $100 of the month low: YES    53 bets   +5.04c/contract (t +0.87)  $+2.67 at 1 contract/bet  positive in 3/3 periods: Sep23-Oct31 +4.70c n16 | Nov1-28 +5.16c n32 | Nov29-Dec3 +5.40c n5
+  FAV90 at 10 min left                       654 bets   +1.83c/contract (t +2.24)  $+11.98 at 1 contract/bet  positive in 3/3 periods: Sep23-Oct31 +1.80c n354 | Nov1-28 +1.92c n256 | Nov29-Dec3 +1.61c n44
+  4-8pm ET underdog at 5 min left           1031 bets   +0.77c/contract (t +0.69)  $+7.91 at 1 contract/bet  positive in 3/3 periods: Sep23-Oct31 +0.53c n571 | Nov1-28 +1.17c n396 | Nov29-Dec3 +0.41c n64
+  5-min move > 2 SD: follow                 1663 bets   +0.04c/contract (t +0.06)  $+0.61 at 1 contract/bet  positive in 2/3 periods: Sep23-Oct31 -1.05c n887 | Nov1-28 +1.29c n653 | Nov29-Dec3 +1.23c n123
+  Friday NO at 1:00                          960 bets   +0.03c/contract (t +0.02)  $+0.30 at 1 contract/bet  positive in 1/2 periods: Sep23-Oct31 +2.27c n576 | Nov1-28 -3.33c n384 | Nov29-Dec3 -
+
+RULES POSITIVE IN EVERY PERIOD:
+  FAV90 at 10 min left
+  4-8pm ET underdog at 5 min left
+  Target within $100 of the month low: YES

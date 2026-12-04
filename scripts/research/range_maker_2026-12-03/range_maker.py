@@ -158,7 +158,7 @@ async def trades(c, cache, t, close, st):
     v = cache.get(key)
     if v is not None:
         return v
-    out, any_ok = [], False
+    out, any_ok, broken = [], False, False
     for path in ("/markets/trades", "/historical/trades"):
         cursor, pages = None, 0
         while pages < 30:
@@ -168,6 +168,7 @@ async def trades(c, cache, t, close, st):
             try:
                 body = await c.get(path, params=p)
             except Exception as e:  # noqa: BLE001
+                broken |= getattr(e, "status", None) not in (400, 404)   # 429 give-up, server or network error: don't save
                 st["err"] += 1
                 if st["err"] <= 3:
                     print(f"  {path} failed for {t}: {str(e)[:100]}", flush=True)
@@ -187,7 +188,7 @@ async def trades(c, cache, t, close, st):
                 break
         if out:
             break
-    if any_ok:
+    if any_ok and not broken:          # a market is saved only when every request it needed answered
         cache.put(key, out)
     return out
 
