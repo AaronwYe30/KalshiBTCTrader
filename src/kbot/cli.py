@@ -506,6 +506,49 @@ def cmd_h005_evaluate(s: Settings, a) -> int:
     return 0
 
 
+def _overnight_log(s: Settings, all_hours: bool) -> Path:
+    return s.data_dir / "derived" / "paper_overnight" / ("events_allhours.jsonl" if all_hours else "events.jsonl")
+
+
+def cmd_overnight_paper(s: Settings, a) -> int:
+    """Paper-trade the overnight favourite (D-045). Read-only: Kalshi market data in, a local log out. No orders."""
+    from decimal import Decimal
+
+    from kbot.kalshi.rest import ReadOnlyClient
+    from kbot.paper.overnight import OvernightPaper
+    signer = None
+    try:
+        signer = _signer(s, "prod")
+    except Exception:  # noqa: BLE001 - market data is public; the read-only key only raises the rate limit
+        log.info("no read-only production key configured; reading anonymously")
+
+    async def run() -> int:
+        c = ReadOnlyClient("prod", signer, tokens_per_s=20)
+        try:
+            p = OvernightPaper(c, _overnight_log(s, a.all_hours), contracts=Decimal(a.contracts), auth=signer is not None,
+                               all_hours=a.all_hours)
+            if a.check:
+                out = await p.check_once()
+                for k, v in out.items():
+                    print(f"{k:>22}: {v}")
+                return 0 if out.get("ok") else 1
+            await p.run(minutes=a.minutes)
+            return 0
+        finally:
+            await c.aclose()
+    try:
+        return asyncio.run(run())
+    except KeyboardInterrupt:
+        print("stopped")
+        return 0
+
+
+def cmd_overnight_report(s: Settings, a) -> int:
+    from kbot.paper.overnight import load_events, report
+    print(report(load_events(_overnight_log(s, a.all_hours))))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kbot")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -560,6 +603,13 @@ def main(argv: list[str] | None = None) -> int:
     h5e = sub.add_parser("h005-evaluate", help="ONE-TIME H-005 test on Holdout E (D-038)")
     h5e.add_argument("--i-understand-this-runs-once", action="store_true")
     h5e.add_argument("--procs", type=int, default=None)
+    op = sub.add_parser("overnight-paper", help="paper-trade the overnight favourite, read-only, no orders (D-045)")
+    op.add_argument("--contracts", type=int, default=100, help="paper contracts per bet (default 100)")
+    op.add_argument("--minutes", type=float, default=None, help="stop after N minutes (default: run until Ctrl+C)")
+    op.add_argument("--all-hours", action="store_true", help="test mode: every window, logged to events_allhours.jsonl")
+    op.add_argument("--check", action="store_true", help="read the current market once and show what the rule would do")
+    orp = sub.add_parser("overnight-report", help="month-by-month summary of the overnight paper log (D-045)")
+    orp.add_argument("--all-hours", action="store_true", help="the test-mode log")
     a = ap.parse_args(argv)
     if getattr(a, "cmd", None) == "record-spot" and not a.product:
         a.product = ["BTC-USD"]
@@ -577,7 +627,8 @@ def main(argv: list[str] | None = None) -> int:
                 "build-labels": cmd_build_labels, "db-backup": cmd_db_backup,
                 "trades-download": cmd_trades_download, "h001-research": cmd_h001_research,
                 "h002-research": cmd_h002_research, "market-calibration": cmd_market_calibration, "holdout-evaluate": cmd_holdout_evaluate,
-                "h005-research-check": cmd_h005_research_check, "h005-evaluate": cmd_h005_evaluate}
+                "h005-research-check": cmd_h005_research_check, "h005-evaluate": cmd_h005_evaluate,
+                "overnight-paper": cmd_overnight_paper, "overnight-report": cmd_overnight_report}
     return handlers[a.cmd](s, a)
 
 

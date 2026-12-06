@@ -1,0 +1,138 @@
+dig.py run 2026-12-04T13:34:56Z; plan docs/research/dig_2026-12-04/PLAN.md; windows 33131: discovery 15543 (to 2026-05-31), confirmation 17588 (2026-06-01 -> 12-03)
+c = profit per contract after fee; c+0.3 = after fee with every price +0.3c (decision basis); t on c+0.3, clustered by day
+
+DISCOVERY (Dec 10 2025 -> May 31 2026), all 58 variants; * = selected (n >= 150, c+0.3 > 0, t >= 2.58)
+  family            variant                                 bets  price    won      c  c+0.3      t
+  1 favourite       90-94c side at 14 min left                31  0.909  0.903  -1.25  -1.53  -0.28
+  1 favourite       90-94c side at 13 min left               142  0.914  0.951  +3.07  +2.78  +1.60
+  1 favourite       90-94c side at 12 min left               347  0.912  0.928  +0.96  +0.68  +0.46
+  1 favourite       90-94c side at 11 min left               580  0.913  0.916  -0.41  -0.69  -0.61
+  1 favourite       90-94c side at 10 min left               939  0.914  0.939  +1.90  +1.62  +2.17
+  1 favourite       90-94c side at  9 min left              1377  0.915  0.916  -0.49  -0.76  -0.98
+  1 favourite       90-94c side at  8 min left              1664  0.916  0.919  -0.32  -0.60  -0.90
+  1 favourite       90-94c side at  7 min left              1849  0.916  0.915  -0.78  -1.06  -1.70
+  1 favourite       90-94c side at  6 min left              2049  0.918  0.911  -1.27  -1.55  -2.71
+  1 favourite       90-94c side at  5 min left              1907  0.917  0.923  -0.02  -0.30  -0.50
+  1 favourite       90-94c side at  4 min left              1734  0.918  0.915  -0.89  -1.16  -1.73
+  1 favourite       90-94c side at  3 min left              1354  0.918  0.913  -1.05  -1.33  -1.69
+  1 favourite       90-94c side at  2 min left              1047  0.918  0.913  -1.06  -1.33  -1.67
+  1 favourite       90-94c side at  1 min left               431  0.918  0.942  +1.80  +1.53  +1.32
+  1 favourite       94-97c side at 14 min left                10  0.951  1.000  +4.50  +4.20 +17.61
+  1 favourite       94-97c side at 13 min left                34  0.949  0.941  -1.14  -1.44  -0.37
+  1 favourite       94-97c side at 12 min left                99  0.949  0.970  +1.65  +1.35  +0.81
+  1 favourite       94-97c side at 11 min left               209  0.949  0.976  +2.29  +2.00  +1.94
+  1 favourite       94-97c side at 10 min left               370  0.951  0.951  -0.32  -0.62  -0.59
+  1 favourite       94-97c side at  9 min left               683  0.951  0.956  +0.12  -0.18  -0.23
+  1 favourite       94-97c side at  8 min left              1063  0.951  0.955  -0.02  -0.32  -0.48
+  1 favourite       94-97c side at  7 min left              1467  0.952  0.963  +0.68  +0.39  +0.77
+  1 favourite       94-97c side at  6 min left              1732  0.953  0.960  +0.31  +0.02  +0.05
+  1 favourite       94-97c side at  5 min left              1947  0.953  0.962  +0.52  +0.23  +0.52
+  1 favourite       94-97c side at  4 min left              1882  0.953  0.956  -0.10  -0.40  -0.81
+  1 favourite       94-97c side at  3 min left              1613  0.954  0.960  +0.27  -0.02  -0.05
+  1 favourite       94-97c side at  2 min left              1249  0.954  0.949  -0.87  -1.16  -1.96
+  1 favourite       94-97c side at  1 min left               563  0.954  0.959  +0.17  -0.12  -0.15
+  1 favourite       97-99.9c side at 14 min left               2  0.975  0.500 -47.75 -48.00  -0.95
+  1 favourite       97-99.9c side at 13 min left              13  0.975  0.923  -5.40  -5.64  -0.73
+  1 favourite       97-99.9c side at 12 min left              27  0.976  0.926  -5.27  -5.53  -1.05
+  1 favourite       97-99.9c side at 11 min left              75  0.977  0.987  +0.75  +0.50  +0.38
+  1 favourite       97-99.9c side at 10 min left             147  0.978  0.980  -0.02  -0.27  -0.24
+  1 favourite       97-99.9c side at  9 min left             292  0.978  0.983  +0.27  +0.00  +0.00
+  1 favourite       97-99.9c side at  8 min left             618  0.979  0.987  +0.63  +0.37  +0.80
+  1 favourite       97-99.9c side at  7 min left            1096  0.980  0.986  +0.45  +0.18  +0.50
+  1 favourite       97-99.9c side at  6 min left            1845  0.981  0.988  +0.51  +0.24  +0.91
+  1 favourite       97-99.9c side at  5 min left            2795  0.983  0.986  +0.12  -0.15  -0.72
+  1 favourite       97-99.9c side at  4 min left            3938  0.985  0.992  +0.58  +0.31  +2.23
+  1 favourite       97-99.9c side at  3 min left            4976  0.987  0.989  +0.10  -0.17  -1.14
+  1 favourite       97-99.9c side at  2 min left            5419  0.989  0.991  +0.04  -0.22  -1.78
+  1 favourite       97-99.9c side at  1 min left            4318  0.992  0.991  -0.17  -0.42  -3.11
+  2 Kalshi jump     fade a >= 10c one-minute move          14371  0.350  0.343  -2.19  -2.50  -6.76
+  2 Kalshi jump     follow a >= 10c one-minute move        14364  0.666  0.657  -2.42  -2.71  -7.41
+  2 Kalshi jump     fade a >= 20c one-minute move           9416  0.306  0.304  -1.60  -1.91  -4.16
+  2 Kalshi jump     follow a >= 20c one-minute move         9409  0.709  0.696  -2.69  -2.98  -6.51
+  2 Kalshi jump     fade a >= 30c one-minute move           4115  0.268  0.257  -2.43  -2.75  -3.89
+  2 Kalshi jump     follow a >= 30c one-minute move         4109  0.747  0.743  -1.63  -1.92  -2.71
+  3 jump, BTC quiet fade a >= 10c move, BTC flat            2686  0.283  0.274  -2.23  -2.55  -3.08
+  3 jump, BTC quiet follow a >= 10c move, BTC flat          2684  0.733  0.726  -1.96  -2.26  -2.74
+  3 jump, BTC quiet fade a >= 20c move, BTC flat             153  0.231  0.229  -1.39  -1.72  -0.50
+  3 jump, BTC quiet follow a >= 20c move, BTC flat           153  0.785  0.771  -2.46  -2.76  -0.81
+* 4 fav by time     90c+ at 10 min, 00-06 ET                 331  0.930  0.982  +4.71  +4.44  +6.01
+  4 fav by time     90c+ at 10 min, 06-12 ET                 348  0.929  0.951  +1.66  +1.38  +1.27
+  4 fav by time     90c+ at 10 min, 12-18 ET                 381  0.929  0.932  -0.22  -0.50  -0.38
+  4 fav by time     90c+ at 10 min, 18-24 ET                 396  0.932  0.927  -0.99  -1.27  -0.96
+  4 fav by time     90c+ at 10 min, weekend                  430  0.931  0.942  +0.61  +0.33  +0.32
+  4 fav by time     90c+ at 10 min, weekday                 1026  0.930  0.948  +1.36  +1.09  +1.71
+
+SELECTED: 1 of 58 (about 0.3 expected by chance)
+
+CONFIRMATION (Jun 1 -> Dec 3 2026), selected variants only; PASS = c+0.3 > 0 and t >= 2.0
+  4 fav by time     90c+ at 10 min, 00-06 ET                 349  0.923  0.954  +2.58  +2.30  +2.02  -> PASS
+
+FOR THE RECORD ONLY (decided after the verdict above, not used for any decision): confirmation months, all variants
+  1 favourite       90-94c side at 14 min left                13  0.914  0.923  +0.01  +0.00
+  1 favourite       90-94c side at 13 min left               123  0.910  0.927  +0.75  +0.29
+  1 favourite       90-94c side at 12 min left               291  0.912  0.914  -0.67  -0.40
+  1 favourite       90-94c side at 11 min left               628  0.913  0.932  +0.98  +1.09
+  1 favourite       90-94c side at 10 min left              1117  0.914  0.930  +0.73  +1.02
+  1 favourite       90-94c side at  9 min left              1588  0.915  0.920  -0.41  -0.67
+  1 favourite       90-94c side at  8 min left              2004  0.917  0.929  +0.33  +0.60
+  1 favourite       90-94c side at  7 min left              2327  0.917  0.924  -0.18  -0.30
+  1 favourite       90-94c side at  6 min left              2510  0.917  0.934  +0.86  +1.65
+  1 favourite       90-94c side at  5 min left              2468  0.917  0.919  -0.71  -1.23
+  1 favourite       90-94c side at  4 min left              2338  0.918  0.922  -0.45  -0.80
+  1 favourite       90-94c side at  3 min left              1951  0.918  0.915  -1.13  -2.04
+  1 favourite       90-94c side at  2 min left              1332  0.919  0.899  -2.86  -3.62
+  1 favourite       90-94c side at  1 min left               733  0.918  0.910  -1.70  -1.51
+  1 favourite       94-97c side at 14 min left                 2  0.949  1.000  +4.50 +11.25
+  1 favourite       94-97c side at 13 min left                13  0.948  1.000  +4.48 +28.30
+  1 favourite       94-97c side at 12 min left                40  0.952  0.975  +1.71  +0.68
+  1 favourite       94-97c side at 11 min left               151  0.951  0.947  -1.07  -0.60
+  1 favourite       94-97c side at 10 min left               323  0.952  0.972  +1.36  +1.53
+  1 favourite       94-97c side at  9 min left               714  0.952  0.968  +0.88  +1.25
+  1 favourite       94-97c side at  8 min left              1125  0.954  0.966  +0.59  +1.17
+  1 favourite       94-97c side at  7 min left              1606  0.955  0.971  +0.98  +2.15
+  1 favourite       94-97c side at  6 min left              2073  0.955  0.957  -0.40  -0.81
+  1 favourite       94-97c side at  5 min left              2365  0.956  0.958  -0.37  -0.84
+  1 favourite       94-97c side at  4 min left              2303  0.956  0.960  -0.19  -0.43
+  1 favourite       94-97c side at  3 min left              1968  0.956  0.960  -0.21  -0.49
+  1 favourite       94-97c side at  2 min left              1646  0.956  0.948  -1.40  -2.59
+  1 favourite       94-97c side at  1 min left               828  0.957  0.953  -1.05  -1.40
+  1 favourite       97-99.9c side at 12 min left               4  0.976  1.000  +1.95 +11.42
+  1 favourite       97-99.9c side at 11 min left               9  0.977  1.000  +1.82 +12.39
+  1 favourite       97-99.9c side at 10 min left              54  0.976  1.000  +1.92 +31.23
+  1 favourite       97-99.9c side at  9 min left             141  0.977  0.986  +0.44  +0.45
+  1 favourite       97-99.9c side at  8 min left             402  0.978  0.990  +0.76  +1.54
+  1 favourite       97-99.9c side at  7 min left             902  0.979  0.984  +0.08  +0.21
+  1 favourite       97-99.9c side at  6 min left            1776  0.981  0.986  +0.04  +0.18
+  1 favourite       97-99.9c side at  5 min left            3079  0.983  0.987  -0.03  -0.15
+  1 favourite       97-99.9c side at  4 min left            4844  0.986  0.991  +0.03  +0.22
+  1 favourite       97-99.9c side at  3 min left            7139  0.989  0.989  -0.37  -3.03
+  1 favourite       97-99.9c side at  2 min left            8854  0.991  0.991  -0.42  -4.34
+  1 favourite       97-99.9c side at  1 min left            7218  0.994  0.994  -0.31  -3.45
+  2 Kalshi jump     fade a >= 10c one-minute move          16922  0.355  0.344  -2.88  -8.07
+  2 Kalshi jump     follow a >= 10c one-minute move        16922  0.655  0.656  -1.73  -4.84
+  2 Kalshi jump     fade a >= 20c one-minute move          10764  0.320  0.316  -2.14  -4.99
+  2 Kalshi jump     follow a >= 20c one-minute move        10764  0.690  0.684  -2.24  -5.22
+  2 Kalshi jump     fade a >= 30c one-minute move           4664  0.274  0.266  -2.36  -3.63
+  2 Kalshi jump     follow a >= 30c one-minute move         4664  0.736  0.734  -1.76  -2.70
+  3 jump, BTC quiet fade a >= 10c move, BTC flat            3448  0.267  0.268  -1.50  -1.97
+  3 jump, BTC quiet follow a >= 10c move, BTC flat          3448  0.742  0.732  -2.54  -3.34
+  3 jump, BTC quiet fade a >= 20c move, BTC flat             226  0.239  0.248  -0.66  -0.23
+  3 jump, BTC quiet follow a >= 20c move, BTC flat           226  0.770  0.752  -3.25  -1.15
+  4 fav by time     90c+ at 10 min, 00-06 ET                 349  0.923  0.954  +2.30  +2.02
+  4 fav by time     90c+ at 10 min, 06-12 ET                 445  0.926  0.937  +0.30  +0.26
+  4 fav by time     90c+ at 10 min, 12-18 ET                 323  0.925  0.947  +1.44  +1.18
+  4 fav by time     90c+ at 10 min, 18-24 ET                 377  0.924  0.931  -0.11  -0.09
+  4 fav by time     90c+ at 10 min, weekend                  341  0.924  0.962  +2.99  +3.18
+  4 fav by time     90c+ at 10 min, weekday                 1153  0.925  0.936  +0.29  +0.44
+
+EXTRA LOOKS (made after the verdict above; labelled, not part of the plan)
+- Survivor = the >= 90c side at 10 min left, decision time 00:00-05:59 ET ("overnight favourite").
+- Independent recomputation of discovery straight from data/derived/backfill/backfill.jsonl: 333 bets, +4.45c (+0.3c), t +6.07 (dig.py: 331, +4.44c, t +6.01).
+- Confirmation split: Jun 1 -> Sep 22 (months never used to pick the parent FAV90 rule): 179 bets, +1.43c, t +0.87;
+  Sep 23 -> Dec 3 (the months where FAV90@10 was first noticed): 170 bets, +3.21c, t +2.03. The PASS leans on the latter.
+- All 12 months: 679 bets, won 96.8% at an average price of about 92.5c, +3.33c/contract after fee and +0.3c, t +4.83; positive in 13 of 13
+  calendar months (ET): Dec +5.29, Jan +2.26, Feb +2.19, Mar +5.97, Apr +4.65, May +6.70, Jun +0.96, Jul +2.56, Aug +2.86, Sep +1.36,
+  Oct +2.44, Nov +2.84, Dec 1-3 +7.20 (c/contract). At 100 contracts per bet: about +$2,260 over 12 months, +$800 Jun -> Dec 3.
+- Depth in our recordings (Nov 29 -> Dec 4) at 10 min left: 00-06 ET 100 windows, median spread 1.0c, 12 favourite bets with
+  111-plus contracts offered at the bet price (median 1,026); other hours 32 bets, median 1,951.
+- Discovery effect +4.4c shrank to +2.3c on confirmation (typical after selection); a true edge of roughly 1-3c is the honest range.

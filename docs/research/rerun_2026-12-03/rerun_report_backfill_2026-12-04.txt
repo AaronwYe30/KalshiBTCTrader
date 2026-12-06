@@ -1,4 +1,4 @@
-rerun_all.py run 2026-12-04T13:17:54Z; windows 33131 (backfill 26327); recorded results matching our BRTI settlement 394/394
+rerun_all.py run 2026-12-04T13:34:01Z; windows 33131 (backfill 26327); recorded results matching our BRTI settlement 394/394
 
 FAV90 first 5-10 min left: buy the >=90c side the first minute it appears with 10..5 min left (spread <=2c)
   period             bets  price    won      z c/contract    SE      t $ at 1/bet

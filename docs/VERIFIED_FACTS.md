@@ -44,6 +44,7 @@ Kalshi docs change frequently. Re-check anything here before relying on it in co
 | 2.11 | Order-book deltas carry `ts_ms` (exchange time); snapshots do not. The `ticker` channel lags the book during fast markets, so comparisons must use exchange time, not receive time. | Verified (recorded data) | raw files |
 | 2.8 | `orderbook_snapshot`/`orderbook_delta` carry `clock`, an increasing integer (e.g. 28889856793 → …795), plus `ts_ms`. Meaning undocumented; record it, don't rely on it. | Open | changelog; s03 |
 | 2.9 | Observed default (no `use_yes_price`): snapshot fields `yes_dollars_fp` / `no_dollars_fp` as `[price, size]`; deltas `price_dollars`, `delta_fp`, `side` (`yes`/`no`) in no-leg pricing for NO. Trades carry both `yes_price_dollars` and `no_price_dollars`, `taker_outcome_side`, `taker_book_side`. | Verified (s03) | s03 raw |
+| 2.12 | REST order book: `GET /markets/{ticker}/orderbook?depth=N` (`depth` 0 = all levels, 1–100) returns `{"orderbook_fp": {"yes_dollars": [[price, count], …], "no_dollars": […]}}` — **bids only**, each level two fixed-point strings, sorted ascending by price so the **best bid is last**; YES ask = 1 − best NO bid, NO ask = 1 − best YES bid ("a yes bid at 7¢ is the same as a no ask at 93¢"). The page lists a 401 response, so calls are signed with the read-only key when available. Used by `kbot overnight-paper` (D-045). | Verified (docs, 2026-12-04) | `api-reference/market/get-market-orderbook`; `getting_started/orderbook_responses` |
 
 ## 3. Order API
 

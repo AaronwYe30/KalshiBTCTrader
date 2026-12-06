@@ -380,3 +380,15 @@ out_txt = '\n'.join(lines); print(out_txt)
 os.makedirs(f'{REPO}/docs/research/rerun_2026-12-03', exist_ok=True)
 open(f'{REPO}/docs/research/rerun_2026-12-03/' + ('rerun_report_backfill_2026-12-04.txt' if n_bf else 'rerun_report.txt'), 'w').write(
     f"rerun_all.py run {datetime.datetime.now(UTC).isoformat()[:19]}Z; windows {N} (backfill {n_bf}); recorded results matching our BRTI settlement {agree}/{n_rec}\n" + out_txt + '\n')
+
+# ------------------------------------------------------------------ DUMP=1: per-window base data and every rule's bets (dig_2026-12-04)
+if os.environ.get('DUMP'):
+    Sm = np.full((N, 15), np.nan); Vm = np.full((N, 15), np.nan)
+    for m in range(1, 15):
+        t_ = cl - (900 - 60 * m) * 1000; S_, age_ = val(t_); s_, n_ = sig(t_, 900)
+        Sm[:, m] = np.where(age_ <= 5000, S_, np.nan); Vm[:, m] = np.where(n_ >= 600, s_, np.nan)
+    np.savez(f'{W}/dig_base.npz', Q=Q, cl=cl, Y=Y, K=K, per=per, AV=AV, Sm=Sm, Vm=Vm, tick=np.array(tick))
+    json.dump({nm: [[int(cl[i]), sd, float(px), int(Y[i] if sd == 'Y' else 1 - Y[i])] for i, sd, px in bets] for nm, _, bets in RULES},
+              open(f'{W}/bets_all.json', 'w'))
+    print('dumped', f'{W}/dig_base.npz', f'{W}/bets_all.json')
+
